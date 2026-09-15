@@ -49,7 +49,11 @@ type NavItem = {
     | "/tickets"
     | "/suppliers"
     | "/airlines"
-    | "/visa";
+    | "/visa"
+    | "/visa/ledger"
+    | "/packages"
+    | "/invoices"
+    | "/payments";
 };
 
 const operations: NavItem[] = [
@@ -58,12 +62,13 @@ const operations: NavItem[] = [
   { label: "Air Tickets", icon: Plane, to: "/tickets" },
   { label: "Airlines", icon: PlaneTakeoff, to: "/airlines" },
   { label: "Visa Processing", icon: Stamp, to: "/visa" },
-  { label: "Tour Packages", icon: Package },
+  { label: "Visa Ledger", icon: BookOpen, to: "/visa/ledger" },
+  { label: "Tour Packages", icon: Package, to: "/packages" },
 ];
 
 const finance: NavItem[] = [
-  { label: "Invoices", icon: FileText },
-  { label: "Payments", icon: Wallet },
+  { label: "Invoices", icon: FileText, to: "/invoices" },
+  { label: "Client Payments", icon: Wallet, to: "/payments" },
   { label: "Suppliers", icon: Truck, to: "/suppliers" },
   { label: "Expenses", icon: Receipt },
   { label: "Accounting", icon: BookOpen, to: "/accounting" },

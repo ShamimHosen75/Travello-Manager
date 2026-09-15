@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
+import { DashboardCharts } from "@/components/dashboard-charts";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { money } from "@/lib/clients";
@@ -108,7 +109,8 @@ function Dashboard() {
                     <Change value={percentChange(k.sales, k.sales_prev)} />
                     <p className="text-xs text-muted-foreground">
                       Tickets {money(k.ticket_sales, currency)} · visa{" "}
-                      {money(k.visa_sales, currency)}
+                      {money(k.visa_sales, currency)} · packages{" "}
+                      {money(k.package_sales, currency)}
                     </p>
                   </CardContent>
                 </Card>
@@ -162,6 +164,51 @@ function Dashboard() {
                 </Card>
               </div>
 
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <Card>
+                  <CardHeader className="pb-2">
+                    <CardDescription>Unpaid invoices</CardDescription>
+                    <CardTitle className="text-2xl">
+                      {money(k.invoices_outstanding, currency)}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-xs text-muted-foreground">
+                      {money(k.invoices_overdue, currency)} past its due date
+                    </p>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardHeader className="pb-2">
+                    <CardDescription>Draft invoices</CardDescription>
+                    <CardTitle className="text-2xl">{k.invoices_draft}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-xs text-muted-foreground">Waiting to be posted</p>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardHeader className="pb-2">
+                    <CardDescription>Sales not yet invoiced</CardDescription>
+                    <CardTitle className="text-2xl">{k.uninvoiced_sales}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-xs text-muted-foreground">Tickets, visas and packages</p>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardHeader className="pb-2">
+                    <CardDescription>Live package bookings</CardDescription>
+                    <CardTitle className="text-2xl">{k.packages_live}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-xs text-muted-foreground">
+                      Draft, confirmed or travelling
+                    </p>
+                  </CardContent>
+                </Card>
+              </div>
+
               <div className="grid gap-4 sm:grid-cols-3">
                 <Card>
                   <CardHeader className="pb-2">
@@ -193,6 +240,8 @@ function Dashboard() {
                   </CardContent>
                 </Card>
               </div>
+
+              {orgId && <DashboardCharts orgId={orgId} currency={currency} months={6} />}
             </>
           ) : null}
         </div>
