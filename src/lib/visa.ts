@@ -294,15 +294,24 @@ export type DashboardKpis = {
   sales_prev: number;
   ticket_sales: number;
   visa_sales: number;
+  package_sales: number;
   supplier_payable: number;
   client_receivable: number;
   cash_and_bank: number;
+  invoices_outstanding: number;
+  invoices_overdue: number;
+  invoices_draft: number;
+  uninvoiced_sales: number;
+  packages_live: number;
   visa_pipeline: number;
   passports_expiring: number;
   upcoming_travel: number;
   show_profit: boolean;
   profit?: number;
   profit_prev?: number;
+  ticket_profit?: number;
+  visa_profit?: number;
+  package_profit?: number;
 };
 
 export function dashboardKpisQuery(orgId: string | undefined) {
@@ -320,4 +329,103 @@ export function dashboardKpisQuery(orgId: string | undefined) {
 export function percentChange(current: number, previous: number): number | null {
   if (!previous) return current ? null : 0;
   return ((current - previous) / previous) * 100;
+}
+
+/* ------------------------------------------------------------------ */
+/* Visa money ledger and supplier billing                             */
+/* ------------------------------------------------------------------ */
+
+export type VisaLedgerRow = {
+  application_id: string;
+  application_no: string;
+  applied_date: string;
+  client_id: string;
+  client_name: string;
+  supplier_id: string | null;
+  supplier_name: string | null;
+  country: string;
+  status: VisaStatus;
+  selling_price: number;
+  supplier_cost: number;
+  service_charge: number;
+  discount: number;
+  direct_expense: number;
+  profit: number;
+  supplier_bill_id: string | null;
+  supplier_bill_no: string | null;
+  supplier_bill_status: string | null;
+  supplier_payment_status: string | null;
+  invoice_id: string | null;
+  invoice_no: string | null;
+  invoice_status: string | null;
+  client_payment_status: string | null;
+  client_paid: number;
+  client_due: number;
+};
+
+export function visaLedgerQuery(orgId: string | undefined, search: string) {
+  return {
+    queryKey: ["visa-ledger", orgId, search] as const,
+    enabled: !!orgId,
+    queryFn: async (): Promise<VisaLedgerRow[]> => {
+      let q = supabase
+        .from("v_visa_ledger")
+        .select(
+          "application_id, application_no, applied_date, client_id, client_name, supplier_id, supplier_name, country, status, selling_price, supplier_cost, service_charge, discount, direct_expense, profit, supplier_bill_id, supplier_bill_no, supplier_bill_status, supplier_payment_status, invoice_id, invoice_no, invoice_status, client_payment_status, client_paid, client_due",
+        )
+        .eq("organization_id", orgId!)
+        .order("applied_date", { ascending: false })
+        .limit(200);
+      const term = search.trim();
+      if (term) {
+        q = q.or(
+          `application_no.ilike.%${term}%,country.ilike.%${term}%,client_name.ilike.%${term}%,supplier_name.ilike.%${term}%`,
+        );
+      }
+      const { data, error } = await q;
+      if (error) throw error;
+      return (data ?? []) as unknown as VisaLedgerRow[];
+    },
+  };
+}
+
+/** Visa applications with a supplier cost that have not been billed yet. */
+export function unbilledVisasQuery(orgId: string | undefined) {
+  return {
+    queryKey: ["unbilled-visas", orgId] as const,
+    enabled: !!orgId,
+    queryFn: async (): Promise<VisaApplication[]> => {
+      const { data, error } = await supabase
+        .from("visa_applications")
+        .select(VISA_COLUMNS)
+        .eq("organization_id", orgId!)
+        .is("supplier_bill_id", null)
+        .neq("status", "cancelled")
+        .gt("supplier_cost", 0)
+        .order("applied_date", { ascending: false })
+        .limit(200);
+      if (error) throw error;
+      return (data ?? []) as unknown as VisaApplication[];
+    },
+  };
+}
+
+export async function createSupplierBillFromVisas(input: {
+  orgId: string;
+  supplierId: string;
+  visaIds: string[];
+  billDate?: string;
+  dueDate?: string;
+  reference?: string;
+}) {
+  const { data, error } = await supabase.rpc("create_supplier_bill_from_visas", {
+    _org: input.orgId,
+    _supplier_id: input.supplierId,
+    _visa_ids: input.visaIds,
+    ...(input.billDate ? { _bill_date: input.billDate } : {}),
+    ...(input.dueDate ? { _due_date: input.dueDate } : {}),
+    ...(input.reference ? { _reference: input.reference } : {}),
+  });
+  if (error) throw error;
+  return data as string;
 }

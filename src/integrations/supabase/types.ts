@@ -308,6 +308,99 @@ export type Database = {
           },
         ]
       }
+      client_payments: {
+        Row: {
+          amount: number
+          branch_id: string | null
+          client_id: string
+          created_at: string
+          created_by: string | null
+          financial_account_id: string
+          id: string
+          journal_entry_id: string | null
+          method: Database["public"]["Enums"]["payment_method"]
+          notes: string | null
+          organization_id: string
+          payment_no: string
+          received_at: string
+          reference: string | null
+          status: Database["public"]["Enums"]["doc_status"]
+          updated_at: string | null
+        }
+        Insert: {
+          amount: number
+          branch_id?: string | null
+          client_id: string
+          created_at?: string
+          created_by?: string | null
+          financial_account_id: string
+          id?: string
+          journal_entry_id?: string | null
+          method?: Database["public"]["Enums"]["payment_method"]
+          notes?: string | null
+          organization_id: string
+          payment_no: string
+          received_at?: string
+          reference?: string | null
+          status?: Database["public"]["Enums"]["doc_status"]
+          updated_at?: string | null
+        }
+        Update: {
+          amount?: number
+          branch_id?: string | null
+          client_id?: string
+          created_at?: string
+          created_by?: string | null
+          financial_account_id?: string
+          id?: string
+          journal_entry_id?: string | null
+          method?: Database["public"]["Enums"]["payment_method"]
+          notes?: string | null
+          organization_id?: string
+          payment_no?: string
+          received_at?: string
+          reference?: string | null
+          status?: Database["public"]["Enums"]["doc_status"]
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "client_payments_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "client_payments_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "client_payments_financial_account_id_fkey"
+            columns: ["financial_account_id"]
+            isOneToOne: false
+            referencedRelation: "financial_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "client_payments_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "client_payments_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       clients: {
         Row: {
           address: string | null
@@ -484,6 +577,181 @@ export type Database = {
             columns: ["organization_id"]
             isOneToOne: false
             referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      invoice_items: {
+        Row: {
+          created_at: string
+          description: string
+          id: string
+          invoice_id: string
+          item_type: Database["public"]["Enums"]["bill_item_type"]
+          organization_id: string
+          qty: number
+          ref_id: string | null
+          ref_table: string | null
+          total: number
+          unit_price: number
+        }
+        Insert: {
+          created_at?: string
+          description: string
+          id?: string
+          invoice_id: string
+          item_type?: Database["public"]["Enums"]["bill_item_type"]
+          organization_id: string
+          qty?: number
+          ref_id?: string | null
+          ref_table?: string | null
+          total?: number
+          unit_price?: number
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          id?: string
+          invoice_id?: string
+          item_type?: Database["public"]["Enums"]["bill_item_type"]
+          organization_id?: string
+          qty?: number
+          ref_id?: string | null
+          ref_table?: string | null
+          total?: number
+          unit_price?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invoice_items_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "invoices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invoice_items_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "v_invoice_balances"
+            referencedColumns: ["invoice_id"]
+          },
+          {
+            foreignKeyName: "invoice_items_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      invoices: {
+        Row: {
+          branch_id: string | null
+          client_id: string
+          created_at: string
+          created_by: string | null
+          discount: number
+          due_date: string | null
+          grand_total: number
+          id: string
+          invoice_date: string
+          invoice_no: string
+          journal_entry_id: string | null
+          notes: string | null
+          organization_id: string
+          payment_status: Database["public"]["Enums"]["settlement_status"]
+          posted_at: string | null
+          reference: string | null
+          reversal_entry_id: string | null
+          status: Database["public"]["Enums"]["doc_status"]
+          subtotal: number
+          tax: number
+          updated_at: string | null
+          updated_by: string | null
+        }
+        Insert: {
+          branch_id?: string | null
+          client_id: string
+          created_at?: string
+          created_by?: string | null
+          discount?: number
+          due_date?: string | null
+          grand_total?: number
+          id?: string
+          invoice_date?: string
+          invoice_no: string
+          journal_entry_id?: string | null
+          notes?: string | null
+          organization_id: string
+          payment_status?: Database["public"]["Enums"]["settlement_status"]
+          posted_at?: string | null
+          reference?: string | null
+          reversal_entry_id?: string | null
+          status?: Database["public"]["Enums"]["doc_status"]
+          subtotal?: number
+          tax?: number
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Update: {
+          branch_id?: string | null
+          client_id?: string
+          created_at?: string
+          created_by?: string | null
+          discount?: number
+          due_date?: string | null
+          grand_total?: number
+          id?: string
+          invoice_date?: string
+          invoice_no?: string
+          journal_entry_id?: string | null
+          notes?: string | null
+          organization_id?: string
+          payment_status?: Database["public"]["Enums"]["settlement_status"]
+          posted_at?: string | null
+          reference?: string | null
+          reversal_entry_id?: string | null
+          status?: Database["public"]["Enums"]["doc_status"]
+          subtotal?: number
+          tax?: number
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invoices_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invoices_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invoices_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invoices_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invoices_reversal_entry_id_fkey"
+            columns: ["reversal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
             referencedColumns: ["id"]
           },
         ]
@@ -744,6 +1012,270 @@ export type Database = {
         }
         Relationships: []
       }
+      package_transactions: {
+        Row: {
+          agency_service_charge: number
+          created_at: string
+          created_by: string | null
+          customer_charge: number
+          from_status: Database["public"]["Enums"]["package_status"] | null
+          id: string
+          journal_entry_id: string | null
+          notes: string | null
+          organization_id: string
+          package_id: string
+          penalty: number
+          profit_delta: number
+          refundable_amount: number
+          supplier_cost_delta: number
+          supplier_fee: number
+          to_status: Database["public"]["Enums"]["package_status"]
+          txn_date: string
+          txn_type: Database["public"]["Enums"]["package_txn_type"]
+        }
+        Insert: {
+          agency_service_charge?: number
+          created_at?: string
+          created_by?: string | null
+          customer_charge?: number
+          from_status?: Database["public"]["Enums"]["package_status"] | null
+          id?: string
+          journal_entry_id?: string | null
+          notes?: string | null
+          organization_id: string
+          package_id: string
+          penalty?: number
+          profit_delta?: number
+          refundable_amount?: number
+          supplier_cost_delta?: number
+          supplier_fee?: number
+          to_status: Database["public"]["Enums"]["package_status"]
+          txn_date?: string
+          txn_type: Database["public"]["Enums"]["package_txn_type"]
+        }
+        Update: {
+          agency_service_charge?: number
+          created_at?: string
+          created_by?: string | null
+          customer_charge?: number
+          from_status?: Database["public"]["Enums"]["package_status"] | null
+          id?: string
+          journal_entry_id?: string | null
+          notes?: string | null
+          organization_id?: string
+          package_id?: string
+          penalty?: number
+          profit_delta?: number
+          refundable_amount?: number
+          supplier_cost_delta?: number
+          supplier_fee?: number
+          to_status?: Database["public"]["Enums"]["package_status"]
+          txn_date?: string
+          txn_type?: Database["public"]["Enums"]["package_txn_type"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "package_transactions_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "package_transactions_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "package_transactions_package_id_fkey"
+            columns: ["package_id"]
+            isOneToOne: false
+            referencedRelation: "packages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      packages: {
+        Row: {
+          booking_date: string
+          booking_no: string
+          branch_id: string | null
+          client_id: string
+          created_at: string
+          created_by: string | null
+          currency: string
+          destination: string | null
+          direct_expense: number
+          discount: number
+          end_date: string | null
+          hotel_cost: number
+          id: string
+          invoice_id: string | null
+          organization_id: string
+          other_cost: number
+          package_type: string | null
+          passenger_id: string | null
+          pax: number
+          profit: number
+          remarks: string | null
+          selling_price: number
+          service_charge: number
+          start_date: string | null
+          status: Database["public"]["Enums"]["package_status"]
+          supplier_bill_id: string | null
+          supplier_cost: number
+          supplier_fee: number
+          supplier_id: string | null
+          title: string
+          transport_cost: number
+          updated_at: string | null
+          updated_by: string | null
+        }
+        Insert: {
+          booking_date?: string
+          booking_no: string
+          branch_id?: string | null
+          client_id: string
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          destination?: string | null
+          direct_expense?: number
+          discount?: number
+          end_date?: string | null
+          hotel_cost?: number
+          id?: string
+          invoice_id?: string | null
+          organization_id: string
+          other_cost?: number
+          package_type?: string | null
+          passenger_id?: string | null
+          pax?: number
+          profit?: number
+          remarks?: string | null
+          selling_price?: number
+          service_charge?: number
+          start_date?: string | null
+          status?: Database["public"]["Enums"]["package_status"]
+          supplier_bill_id?: string | null
+          supplier_cost?: number
+          supplier_fee?: number
+          supplier_id?: string | null
+          title: string
+          transport_cost?: number
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Update: {
+          booking_date?: string
+          booking_no?: string
+          branch_id?: string | null
+          client_id?: string
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          destination?: string | null
+          direct_expense?: number
+          discount?: number
+          end_date?: string | null
+          hotel_cost?: number
+          id?: string
+          invoice_id?: string | null
+          organization_id?: string
+          other_cost?: number
+          package_type?: string | null
+          passenger_id?: string | null
+          pax?: number
+          profit?: number
+          remarks?: string | null
+          selling_price?: number
+          service_charge?: number
+          start_date?: string | null
+          status?: Database["public"]["Enums"]["package_status"]
+          supplier_bill_id?: string | null
+          supplier_cost?: number
+          supplier_fee?: number
+          supplier_id?: string | null
+          title?: string
+          transport_cost?: number
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "packages_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "packages_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "packages_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "invoices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "packages_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "v_invoice_balances"
+            referencedColumns: ["invoice_id"]
+          },
+          {
+            foreignKeyName: "packages_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "packages_passenger_id_fkey"
+            columns: ["passenger_id"]
+            isOneToOne: false
+            referencedRelation: "passengers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "packages_supplier_bill_id_fkey"
+            columns: ["supplier_bill_id"]
+            isOneToOne: false
+            referencedRelation: "supplier_bills"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "packages_supplier_bill_id_fkey"
+            columns: ["supplier_bill_id"]
+            isOneToOne: false
+            referencedRelation: "v_supplier_bill_balances"
+            referencedColumns: ["bill_id"]
+          },
+          {
+            foreignKeyName: "packages_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "suppliers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "packages_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "v_supplier_payables"
+            referencedColumns: ["supplier_id"]
+          },
+        ]
+      }
       passengers: {
         Row: {
           client_id: string
@@ -812,6 +1344,62 @@ export type Database = {
             columns: ["organization_id"]
             isOneToOne: false
             referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payment_allocations: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          invoice_id: string
+          organization_id: string
+          payment_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          id?: string
+          invoice_id: string
+          organization_id: string
+          payment_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          invoice_id?: string
+          organization_id?: string
+          payment_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payment_allocations_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "invoices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payment_allocations_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "v_invoice_balances"
+            referencedColumns: ["invoice_id"]
+          },
+          {
+            foreignKeyName: "payment_allocations_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payment_allocations_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "client_payments"
             referencedColumns: ["id"]
           },
         ]
@@ -1457,6 +2045,7 @@ export type Database = {
           discount: number
           gds: string | null
           id: string
+          invoice_id: string | null
           issue_date: string
           organization_id: string
           origin: string | null
@@ -1497,6 +2086,7 @@ export type Database = {
           discount?: number
           gds?: string | null
           id?: string
+          invoice_id?: string | null
           issue_date?: string
           organization_id: string
           origin?: string | null
@@ -1537,6 +2127,7 @@ export type Database = {
           discount?: number
           gds?: string | null
           id?: string
+          invoice_id?: string | null
           issue_date?: string
           organization_id?: string
           origin?: string | null
@@ -1581,6 +2172,20 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "clients"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tickets_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "invoices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tickets_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "v_invoice_balances"
+            referencedColumns: ["invoice_id"]
           },
           {
             foreignKeyName: "tickets_organization_id_fkey"
@@ -1644,6 +2249,7 @@ export type Database = {
           entry_type: string | null
           expected_date: string | null
           id: string
+          invoice_id: string | null
           organization_id: string
           passenger_id: string | null
           profit: number
@@ -1681,6 +2287,7 @@ export type Database = {
           entry_type?: string | null
           expected_date?: string | null
           id?: string
+          invoice_id?: string | null
           organization_id: string
           passenger_id?: string | null
           profit?: number
@@ -1718,6 +2325,7 @@ export type Database = {
           entry_type?: string | null
           expected_date?: string | null
           id?: string
+          invoice_id?: string | null
           organization_id?: string
           passenger_id?: string | null
           profit?: number
@@ -1752,6 +2360,20 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "clients"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "visa_applications_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "invoices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "visa_applications_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "v_invoice_balances"
+            referencedColumns: ["invoice_id"]
           },
           {
             foreignKeyName: "visa_applications_organization_id_fkey"
@@ -1863,6 +2485,13 @@ export type Database = {
             foreignKeyName: "visa_transactions_application_id_fkey"
             columns: ["application_id"]
             isOneToOne: false
+            referencedRelation: "v_visa_ledger"
+            referencedColumns: ["application_id"]
+          },
+          {
+            foreignKeyName: "visa_transactions_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: false
             referencedRelation: "visa_applications"
             referencedColumns: ["id"]
           },
@@ -1884,6 +2513,55 @@ export type Database = {
       }
     }
     Views: {
+      v_client_receivables: {
+        Row: {
+          client_id: string | null
+          organization_id: string | null
+          receivable: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "journal_entry_lines_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      v_invoice_balances: {
+        Row: {
+          balance: number | null
+          client_id: string | null
+          due_date: string | null
+          grand_total: number | null
+          invoice_date: string | null
+          invoice_id: string | null
+          invoice_no: string | null
+          organization_id: string | null
+          paid: number | null
+          payment_status:
+            | Database["public"]["Enums"]["settlement_status"]
+            | null
+          status: Database["public"]["Enums"]["doc_status"] | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invoices_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invoices_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       v_supplier_bill_balances: {
         Row: {
           balance: number | null
@@ -1963,6 +2641,98 @@ export type Database = {
           },
         ]
       }
+      v_visa_ledger: {
+        Row: {
+          application_id: string | null
+          application_no: string | null
+          applied_date: string | null
+          client_due: number | null
+          client_id: string | null
+          client_name: string | null
+          client_paid: number | null
+          client_payment_status:
+            | Database["public"]["Enums"]["settlement_status"]
+            | null
+          country: string | null
+          direct_expense: number | null
+          discount: number | null
+          invoice_id: string | null
+          invoice_no: string | null
+          invoice_status: Database["public"]["Enums"]["doc_status"] | null
+          organization_id: string | null
+          profit: number | null
+          selling_price: number | null
+          service_charge: number | null
+          status: Database["public"]["Enums"]["visa_status"] | null
+          supplier_bill_id: string | null
+          supplier_bill_no: string | null
+          supplier_bill_status: Database["public"]["Enums"]["doc_status"] | null
+          supplier_cost: number | null
+          supplier_id: string | null
+          supplier_name: string | null
+          supplier_payment_status:
+            | Database["public"]["Enums"]["settlement_status"]
+            | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "visa_applications_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "visa_applications_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "invoices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "visa_applications_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "v_invoice_balances"
+            referencedColumns: ["invoice_id"]
+          },
+          {
+            foreignKeyName: "visa_applications_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "visa_applications_supplier_bill_id_fkey"
+            columns: ["supplier_bill_id"]
+            isOneToOne: false
+            referencedRelation: "supplier_bills"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "visa_applications_supplier_bill_id_fkey"
+            columns: ["supplier_bill_id"]
+            isOneToOne: false
+            referencedRelation: "v_supplier_bill_balances"
+            referencedColumns: ["bill_id"]
+          },
+          {
+            foreignKeyName: "visa_applications_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "suppliers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "visa_applications_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "v_supplier_payables"
+            referencedColumns: ["supplier_id"]
+          },
+        ]
+      }
     }
     Functions: {
       account_id_by_code: {
@@ -1997,12 +2767,79 @@ export type Database = {
         }
         Returns: string
       }
+      create_client_payment: {
+        Args: {
+          _allocations?: Json
+          _amount: number
+          _client_id: string
+          _financial_account_id: string
+          _method?: Database["public"]["Enums"]["payment_method"]
+          _notes?: string
+          _org: string
+          _received_at?: string
+          _reference?: string
+        }
+        Returns: string
+      }
+      create_invoice: {
+        Args: {
+          _client_id: string
+          _discount?: number
+          _due_date?: string
+          _invoice_date?: string
+          _items: Json
+          _notes?: string
+          _org: string
+          _reference?: string
+          _tax?: number
+        }
+        Returns: string
+      }
+      create_invoice_from_sales: {
+        Args: {
+          _client_id: string
+          _due_date?: string
+          _invoice_date?: string
+          _org: string
+          _package_ids?: string[]
+          _reference?: string
+          _ticket_ids?: string[]
+          _visa_ids?: string[]
+        }
+        Returns: string
+      }
       create_organization: {
         Args: {
           _base_currency?: string
           _country?: string
           _full_name?: string
           _name: string
+        }
+        Returns: string
+      }
+      create_package: {
+        Args: {
+          _booking_date?: string
+          _client_id: string
+          _destination?: string
+          _direct_expense?: number
+          _discount?: number
+          _end_date?: string
+          _hotel_cost?: number
+          _org: string
+          _other_cost?: number
+          _package_type?: string
+          _passenger_id?: string
+          _pax?: number
+          _remarks?: string
+          _selling_price?: number
+          _service_charge?: number
+          _start_date?: string
+          _status?: Database["public"]["Enums"]["package_status"]
+          _supplier_fee?: number
+          _supplier_id?: string
+          _title: string
+          _transport_cost?: number
         }
         Returns: string
       }
@@ -2036,6 +2873,17 @@ export type Database = {
         }
         Returns: string
       }
+      create_supplier_bill_from_packages: {
+        Args: {
+          _bill_date?: string
+          _due_date?: string
+          _org: string
+          _package_ids: string[]
+          _reference?: string
+          _supplier_id: string
+        }
+        Returns: string
+      }
       create_supplier_bill_from_tickets: {
         Args: {
           _bill_date?: string
@@ -2044,6 +2892,17 @@ export type Database = {
           _reference?: string
           _supplier_id: string
           _ticket_ids: string[]
+        }
+        Returns: string
+      }
+      create_supplier_bill_from_visas: {
+        Args: {
+          _bill_date?: string
+          _due_date?: string
+          _org: string
+          _reference?: string
+          _supplier_id: string
+          _visa_ids: string[]
         }
         Returns: string
       }
@@ -2134,6 +2993,10 @@ export type Database = {
         Returns: string
       }
       current_org_ids: { Args: never; Returns: string[] }
+      dashboard_charts: {
+        Args: { _months?: number; _org: string }
+        Returns: Json
+      }
       dashboard_kpis: { Args: { _month?: string; _org: string }; Returns: Json }
       has_permission: {
         Args: { _code: string; _org: string; _user_id: string }
@@ -2142,6 +3005,25 @@ export type Database = {
       next_document_number: {
         Args: { _doc_type: string; _org: string; _period?: string }
         Returns: number
+      }
+      package_lifecycle_action: {
+        Args: {
+          _action: Database["public"]["Enums"]["package_txn_type"]
+          _agency_service_charge?: number
+          _customer_charge?: number
+          _notes?: string
+          _org: string
+          _package_id: string
+          _penalty?: number
+          _refundable_amount?: number
+          _supplier_fee?: number
+          _txn_date?: string
+        }
+        Returns: string
+      }
+      post_invoice: {
+        Args: { _invoice_id: string; _org: string }
+        Returns: string
       }
       post_journal: {
         Args: {
@@ -2160,6 +3042,10 @@ export type Database = {
       }
       recompute_bill_payment_status: {
         Args: { _bill_id: string }
+        Returns: undefined
+      }
+      recompute_invoice_payment_status: {
+        Args: { _invoice_id: string }
         Returns: undefined
       }
       seed_org_defaults: { Args: { _org: string }; Returns: undefined }
@@ -2212,6 +3098,10 @@ export type Database = {
         }
         Returns: string
       }
+      void_invoice: {
+        Args: { _invoice_id: string; _org: string; _reason?: string }
+        Returns: string
+      }
       void_supplier_bill: {
         Args: { _bill_id: string; _org: string; _reason?: string }
         Returns: string
@@ -2232,6 +3122,20 @@ export type Database = {
       financial_account_kind: "cash" | "bank" | "mobile"
       journal_status: "draft" | "posted" | "reversed"
       org_status: "active" | "suspended" | "trial"
+      package_status:
+        | "draft"
+        | "confirmed"
+        | "in_progress"
+        | "completed"
+        | "cancelled"
+        | "refunded"
+      package_txn_type:
+        | "create"
+        | "confirm"
+        | "start"
+        | "complete"
+        | "cancel"
+        | "refund"
       party_status: "active" | "inactive" | "blocked"
       payment_method: "cash" | "bank" | "mobile" | "card" | "cheque" | "gateway"
       settlement_status: "unpaid" | "partial" | "paid"
@@ -2419,6 +3323,22 @@ export const Constants = {
       financial_account_kind: ["cash", "bank", "mobile"],
       journal_status: ["draft", "posted", "reversed"],
       org_status: ["active", "suspended", "trial"],
+      package_status: [
+        "draft",
+        "confirmed",
+        "in_progress",
+        "completed",
+        "cancelled",
+        "refunded",
+      ],
+      package_txn_type: [
+        "create",
+        "confirm",
+        "start",
+        "complete",
+        "cancel",
+        "refund",
+      ],
       party_status: ["active", "inactive", "blocked"],
       payment_method: ["cash", "bank", "mobile", "card", "cheque", "gateway"],
       settlement_status: ["unpaid", "partial", "paid"],
