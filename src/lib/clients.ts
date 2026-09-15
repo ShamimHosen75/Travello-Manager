@@ -159,14 +159,14 @@ export async function createClient(input: {
     _org: input.orgId,
     _name: input.name,
     _type: input.type,
-    _phone: input.phone || null,
-    _email: input.email || null,
-    _company: input.company || null,
-    _address: input.address || null,
-    _country: input.country || null,
+    _phone: input.phone || undefined,
+    _email: input.email || undefined,
+    _company: input.company || undefined,
+    _address: input.address || undefined,
+    _country: input.country || undefined,
     _opening_balance: input.openingBalance ?? 0,
     _credit_limit: input.creditLimit ?? 0,
-    _notes: input.notes || null,
+    _notes: input.notes || undefined,
   });
   if (error) throw error;
   return data as string;
@@ -223,18 +223,18 @@ export async function createTicketQuick(input: {
   const { data, error } = await supabase.rpc("create_ticket_quick", {
     _org: input.orgId,
     _client_id: input.clientId,
-    _passenger_id: input.passengerId || null,
-    _pnr: input.pnr || null,
-    _airline_name: input.airlineName || null,
-    _origin: input.origin || null,
-    _destination: input.destination || null,
+    _passenger_id: input.passengerId || undefined,
+    _pnr: input.pnr || undefined,
+    _airline_name: input.airlineName || undefined,
+    _origin: input.origin || undefined,
+    _destination: input.destination || undefined,
     _trip_type: input.tripType,
-    _departure_date: input.departureDate || null,
+    _departure_date: input.departureDate || undefined,
     _supplier_cost: input.supplierCost,
     _service_charge: input.serviceCharge,
     _discount: input.discount,
     _selling_price: input.sellingPrice,
-    _remarks: input.remarks || null,
+    _remarks: input.remarks || undefined,
   });
   if (error) throw error;
   return data as string;
