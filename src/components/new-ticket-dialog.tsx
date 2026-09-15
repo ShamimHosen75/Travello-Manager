@@ -81,6 +81,38 @@ export function NewTicketDialog({
     enabled: open && !!selectedClient,
   });
 
+  const airlines = useQuery({ ...airlinesQuery(orgId, ""), enabled: open });
+  const fares = useQuery({
+    ...airlineFaresQuery(orgId, form.airlineId || undefined),
+    enabled: open && !!form.airlineId,
+  });
+  const fare = form.airlineId
+    ? matchFare(fares.data, {
+        origin: form.origin,
+        destination: form.destination,
+        cabinClass: form.cabinClass,
+        tripType: form.tripType,
+      })
+    : undefined;
+  const appliedFare = useRef<string | null>(null);
+
+  // Pre-fill the saved standard fare once per matching route, leaving manual edits alone.
+  useEffect(() => {
+    if (!fare) {
+      appliedFare.current = null;
+      return;
+    }
+    if (appliedFare.current === fare.id) return;
+    appliedFare.current = fare.id;
+    setForm((f) => ({
+      ...f,
+      supplierBaseFare: String(fare.supplier_base_fare),
+      supplierTax: String(fare.supplier_tax),
+      supplierFee: String(fare.supplier_fee),
+      sellingPrice: f.sellingPrice.trim() === "" ? String(fare.selling_price) : f.sellingPrice,
+    }));
+  }, [fare]);
+
   const num = (v: string) => (v.trim() === "" ? 0 : Number(v));
   const supplierCost = num(form.supplierBaseFare) + num(form.supplierTax) + num(form.supplierFee);
   const profit = num(form.sellingPrice) - supplierCost - num(form.discount) - num(form.directExpense);
