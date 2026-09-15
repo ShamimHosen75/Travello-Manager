@@ -117,7 +117,7 @@ function SettingsPage() {
   );
 }
 
-function Row({ label, value }: { label: string; value?: string | null }) {
+function Row({ label, value }: { label: string; value: string | null | undefined }) {
   return (
     <div className="flex items-center justify-between border-b pb-2 last:border-0">
       <span className="text-muted-foreground">{label}</span>
