@@ -18,6 +18,7 @@ export type TicketDetail = {
   pnr: string | null;
   client_id: string;
   passenger_id: string | null;
+  airline_id: string | null;
   airline_name: string | null;
   airline_iata: string | null;
   gds: string | null;
@@ -118,7 +119,7 @@ export function allowedActions(status: TicketStatus): TicketAction[] {
 }
 
 const TICKET_COLUMNS =
-  "id, ticket_no, pnr, client_id, passenger_id, airline_name, airline_iata, gds, cabin_class, origin, destination, trip_type, issue_date, departure_date, return_date, supplier_base_fare, supplier_tax, supplier_fee, supplier_cost, service_charge, discount, direct_expense, selling_price, profit, currency, status, remarks, created_at";
+  "id, ticket_no, pnr, client_id, passenger_id, airline_id, airline_name, airline_iata, gds, cabin_class, origin, destination, trip_type, issue_date, departure_date, return_date, supplier_base_fare, supplier_tax, supplier_fee, supplier_cost, service_charge, discount, direct_expense, selling_price, profit, currency, status, remarks, created_at";
 
 export function ticketListQuery(
   orgId: string | undefined,
