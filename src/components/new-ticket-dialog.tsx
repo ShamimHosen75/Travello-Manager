@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Plane } from "lucide-react";
@@ -16,6 +16,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { airlineFaresQuery, airlinesQuery, matchFare } from "@/lib/airlines";
 import { clientsQuery, money, passengersQuery } from "@/lib/clients";
 import {
   CABIN_LABELS,
@@ -39,6 +40,7 @@ const empty = {
   clientId: "",
   passengerId: "",
   pnr: "",
+  airlineId: "",
   airlineName: "",
   airlineIata: "",
   gds: "",
