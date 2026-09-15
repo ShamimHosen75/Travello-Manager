@@ -1,0 +1,158 @@
+import { Link, useNavigate } from "@tanstack/react-router";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import type { ReactNode } from "react";
+import {
+  BadgeCheck,
+  BookOpen,
+  Briefcase,
+  FileText,
+  LayoutDashboard,
+  LogOut,
+  Package,
+  Plane,
+  Receipt,
+  Settings,
+  Stamp,
+  Truck,
+  Users,
+  Wallet,
+} from "lucide-react";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@/components/ui/sidebar";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import { membershipQuery } from "@/lib/org";
+import { supabase } from "@/integrations/supabase/client";
+
+type NavItem = {
+  label: string;
+  icon: typeof LayoutDashboard;
+  to?: "/dashboard" | "/accounting" | "/settings";
+};
+
+const operations: NavItem[] = [
+  { label: "Dashboard", icon: LayoutDashboard, to: "/dashboard" },
+  { label: "Clients", icon: Users },
+  { label: "Air Tickets", icon: Plane },
+  { label: "Visa Processing", icon: Stamp },
+  { label: "Tour Packages", icon: Package },
+];
+
+const finance: NavItem[] = [
+  { label: "Invoices", icon: FileText },
+  { label: "Payments", icon: Wallet },
+  { label: "Suppliers", icon: Truck },
+  { label: "Expenses", icon: Receipt },
+  { label: "Accounting", icon: BookOpen, to: "/accounting" },
+];
+
+const admin: NavItem[] = [
+  { label: "Reports", icon: Briefcase },
+  { label: "Settings", icon: Settings, to: "/settings" },
+];
+
+function NavGroup({ label, items }: { label: string; items: NavItem[] }) {
+  return (
+    <SidebarGroup>
+      <SidebarGroupLabel>{label}</SidebarGroupLabel>
+      <SidebarGroupContent>
+        <SidebarMenu>
+          {items.map((item) => (
+            <SidebarMenuItem key={item.label}>
+              {item.to ? (
+                <SidebarMenuButton asChild tooltip={item.label}>
+                  <Link to={item.to} activeProps={{ "data-active": true }}>
+                    <item.icon />
+                    <span>{item.label}</span>
+                  </Link>
+                </SidebarMenuButton>
+              ) : (
+                <SidebarMenuButton
+                  disabled
+                  tooltip={`${item.label} — coming next`}
+                  className="cursor-default opacity-50"
+                >
+                  <item.icon />
+                  <span>{item.label}</span>
+                </SidebarMenuButton>
+              )}
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
+      </SidebarGroupContent>
+    </SidebarGroup>
+  );
+}
+
+export function AppShell({ title, children }: { title: string; children: ReactNode }) {
+  const { data: membership } = useQuery(membershipQuery);
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+
+  async function handleSignOut() {
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    await supabase.auth.signOut();
+    navigate({ to: "/auth", replace: true });
+  }
+
+  return (
+    <SidebarProvider>
+      <Sidebar collapsible="icon">
+        <SidebarHeader>
+          <div className="flex items-center gap-2 px-2 py-1.5">
+            <Plane className="h-5 w-5 shrink-0 text-primary" />
+            <div className="min-w-0 group-data-[collapsible=icon]:hidden">
+              <p className="truncate text-sm font-semibold leading-tight">
+                {membership?.organization.name ?? "Travello-Manager"}
+              </p>
+              <p className="truncate text-xs text-muted-foreground">{membership?.role.name ?? "—"}</p>
+            </div>
+          </div>
+        </SidebarHeader>
+        <SidebarContent>
+          <NavGroup label="Operations" items={operations} />
+          <NavGroup label="Finance" items={finance} />
+          <NavGroup label="Administration" items={admin} />
+        </SidebarContent>
+        <SidebarFooter>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton onClick={handleSignOut} tooltip="Sign out">
+                <LogOut />
+                <span>Sign out</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarFooter>
+      </Sidebar>
+      <SidebarInset>
+        <header className="flex h-14 items-center gap-3 border-b px-4">
+          <SidebarTrigger />
+          <Separator orientation="vertical" className="h-5" />
+          <h1 className="text-sm font-semibold">{title}</h1>
+          {membership && (
+            <Badge variant="secondary" className="ml-auto gap-1">
+              <BadgeCheck className="h-3 w-3" />
+              {membership.organization.base_currency}
+            </Badge>
+          )}
+        </header>
+        <div className="flex-1 p-4 md:p-6">{children}</div>
+      </SidebarInset>
+    </SidebarProvider>
+  );
+}
