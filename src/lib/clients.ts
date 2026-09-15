@@ -159,14 +159,14 @@ export async function createClient(input: {
     _org: input.orgId,
     _name: input.name,
     _type: input.type,
-    _phone: input.phone || undefined,
-    _email: input.email || undefined,
-    _company: input.company || undefined,
-    _address: input.address || undefined,
-    _country: input.country || undefined,
     _opening_balance: input.openingBalance ?? 0,
     _credit_limit: input.creditLimit ?? 0,
-    _notes: input.notes || undefined,
+    ...(input.phone ? { _phone: input.phone } : {}),
+    ...(input.email ? { _email: input.email } : {}),
+    ...(input.company ? { _company: input.company } : {}),
+    ...(input.address ? { _address: input.address } : {}),
+    ...(input.country ? { _country: input.country } : {}),
+    ...(input.notes ? { _notes: input.notes } : {}),
   });
   if (error) throw error;
   return data as string;
