@@ -193,6 +193,7 @@ export async function createTicket(input: {
   clientId: string;
   passengerId?: string;
   pnr?: string;
+  airlineId?: string;
   airlineName?: string;
   airlineIata?: string;
   gds?: string;
@@ -228,6 +229,7 @@ export async function createTicket(input: {
     _status: input.status,
     ...(input.passengerId ? { _passenger_id: input.passengerId } : {}),
     ...(input.pnr ? { _pnr: input.pnr } : {}),
+    ...(input.airlineId ? { _airline_id: input.airlineId } : {}),
     ...(input.airlineName ? { _airline_name: input.airlineName } : {}),
     ...(input.airlineIata ? { _airline_iata: input.airlineIata } : {}),
     ...(input.gds ? { _gds: input.gds } : {}),
