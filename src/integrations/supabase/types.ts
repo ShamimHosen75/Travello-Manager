@@ -787,18 +787,110 @@ export type Database = {
           },
         ]
       }
+      ticket_transactions: {
+        Row: {
+          agency_service_charge: number
+          airline_penalty: number
+          created_at: string
+          created_by: string | null
+          customer_charge: number
+          fare_difference: number
+          from_status: Database["public"]["Enums"]["ticket_status"] | null
+          id: string
+          journal_entry_id: string | null
+          notes: string | null
+          organization_id: string
+          profit_delta: number
+          refundable_amount: number
+          supplier_cost_delta: number
+          supplier_fee: number
+          ticket_id: string
+          to_status: Database["public"]["Enums"]["ticket_status"]
+          txn_date: string
+          txn_type: Database["public"]["Enums"]["ticket_txn_type"]
+        }
+        Insert: {
+          agency_service_charge?: number
+          airline_penalty?: number
+          created_at?: string
+          created_by?: string | null
+          customer_charge?: number
+          fare_difference?: number
+          from_status?: Database["public"]["Enums"]["ticket_status"] | null
+          id?: string
+          journal_entry_id?: string | null
+          notes?: string | null
+          organization_id: string
+          profit_delta?: number
+          refundable_amount?: number
+          supplier_cost_delta?: number
+          supplier_fee?: number
+          ticket_id: string
+          to_status: Database["public"]["Enums"]["ticket_status"]
+          txn_date?: string
+          txn_type: Database["public"]["Enums"]["ticket_txn_type"]
+        }
+        Update: {
+          agency_service_charge?: number
+          airline_penalty?: number
+          created_at?: string
+          created_by?: string | null
+          customer_charge?: number
+          fare_difference?: number
+          from_status?: Database["public"]["Enums"]["ticket_status"] | null
+          id?: string
+          journal_entry_id?: string | null
+          notes?: string | null
+          organization_id?: string
+          profit_delta?: number
+          refundable_amount?: number
+          supplier_cost_delta?: number
+          supplier_fee?: number
+          ticket_id?: string
+          to_status?: Database["public"]["Enums"]["ticket_status"]
+          txn_date?: string
+          txn_type?: Database["public"]["Enums"]["ticket_txn_type"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ticket_transactions_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ticket_transactions_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ticket_transactions_ticket_id_fkey"
+            columns: ["ticket_id"]
+            isOneToOne: false
+            referencedRelation: "tickets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       tickets: {
         Row: {
+          airline_iata: string | null
           airline_name: string | null
           base_fare: number
           branch_id: string | null
+          cabin_class: Database["public"]["Enums"]["cabin_class"]
           client_id: string
           created_at: string
           created_by: string | null
           currency: string
           departure_date: string | null
           destination: string | null
+          direct_expense: number
           discount: number
+          gds: string | null
           id: string
           issue_date: string
           organization_id: string
@@ -811,7 +903,10 @@ export type Database = {
           selling_price: number
           service_charge: number
           status: Database["public"]["Enums"]["ticket_status"]
+          supplier_base_fare: number
           supplier_cost: number
+          supplier_fee: number
+          supplier_tax: number
           tax: number
           ticket_no: string
           trip_type: Database["public"]["Enums"]["trip_type"]
@@ -819,16 +914,20 @@ export type Database = {
           updated_by: string | null
         }
         Insert: {
+          airline_iata?: string | null
           airline_name?: string | null
           base_fare?: number
           branch_id?: string | null
+          cabin_class?: Database["public"]["Enums"]["cabin_class"]
           client_id: string
           created_at?: string
           created_by?: string | null
           currency?: string
           departure_date?: string | null
           destination?: string | null
+          direct_expense?: number
           discount?: number
+          gds?: string | null
           id?: string
           issue_date?: string
           organization_id: string
@@ -841,7 +940,10 @@ export type Database = {
           selling_price?: number
           service_charge?: number
           status?: Database["public"]["Enums"]["ticket_status"]
+          supplier_base_fare?: number
           supplier_cost?: number
+          supplier_fee?: number
+          supplier_tax?: number
           tax?: number
           ticket_no: string
           trip_type?: Database["public"]["Enums"]["trip_type"]
@@ -849,16 +951,20 @@ export type Database = {
           updated_by?: string | null
         }
         Update: {
+          airline_iata?: string | null
           airline_name?: string | null
           base_fare?: number
           branch_id?: string | null
+          cabin_class?: Database["public"]["Enums"]["cabin_class"]
           client_id?: string
           created_at?: string
           created_by?: string | null
           currency?: string
           departure_date?: string | null
           destination?: string | null
+          direct_expense?: number
           discount?: number
+          gds?: string | null
           id?: string
           issue_date?: string
           organization_id?: string
@@ -871,7 +977,10 @@ export type Database = {
           selling_price?: number
           service_charge?: number
           status?: Database["public"]["Enums"]["ticket_status"]
+          supplier_base_fare?: number
           supplier_cost?: number
+          supplier_fee?: number
+          supplier_tax?: number
           tax?: number
           ticket_no?: string
           trip_type?: Database["public"]["Enums"]["trip_type"]
@@ -959,6 +1068,34 @@ export type Database = {
         }
         Returns: string
       }
+      create_ticket: {
+        Args: {
+          _airline_iata?: string
+          _airline_name?: string
+          _cabin_class?: Database["public"]["Enums"]["cabin_class"]
+          _client_id: string
+          _departure_date?: string
+          _destination?: string
+          _direct_expense?: number
+          _discount?: number
+          _gds?: string
+          _issue_date?: string
+          _org: string
+          _origin?: string
+          _passenger_id?: string
+          _pnr?: string
+          _remarks?: string
+          _return_date?: string
+          _selling_price?: number
+          _service_charge?: number
+          _status?: Database["public"]["Enums"]["ticket_status"]
+          _supplier_base_fare?: number
+          _supplier_fee?: number
+          _supplier_tax?: number
+          _trip_type?: Database["public"]["Enums"]["trip_type"]
+        }
+        Returns: string
+      }
       create_ticket_quick: {
         Args: {
           _airline_name?: string
@@ -999,6 +1136,22 @@ export type Database = {
         Returns: string
       }
       seed_org_defaults: { Args: { _org: string }; Returns: undefined }
+      ticket_lifecycle_action: {
+        Args: {
+          _action: Database["public"]["Enums"]["ticket_txn_type"]
+          _agency_service_charge?: number
+          _airline_penalty?: number
+          _customer_charge?: number
+          _fare_difference?: number
+          _notes?: string
+          _org: string
+          _refundable_amount?: number
+          _supplier_fee?: number
+          _ticket_id: string
+          _txn_date?: string
+        }
+        Returns: string
+      }
     }
     Enums: {
       account_type:
@@ -1008,6 +1161,7 @@ export type Database = {
         | "revenue"
         | "cost_of_sales"
         | "expense"
+      cabin_class: "economy" | "premium_economy" | "business" | "first"
       client_type: "individual" | "corporate" | "agent" | "sub_agent"
       financial_account_kind: "cash" | "bank" | "mobile"
       journal_status: "draft" | "posted" | "reversed"
@@ -1021,6 +1175,13 @@ export type Database = {
         | "cancelled"
         | "refund_requested"
         | "refunded"
+      ticket_txn_type:
+        | "issue"
+        | "reissue"
+        | "void"
+        | "cancel"
+        | "refund_request"
+        | "refund"
       trip_type: "oneway" | "round" | "multicity"
     }
     CompositeTypes: {
@@ -1157,6 +1318,7 @@ export const Constants = {
         "cost_of_sales",
         "expense",
       ],
+      cabin_class: ["economy", "premium_economy", "business", "first"],
       client_type: ["individual", "corporate", "agent", "sub_agent"],
       financial_account_kind: ["cash", "bank", "mobile"],
       journal_status: ["draft", "posted", "reversed"],
@@ -1170,6 +1332,14 @@ export const Constants = {
         "cancelled",
         "refund_requested",
         "refunded",
+      ],
+      ticket_txn_type: [
+        "issue",
+        "reissue",
+        "void",
+        "cancel",
+        "refund_request",
+        "refund",
       ],
       trip_type: ["oneway", "round", "multicity"],
     },
