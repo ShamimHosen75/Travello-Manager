@@ -75,6 +75,148 @@ export type Database = {
           },
         ]
       }
+      airline_fares: {
+        Row: {
+          airline_id: string
+          cabin_class: Database["public"]["Enums"]["cabin_class"]
+          created_at: string
+          created_by: string | null
+          currency: string
+          destination: string
+          id: string
+          is_active: boolean
+          organization_id: string
+          origin: string
+          selling_price: number
+          supplier_base_fare: number
+          supplier_fee: number
+          supplier_tax: number
+          trip_type: Database["public"]["Enums"]["trip_type"]
+          updated_at: string | null
+        }
+        Insert: {
+          airline_id: string
+          cabin_class?: Database["public"]["Enums"]["cabin_class"]
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          destination: string
+          id?: string
+          is_active?: boolean
+          organization_id: string
+          origin: string
+          selling_price?: number
+          supplier_base_fare?: number
+          supplier_fee?: number
+          supplier_tax?: number
+          trip_type?: Database["public"]["Enums"]["trip_type"]
+          updated_at?: string | null
+        }
+        Update: {
+          airline_id?: string
+          cabin_class?: Database["public"]["Enums"]["cabin_class"]
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          destination?: string
+          id?: string
+          is_active?: boolean
+          organization_id?: string
+          origin?: string
+          selling_price?: number
+          supplier_base_fare?: number
+          supplier_fee?: number
+          supplier_tax?: number
+          trip_type?: Database["public"]["Enums"]["trip_type"]
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "airline_fares_airline_id_fkey"
+            columns: ["airline_id"]
+            isOneToOne: false
+            referencedRelation: "airlines"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "airline_fares_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      airlines: {
+        Row: {
+          country: string | null
+          created_at: string
+          created_by: string | null
+          default_supplier_id: string | null
+          iata_code: string | null
+          icao_code: string | null
+          id: string
+          is_active: boolean
+          name: string
+          notes: string | null
+          organization_id: string
+          updated_at: string | null
+          updated_by: string | null
+        }
+        Insert: {
+          country?: string | null
+          created_at?: string
+          created_by?: string | null
+          default_supplier_id?: string | null
+          iata_code?: string | null
+          icao_code?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          notes?: string | null
+          organization_id: string
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Update: {
+          country?: string | null
+          created_at?: string
+          created_by?: string | null
+          default_supplier_id?: string | null
+          iata_code?: string | null
+          icao_code?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          notes?: string | null
+          organization_id?: string
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "airlines_default_supplier_id_fkey"
+            columns: ["default_supplier_id"]
+            isOneToOne: false
+            referencedRelation: "suppliers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "airlines_default_supplier_id_fkey"
+            columns: ["default_supplier_id"]
+            isOneToOne: false
+            referencedRelation: "v_supplier_payables"
+            referencedColumns: ["supplier_id"]
+          },
+          {
+            foreignKeyName: "airlines_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       audit_logs: {
         Row: {
           action: string
@@ -1300,6 +1442,7 @@ export type Database = {
       tickets: {
         Row: {
           airline_iata: string | null
+          airline_id: string | null
           airline_name: string | null
           base_fare: number
           branch_id: string | null
@@ -1339,6 +1482,7 @@ export type Database = {
         }
         Insert: {
           airline_iata?: string | null
+          airline_id?: string | null
           airline_name?: string | null
           base_fare?: number
           branch_id?: string | null
@@ -1378,6 +1522,7 @@ export type Database = {
         }
         Update: {
           airline_iata?: string | null
+          airline_id?: string | null
           airline_name?: string | null
           base_fare?: number
           branch_id?: string | null
@@ -1416,6 +1561,13 @@ export type Database = {
           updated_by?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "tickets_airline_id_fkey"
+            columns: ["airline_id"]
+            isOneToOne: false
+            referencedRelation: "airlines"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "tickets_branch_id_fkey"
             columns: ["branch_id"]
@@ -1561,6 +1713,18 @@ export type Database = {
         Args: { _code: string; _org: string }
         Returns: string
       }
+      create_airline: {
+        Args: {
+          _country?: string
+          _default_supplier_id?: string
+          _iata_code?: string
+          _icao_code?: string
+          _name: string
+          _notes?: string
+          _org: string
+        }
+        Returns: string
+      }
       create_client: {
         Args: {
           _address?: string
@@ -1644,6 +1808,7 @@ export type Database = {
       create_ticket: {
         Args: {
           _airline_iata?: string
+          _airline_id?: string
           _airline_name?: string
           _cabin_class?: Database["public"]["Enums"]["cabin_class"]
           _client_id: string
@@ -1730,6 +1895,21 @@ export type Database = {
           _supplier_fee?: number
           _ticket_id: string
           _txn_date?: string
+        }
+        Returns: string
+      }
+      upsert_airline_fare: {
+        Args: {
+          _airline_id: string
+          _cabin_class?: Database["public"]["Enums"]["cabin_class"]
+          _destination: string
+          _org: string
+          _origin: string
+          _selling_price?: number
+          _supplier_base_fare?: number
+          _supplier_fee?: number
+          _supplier_tax?: number
+          _trip_type?: Database["public"]["Enums"]["trip_type"]
         }
         Returns: string
       }

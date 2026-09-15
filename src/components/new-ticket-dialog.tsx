@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Plane } from "lucide-react";
@@ -16,6 +16,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { airlineFaresQuery, airlinesQuery, matchFare } from "@/lib/airlines";
 import { clientsQuery, money, passengersQuery } from "@/lib/clients";
 import {
   CABIN_LABELS,
@@ -39,6 +40,7 @@ const empty = {
   clientId: "",
   passengerId: "",
   pnr: "",
+  airlineId: "",
   airlineName: "",
   airlineIata: "",
   gds: "",
@@ -79,6 +81,38 @@ export function NewTicketDialog({
     enabled: open && !!selectedClient,
   });
 
+  const airlines = useQuery({ ...airlinesQuery(orgId, ""), enabled: open });
+  const fares = useQuery({
+    ...airlineFaresQuery(orgId, form.airlineId || undefined),
+    enabled: open && !!form.airlineId,
+  });
+  const fare = form.airlineId
+    ? matchFare(fares.data, {
+        origin: form.origin,
+        destination: form.destination,
+        cabinClass: form.cabinClass,
+        tripType: form.tripType,
+      })
+    : undefined;
+  const appliedFare = useRef<string | null>(null);
+
+  // Pre-fill the saved standard fare once per matching route, leaving manual edits alone.
+  useEffect(() => {
+    if (!fare) {
+      appliedFare.current = null;
+      return;
+    }
+    if (appliedFare.current === fare.id) return;
+    appliedFare.current = fare.id;
+    setForm((f) => ({
+      ...f,
+      supplierBaseFare: String(fare.supplier_base_fare),
+      supplierTax: String(fare.supplier_tax),
+      supplierFee: String(fare.supplier_fee),
+      sellingPrice: f.sellingPrice.trim() === "" ? String(fare.selling_price) : f.sellingPrice,
+    }));
+  }, [fare]);
+
   const num = (v: string) => (v.trim() === "" ? 0 : Number(v));
   const supplierCost = num(form.supplierBaseFare) + num(form.supplierTax) + num(form.supplierFee);
   const profit = num(form.sellingPrice) - supplierCost - num(form.discount) - num(form.directExpense);
@@ -101,6 +135,7 @@ export function NewTicketDialog({
         status: form.status,
         ...(form.passengerId ? { passengerId: form.passengerId } : {}),
         ...(form.pnr ? { pnr: form.pnr } : {}),
+        ...(form.airlineId ? { airlineId: form.airlineId } : {}),
         ...(form.airlineName ? { airlineName: form.airlineName } : {}),
         ...(form.airlineIata ? { airlineIata: form.airlineIata } : {}),
         ...(form.gds ? { gds: form.gds } : {}),
@@ -197,26 +232,47 @@ export function NewTicketDialog({
             <Input id="t-pnr" value={form.pnr} onChange={(e) => set("pnr")(e.target.value)} />
           </div>
 
-          <div className="grid gap-2">
-            <Label htmlFor="t-airline">Airline</Label>
-            <Input
-              id="t-airline"
-              value={form.airlineName}
-              onChange={(e) => set("airlineName")(e.target.value)}
-              placeholder="Biman Bangladesh"
-            />
-          </div>
+          {(airlines.data ?? []).length > 0 ? (
+            <div className="grid gap-2 sm:col-span-2">
+              <Label htmlFor="t-airline">Airline</Label>
+              <Select value={form.airlineId} onValueChange={set("airlineId")}>
+                <SelectTrigger id="t-airline">
+                  <SelectValue placeholder="Choose an airline" />
+                </SelectTrigger>
+                <SelectContent>
+                  {airlines.data!.map((a) => (
+                    <SelectItem key={a.id} value={a.id}>
+                      {a.name}
+                      {a.iata_code ? ` · ${a.iata_code}` : ""}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          ) : (
+            <>
+              <div className="grid gap-2">
+                <Label htmlFor="t-airline">Airline</Label>
+                <Input
+                  id="t-airline"
+                  value={form.airlineName}
+                  onChange={(e) => set("airlineName")(e.target.value)}
+                  placeholder="Biman Bangladesh"
+                />
+              </div>
 
-          <div className="grid gap-2">
-            <Label htmlFor="t-iata">Airline code</Label>
-            <Input
-              id="t-iata"
-              maxLength={3}
-              value={form.airlineIata}
-              onChange={(e) => set("airlineIata")(e.target.value.toUpperCase())}
-              placeholder="BG"
-            />
-          </div>
+              <div className="grid gap-2">
+                <Label htmlFor="t-iata">Airline code</Label>
+                <Input
+                  id="t-iata"
+                  maxLength={3}
+                  value={form.airlineIata}
+                  onChange={(e) => set("airlineIata")(e.target.value.toUpperCase())}
+                  placeholder="BG"
+                />
+              </div>
+            </>
+          )}
 
           <div className="grid gap-2">
             <Label htmlFor="t-cabin">Class</Label>
@@ -419,6 +475,13 @@ export function NewTicketDialog({
               onChange={(e) => set("remarks")(e.target.value)}
             />
           </div>
+
+          {fare && (
+            <p className="text-xs text-muted-foreground sm:col-span-3">
+              Filled in from the saved standard fare for {fare.origin} → {fare.destination}. You can still
+              change any figure.
+            </p>
+          )}
 
           <div className="rounded-md bg-muted px-3 py-2 text-sm sm:col-span-3">
             Supplier cost <span className="font-semibold">{money(supplierCost, currency)}</span> · expected

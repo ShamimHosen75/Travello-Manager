@@ -10,6 +10,7 @@ import {
   LogOut,
   Package,
   Plane,
+  PlaneTakeoff,
   Receipt,
   Settings,
   Stamp,
@@ -40,13 +41,21 @@ import { supabase } from "@/integrations/supabase/client";
 type NavItem = {
   label: string;
   icon: typeof LayoutDashboard;
-  to?: "/dashboard" | "/accounting" | "/settings" | "/clients" | "/tickets" | "/suppliers";
+  to?:
+    | "/dashboard"
+    | "/accounting"
+    | "/settings"
+    | "/clients"
+    | "/tickets"
+    | "/suppliers"
+    | "/airlines";
 };
 
 const operations: NavItem[] = [
   { label: "Dashboard", icon: LayoutDashboard, to: "/dashboard" },
   { label: "Clients", icon: Users, to: "/clients" },
   { label: "Air Tickets", icon: Plane, to: "/tickets" },
+  { label: "Airlines", icon: PlaneTakeoff, to: "/airlines" },
   { label: "Visa Processing", icon: Stamp },
   { label: "Tour Packages", icon: Package },
 ];

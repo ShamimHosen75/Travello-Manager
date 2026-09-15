@@ -16,6 +16,8 @@ import { Route as AuthenticatedAccountingRouteImport } from './routes/_authentic
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
+import { Route as AuthenticatedAirlinesIndexRouteImport } from './routes/_authenticated/airlines.index'
+import { Route as AuthenticatedAirlinesAirlineIdRouteImport } from './routes/_authenticated/airlines.$airlineId'
 import { Route as AuthenticatedClientsIndexRouteImport } from './routes/_authenticated/clients.index'
 import { Route as AuthenticatedClientsClientIdRouteImport } from './routes/_authenticated/clients.$clientId'
 import { Route as AuthenticatedSuppliersIndexRouteImport } from './routes/_authenticated/suppliers.index'
@@ -57,6 +59,18 @@ const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAirlinesIndexRoute =
+  AuthenticatedAirlinesIndexRouteImport.update({
+    id: '/airlines/',
+    path: '/airlines/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAirlinesAirlineIdRoute =
+  AuthenticatedAirlinesAirlineIdRouteImport.update({
+    id: '/airlines/$airlineId',
+    path: '/airlines/$airlineId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedClientsIndexRoute =
   AuthenticatedClientsIndexRouteImport.update({
     id: '/clients/',
@@ -101,9 +115,11 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/settings': typeof AuthenticatedSettingsRoute
+  '/airlines/$airlineId': typeof AuthenticatedAirlinesAirlineIdRoute
   '/clients/$clientId': typeof AuthenticatedClientsClientIdRoute
   '/suppliers/$supplierId': typeof AuthenticatedSuppliersSupplierIdRoute
   '/tickets/$ticketId': typeof AuthenticatedTicketsTicketIdRoute
+  '/airlines/': typeof AuthenticatedAirlinesIndexRoute
   '/clients/': typeof AuthenticatedClientsIndexRoute
   '/suppliers/': typeof AuthenticatedSuppliersIndexRoute
   '/tickets/': typeof AuthenticatedTicketsIndexRoute
@@ -115,9 +131,11 @@ export interface FileRoutesByTo {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/settings': typeof AuthenticatedSettingsRoute
+  '/airlines/$airlineId': typeof AuthenticatedAirlinesAirlineIdRoute
   '/clients/$clientId': typeof AuthenticatedClientsClientIdRoute
   '/suppliers/$supplierId': typeof AuthenticatedSuppliersSupplierIdRoute
   '/tickets/$ticketId': typeof AuthenticatedTicketsTicketIdRoute
+  '/airlines': typeof AuthenticatedAirlinesIndexRoute
   '/clients': typeof AuthenticatedClientsIndexRoute
   '/suppliers': typeof AuthenticatedSuppliersIndexRoute
   '/tickets': typeof AuthenticatedTicketsIndexRoute
@@ -131,9 +149,11 @@ export interface FileRoutesById {
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
+  '/_authenticated/airlines/$airlineId': typeof AuthenticatedAirlinesAirlineIdRoute
   '/_authenticated/clients/$clientId': typeof AuthenticatedClientsClientIdRoute
   '/_authenticated/suppliers/$supplierId': typeof AuthenticatedSuppliersSupplierIdRoute
   '/_authenticated/tickets/$ticketId': typeof AuthenticatedTicketsTicketIdRoute
+  '/_authenticated/airlines/': typeof AuthenticatedAirlinesIndexRoute
   '/_authenticated/clients/': typeof AuthenticatedClientsIndexRoute
   '/_authenticated/suppliers/': typeof AuthenticatedSuppliersIndexRoute
   '/_authenticated/tickets/': typeof AuthenticatedTicketsIndexRoute
@@ -147,9 +167,11 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/onboarding'
     | '/settings'
+    | '/airlines/$airlineId'
     | '/clients/$clientId'
     | '/suppliers/$supplierId'
     | '/tickets/$ticketId'
+    | '/airlines/'
     | '/clients/'
     | '/suppliers/'
     | '/tickets/'
@@ -161,9 +183,11 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/onboarding'
     | '/settings'
+    | '/airlines/$airlineId'
     | '/clients/$clientId'
     | '/suppliers/$supplierId'
     | '/tickets/$ticketId'
+    | '/airlines'
     | '/clients'
     | '/suppliers'
     | '/tickets'
@@ -176,9 +200,11 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard'
     | '/_authenticated/onboarding'
     | '/_authenticated/settings'
+    | '/_authenticated/airlines/$airlineId'
     | '/_authenticated/clients/$clientId'
     | '/_authenticated/suppliers/$supplierId'
     | '/_authenticated/tickets/$ticketId'
+    | '/_authenticated/airlines/'
     | '/_authenticated/clients/'
     | '/_authenticated/suppliers/'
     | '/_authenticated/tickets/'
@@ -241,6 +267,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSettingsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/airlines/': {
+      id: '/_authenticated/airlines/'
+      path: '/airlines'
+      fullPath: '/airlines/'
+      preLoaderRoute: typeof AuthenticatedAirlinesIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/airlines/$airlineId': {
+      id: '/_authenticated/airlines/$airlineId'
+      path: '/airlines/$airlineId'
+      fullPath: '/airlines/$airlineId'
+      preLoaderRoute: typeof AuthenticatedAirlinesAirlineIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/clients/': {
       id: '/_authenticated/clients/'
       path: '/clients'
@@ -291,9 +331,11 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
+  AuthenticatedAirlinesAirlineIdRoute: typeof AuthenticatedAirlinesAirlineIdRoute
   AuthenticatedClientsClientIdRoute: typeof AuthenticatedClientsClientIdRoute
   AuthenticatedSuppliersSupplierIdRoute: typeof AuthenticatedSuppliersSupplierIdRoute
   AuthenticatedTicketsTicketIdRoute: typeof AuthenticatedTicketsTicketIdRoute
+  AuthenticatedAirlinesIndexRoute: typeof AuthenticatedAirlinesIndexRoute
   AuthenticatedClientsIndexRoute: typeof AuthenticatedClientsIndexRoute
   AuthenticatedSuppliersIndexRoute: typeof AuthenticatedSuppliersIndexRoute
   AuthenticatedTicketsIndexRoute: typeof AuthenticatedTicketsIndexRoute
@@ -304,9 +346,11 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
+  AuthenticatedAirlinesAirlineIdRoute: AuthenticatedAirlinesAirlineIdRoute,
   AuthenticatedClientsClientIdRoute: AuthenticatedClientsClientIdRoute,
   AuthenticatedSuppliersSupplierIdRoute: AuthenticatedSuppliersSupplierIdRoute,
   AuthenticatedTicketsTicketIdRoute: AuthenticatedTicketsTicketIdRoute,
+  AuthenticatedAirlinesIndexRoute: AuthenticatedAirlinesIndexRoute,
   AuthenticatedClientsIndexRoute: AuthenticatedClientsIndexRoute,
   AuthenticatedSuppliersIndexRoute: AuthenticatedSuppliersIndexRoute,
   AuthenticatedTicketsIndexRoute: AuthenticatedTicketsIndexRoute,
