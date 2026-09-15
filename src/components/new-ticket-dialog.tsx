@@ -232,26 +232,47 @@ export function NewTicketDialog({
             <Input id="t-pnr" value={form.pnr} onChange={(e) => set("pnr")(e.target.value)} />
           </div>
 
-          <div className="grid gap-2">
-            <Label htmlFor="t-airline">Airline</Label>
-            <Input
-              id="t-airline"
-              value={form.airlineName}
-              onChange={(e) => set("airlineName")(e.target.value)}
-              placeholder="Biman Bangladesh"
-            />
-          </div>
+          {(airlines.data ?? []).length > 0 ? (
+            <div className="grid gap-2 sm:col-span-2">
+              <Label htmlFor="t-airline">Airline</Label>
+              <Select value={form.airlineId} onValueChange={set("airlineId")}>
+                <SelectTrigger id="t-airline">
+                  <SelectValue placeholder="Choose an airline" />
+                </SelectTrigger>
+                <SelectContent>
+                  {airlines.data!.map((a) => (
+                    <SelectItem key={a.id} value={a.id}>
+                      {a.name}
+                      {a.iata_code ? ` · ${a.iata_code}` : ""}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          ) : (
+            <>
+              <div className="grid gap-2">
+                <Label htmlFor="t-airline">Airline</Label>
+                <Input
+                  id="t-airline"
+                  value={form.airlineName}
+                  onChange={(e) => set("airlineName")(e.target.value)}
+                  placeholder="Biman Bangladesh"
+                />
+              </div>
 
-          <div className="grid gap-2">
-            <Label htmlFor="t-iata">Airline code</Label>
-            <Input
-              id="t-iata"
-              maxLength={3}
-              value={form.airlineIata}
-              onChange={(e) => set("airlineIata")(e.target.value.toUpperCase())}
-              placeholder="BG"
-            />
-          </div>
+              <div className="grid gap-2">
+                <Label htmlFor="t-iata">Airline code</Label>
+                <Input
+                  id="t-iata"
+                  maxLength={3}
+                  value={form.airlineIata}
+                  onChange={(e) => set("airlineIata")(e.target.value.toUpperCase())}
+                  placeholder="BG"
+                />
+              </div>
+            </>
+          )}
 
           <div className="grid gap-2">
             <Label htmlFor="t-cabin">Class</Label>
