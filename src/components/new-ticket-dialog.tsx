@@ -135,6 +135,7 @@ export function NewTicketDialog({
         status: form.status,
         ...(form.passengerId ? { passengerId: form.passengerId } : {}),
         ...(form.pnr ? { pnr: form.pnr } : {}),
+        ...(form.airlineId ? { airlineId: form.airlineId } : {}),
         ...(form.airlineName ? { airlineName: form.airlineName } : {}),
         ...(form.airlineIata ? { airlineIata: form.airlineIata } : {}),
         ...(form.gds ? { gds: form.gds } : {}),
