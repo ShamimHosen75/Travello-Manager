@@ -40,7 +40,14 @@ import { supabase } from "@/integrations/supabase/client";
 type NavItem = {
   label: string;
   icon: typeof LayoutDashboard;
-  to?: "/dashboard" | "/accounting" | "/settings" | "/clients" | "/tickets" | "/suppliers";
+  to?:
+    | "/dashboard"
+    | "/accounting"
+    | "/settings"
+    | "/clients"
+    | "/tickets"
+    | "/suppliers"
+    | "/airlines";
 };
 
 const operations: NavItem[] = [
