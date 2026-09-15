@@ -1626,6 +1626,262 @@ export type Database = {
           },
         ]
       }
+      visa_applications: {
+        Row: {
+          application_no: string
+          applied_date: string
+          branch_id: string | null
+          client_id: string
+          country: string
+          created_at: string
+          created_by: string | null
+          currency: string
+          decision_date: string | null
+          direct_expense: number
+          discount: number
+          embassy: string | null
+          embassy_fee: number
+          entry_type: string | null
+          expected_date: string | null
+          id: string
+          organization_id: string
+          passenger_id: string | null
+          profit: number
+          remarks: string | null
+          selling_price: number
+          service_charge: number
+          status: Database["public"]["Enums"]["visa_status"]
+          submitted_date: string | null
+          supplier_bill_id: string | null
+          supplier_cost: number
+          supplier_fee: number
+          supplier_id: string | null
+          supplier_ref: string | null
+          updated_at: string | null
+          updated_by: string | null
+          visa_expiry_date: string | null
+          visa_issue_date: string | null
+          visa_number: string | null
+          visa_type: string | null
+        }
+        Insert: {
+          application_no: string
+          applied_date?: string
+          branch_id?: string | null
+          client_id: string
+          country: string
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          decision_date?: string | null
+          direct_expense?: number
+          discount?: number
+          embassy?: string | null
+          embassy_fee?: number
+          entry_type?: string | null
+          expected_date?: string | null
+          id?: string
+          organization_id: string
+          passenger_id?: string | null
+          profit?: number
+          remarks?: string | null
+          selling_price?: number
+          service_charge?: number
+          status?: Database["public"]["Enums"]["visa_status"]
+          submitted_date?: string | null
+          supplier_bill_id?: string | null
+          supplier_cost?: number
+          supplier_fee?: number
+          supplier_id?: string | null
+          supplier_ref?: string | null
+          updated_at?: string | null
+          updated_by?: string | null
+          visa_expiry_date?: string | null
+          visa_issue_date?: string | null
+          visa_number?: string | null
+          visa_type?: string | null
+        }
+        Update: {
+          application_no?: string
+          applied_date?: string
+          branch_id?: string | null
+          client_id?: string
+          country?: string
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          decision_date?: string | null
+          direct_expense?: number
+          discount?: number
+          embassy?: string | null
+          embassy_fee?: number
+          entry_type?: string | null
+          expected_date?: string | null
+          id?: string
+          organization_id?: string
+          passenger_id?: string | null
+          profit?: number
+          remarks?: string | null
+          selling_price?: number
+          service_charge?: number
+          status?: Database["public"]["Enums"]["visa_status"]
+          submitted_date?: string | null
+          supplier_bill_id?: string | null
+          supplier_cost?: number
+          supplier_fee?: number
+          supplier_id?: string | null
+          supplier_ref?: string | null
+          updated_at?: string | null
+          updated_by?: string | null
+          visa_expiry_date?: string | null
+          visa_issue_date?: string | null
+          visa_number?: string | null
+          visa_type?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "visa_applications_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "visa_applications_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "visa_applications_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "visa_applications_passenger_id_fkey"
+            columns: ["passenger_id"]
+            isOneToOne: false
+            referencedRelation: "passengers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "visa_applications_supplier_bill_id_fkey"
+            columns: ["supplier_bill_id"]
+            isOneToOne: false
+            referencedRelation: "supplier_bills"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "visa_applications_supplier_bill_id_fkey"
+            columns: ["supplier_bill_id"]
+            isOneToOne: false
+            referencedRelation: "v_supplier_bill_balances"
+            referencedColumns: ["bill_id"]
+          },
+          {
+            foreignKeyName: "visa_applications_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "suppliers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "visa_applications_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "v_supplier_payables"
+            referencedColumns: ["supplier_id"]
+          },
+        ]
+      }
+      visa_transactions: {
+        Row: {
+          agency_service_charge: number
+          application_id: string
+          created_at: string
+          created_by: string | null
+          customer_charge: number
+          from_status: Database["public"]["Enums"]["visa_status"] | null
+          id: string
+          journal_entry_id: string | null
+          notes: string | null
+          organization_id: string
+          penalty: number
+          profit_delta: number
+          refundable_amount: number
+          supplier_cost_delta: number
+          supplier_fee: number
+          to_status: Database["public"]["Enums"]["visa_status"]
+          txn_date: string
+          txn_type: Database["public"]["Enums"]["visa_txn_type"]
+        }
+        Insert: {
+          agency_service_charge?: number
+          application_id: string
+          created_at?: string
+          created_by?: string | null
+          customer_charge?: number
+          from_status?: Database["public"]["Enums"]["visa_status"] | null
+          id?: string
+          journal_entry_id?: string | null
+          notes?: string | null
+          organization_id: string
+          penalty?: number
+          profit_delta?: number
+          refundable_amount?: number
+          supplier_cost_delta?: number
+          supplier_fee?: number
+          to_status: Database["public"]["Enums"]["visa_status"]
+          txn_date?: string
+          txn_type: Database["public"]["Enums"]["visa_txn_type"]
+        }
+        Update: {
+          agency_service_charge?: number
+          application_id?: string
+          created_at?: string
+          created_by?: string | null
+          customer_charge?: number
+          from_status?: Database["public"]["Enums"]["visa_status"] | null
+          id?: string
+          journal_entry_id?: string | null
+          notes?: string | null
+          organization_id?: string
+          penalty?: number
+          profit_delta?: number
+          refundable_amount?: number
+          supplier_cost_delta?: number
+          supplier_fee?: number
+          to_status?: Database["public"]["Enums"]["visa_status"]
+          txn_date?: string
+          txn_type?: Database["public"]["Enums"]["visa_txn_type"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "visa_transactions_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: false
+            referencedRelation: "visa_applications"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "visa_transactions_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "visa_transactions_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       v_supplier_bill_balances: {
@@ -1853,7 +2109,32 @@ export type Database = {
         }
         Returns: string
       }
+      create_visa_application: {
+        Args: {
+          _applied_date?: string
+          _client_id: string
+          _country: string
+          _direct_expense?: number
+          _discount?: number
+          _embassy?: string
+          _embassy_fee?: number
+          _entry_type?: string
+          _expected_date?: string
+          _org: string
+          _passenger_id?: string
+          _remarks?: string
+          _selling_price?: number
+          _service_charge?: number
+          _status?: Database["public"]["Enums"]["visa_status"]
+          _supplier_fee?: number
+          _supplier_id?: string
+          _supplier_ref?: string
+          _visa_type?: string
+        }
+        Returns: string
+      }
       current_org_ids: { Args: never; Returns: string[] }
+      dashboard_kpis: { Args: { _month?: string; _org: string }; Returns: Json }
       has_permission: {
         Args: { _code: string; _org: string; _user_id: string }
         Returns: boolean
@@ -1913,6 +2194,24 @@ export type Database = {
         }
         Returns: string
       }
+      visa_lifecycle_action: {
+        Args: {
+          _action: Database["public"]["Enums"]["visa_txn_type"]
+          _agency_service_charge?: number
+          _application_id: string
+          _customer_charge?: number
+          _notes?: string
+          _org: string
+          _penalty?: number
+          _refundable_amount?: number
+          _supplier_fee?: number
+          _txn_date?: string
+          _visa_expiry_date?: string
+          _visa_issue_date?: string
+          _visa_number?: string
+        }
+        Returns: string
+      }
       void_supplier_bill: {
         Args: { _bill_id: string; _org: string; _reason?: string }
         Returns: string
@@ -1960,6 +2259,24 @@ export type Database = {
         | "refund_request"
         | "refund"
       trip_type: "oneway" | "round" | "multicity"
+      visa_status:
+        | "draft"
+        | "submitted"
+        | "in_process"
+        | "approved"
+        | "rejected"
+        | "delivered"
+        | "cancelled"
+        | "refunded"
+      visa_txn_type:
+        | "create"
+        | "submit"
+        | "process"
+        | "approve"
+        | "reject"
+        | "deliver"
+        | "cancel"
+        | "refund"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -2132,6 +2449,26 @@ export const Constants = {
         "refund",
       ],
       trip_type: ["oneway", "round", "multicity"],
+      visa_status: [
+        "draft",
+        "submitted",
+        "in_process",
+        "approved",
+        "rejected",
+        "delivered",
+        "cancelled",
+        "refunded",
+      ],
+      visa_txn_type: [
+        "create",
+        "submit",
+        "process",
+        "approve",
+        "reject",
+        "deliver",
+        "cancel",
+        "refund",
+      ],
     },
   },
 } as const
