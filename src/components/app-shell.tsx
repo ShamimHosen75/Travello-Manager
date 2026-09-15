@@ -40,7 +40,7 @@ import { supabase } from "@/integrations/supabase/client";
 type NavItem = {
   label: string;
   icon: typeof LayoutDashboard;
-  to?: "/dashboard" | "/accounting" | "/settings" | "/clients" | "/tickets";
+  to?: "/dashboard" | "/accounting" | "/settings" | "/clients" | "/tickets" | "/suppliers";
 };
 
 const operations: NavItem[] = [
@@ -54,7 +54,7 @@ const operations: NavItem[] = [
 const finance: NavItem[] = [
   { label: "Invoices", icon: FileText },
   { label: "Payments", icon: Wallet },
-  { label: "Suppliers", icon: Truck },
+  { label: "Suppliers", icon: Truck, to: "/suppliers" },
   { label: "Expenses", icon: Receipt },
   { label: "Accounting", icon: BookOpen, to: "/accounting" },
 ];
