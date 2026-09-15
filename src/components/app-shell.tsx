@@ -10,6 +10,7 @@ import {
   LogOut,
   Package,
   Plane,
+  PlaneTakeoff,
   Receipt,
   Settings,
   Stamp,
@@ -54,6 +55,7 @@ const operations: NavItem[] = [
   { label: "Dashboard", icon: LayoutDashboard, to: "/dashboard" },
   { label: "Clients", icon: Users, to: "/clients" },
   { label: "Air Tickets", icon: Plane, to: "/tickets" },
+  { label: "Airlines", icon: PlaneTakeoff, to: "/airlines" },
   { label: "Visa Processing", icon: Stamp },
   { label: "Tour Packages", icon: Package },
 ];
