@@ -476,6 +476,13 @@ export function NewTicketDialog({
             />
           </div>
 
+          {fare && (
+            <p className="text-xs text-muted-foreground sm:col-span-3">
+              Filled in from the saved standard fare for {fare.origin} → {fare.destination}. You can still
+              change any figure.
+            </p>
+          )}
+
           <div className="rounded-md bg-muted px-3 py-2 text-sm sm:col-span-3">
             Supplier cost <span className="font-semibold">{money(supplierCost, currency)}</span> · expected
             profit <span className="font-semibold">{money(profit, currency)}</span>{" "}
