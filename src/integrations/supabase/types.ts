@@ -166,6 +166,96 @@ export type Database = {
           },
         ]
       }
+      clients: {
+        Row: {
+          address: string | null
+          branch_id: string | null
+          client_code: string
+          company: string | null
+          country: string | null
+          created_at: string
+          created_by: string | null
+          credit_limit: number
+          email: string | null
+          id: string
+          name: string
+          nid: string | null
+          notes: string | null
+          opening_balance: number
+          organization_id: string
+          passport_no: string | null
+          phone: string | null
+          phone_alt: string | null
+          status: Database["public"]["Enums"]["party_status"]
+          type: Database["public"]["Enums"]["client_type"]
+          updated_at: string | null
+          updated_by: string | null
+        }
+        Insert: {
+          address?: string | null
+          branch_id?: string | null
+          client_code: string
+          company?: string | null
+          country?: string | null
+          created_at?: string
+          created_by?: string | null
+          credit_limit?: number
+          email?: string | null
+          id?: string
+          name: string
+          nid?: string | null
+          notes?: string | null
+          opening_balance?: number
+          organization_id: string
+          passport_no?: string | null
+          phone?: string | null
+          phone_alt?: string | null
+          status?: Database["public"]["Enums"]["party_status"]
+          type?: Database["public"]["Enums"]["client_type"]
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Update: {
+          address?: string | null
+          branch_id?: string | null
+          client_code?: string
+          company?: string | null
+          country?: string | null
+          created_at?: string
+          created_by?: string | null
+          credit_limit?: number
+          email?: string | null
+          id?: string
+          name?: string
+          nid?: string | null
+          notes?: string | null
+          opening_balance?: number
+          organization_id?: string
+          passport_no?: string | null
+          phone?: string | null
+          phone_alt?: string | null
+          status?: Database["public"]["Enums"]["party_status"]
+          type?: Database["public"]["Enums"]["client_type"]
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "clients_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "clients_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       document_sequences: {
         Row: {
           doc_type: string
@@ -512,6 +602,78 @@ export type Database = {
         }
         Relationships: []
       }
+      passengers: {
+        Row: {
+          client_id: string
+          created_at: string
+          created_by: string | null
+          dob: string | null
+          full_name: string
+          gender: string | null
+          id: string
+          is_active: boolean
+          nationality: string | null
+          notes: string | null
+          organization_id: string
+          passport_expiry: string | null
+          passport_issue: string | null
+          passport_no: string | null
+          title: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          client_id: string
+          created_at?: string
+          created_by?: string | null
+          dob?: string | null
+          full_name: string
+          gender?: string | null
+          id?: string
+          is_active?: boolean
+          nationality?: string | null
+          notes?: string | null
+          organization_id: string
+          passport_expiry?: string | null
+          passport_issue?: string | null
+          passport_no?: string | null
+          title?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          client_id?: string
+          created_at?: string
+          created_by?: string | null
+          dob?: string | null
+          full_name?: string
+          gender?: string | null
+          id?: string
+          is_active?: boolean
+          nationality?: string | null
+          notes?: string | null
+          organization_id?: string
+          passport_expiry?: string | null
+          passport_issue?: string | null
+          passport_no?: string | null
+          title?: string | null
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "passengers_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "passengers_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       permissions: {
         Row: {
           category: string
@@ -625,6 +787,128 @@ export type Database = {
           },
         ]
       }
+      tickets: {
+        Row: {
+          airline_name: string | null
+          base_fare: number
+          branch_id: string | null
+          client_id: string
+          created_at: string
+          created_by: string | null
+          currency: string
+          departure_date: string | null
+          destination: string | null
+          discount: number
+          id: string
+          issue_date: string
+          organization_id: string
+          origin: string | null
+          passenger_id: string | null
+          pnr: string | null
+          profit: number
+          remarks: string | null
+          return_date: string | null
+          selling_price: number
+          service_charge: number
+          status: Database["public"]["Enums"]["ticket_status"]
+          supplier_cost: number
+          tax: number
+          ticket_no: string
+          trip_type: Database["public"]["Enums"]["trip_type"]
+          updated_at: string | null
+          updated_by: string | null
+        }
+        Insert: {
+          airline_name?: string | null
+          base_fare?: number
+          branch_id?: string | null
+          client_id: string
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          departure_date?: string | null
+          destination?: string | null
+          discount?: number
+          id?: string
+          issue_date?: string
+          organization_id: string
+          origin?: string | null
+          passenger_id?: string | null
+          pnr?: string | null
+          profit?: number
+          remarks?: string | null
+          return_date?: string | null
+          selling_price?: number
+          service_charge?: number
+          status?: Database["public"]["Enums"]["ticket_status"]
+          supplier_cost?: number
+          tax?: number
+          ticket_no: string
+          trip_type?: Database["public"]["Enums"]["trip_type"]
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Update: {
+          airline_name?: string | null
+          base_fare?: number
+          branch_id?: string | null
+          client_id?: string
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          departure_date?: string | null
+          destination?: string | null
+          discount?: number
+          id?: string
+          issue_date?: string
+          organization_id?: string
+          origin?: string | null
+          passenger_id?: string | null
+          pnr?: string | null
+          profit?: number
+          remarks?: string | null
+          return_date?: string | null
+          selling_price?: number
+          service_charge?: number
+          status?: Database["public"]["Enums"]["ticket_status"]
+          supplier_cost?: number
+          tax?: number
+          ticket_no?: string
+          trip_type?: Database["public"]["Enums"]["trip_type"]
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tickets_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tickets_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tickets_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tickets_passenger_id_fkey"
+            columns: ["passenger_id"]
+            isOneToOne: false
+            referencedRelation: "passengers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       v_trial_balance: {
@@ -650,12 +934,47 @@ export type Database = {
       }
     }
     Functions: {
+      create_client: {
+        Args: {
+          _address?: string
+          _company?: string
+          _country?: string
+          _credit_limit?: number
+          _email?: string
+          _name: string
+          _notes?: string
+          _opening_balance?: number
+          _org: string
+          _phone?: string
+          _type?: Database["public"]["Enums"]["client_type"]
+        }
+        Returns: string
+      }
       create_organization: {
         Args: {
           _base_currency?: string
           _country?: string
           _full_name?: string
           _name: string
+        }
+        Returns: string
+      }
+      create_ticket_quick: {
+        Args: {
+          _airline_name?: string
+          _client_id: string
+          _departure_date?: string
+          _destination?: string
+          _discount?: number
+          _org: string
+          _origin?: string
+          _passenger_id?: string
+          _pnr?: string
+          _remarks?: string
+          _selling_price?: number
+          _service_charge?: number
+          _supplier_cost?: number
+          _trip_type?: Database["public"]["Enums"]["trip_type"]
         }
         Returns: string
       }
@@ -689,9 +1008,20 @@ export type Database = {
         | "revenue"
         | "cost_of_sales"
         | "expense"
+      client_type: "individual" | "corporate" | "agent" | "sub_agent"
       financial_account_kind: "cash" | "bank" | "mobile"
       journal_status: "draft" | "posted" | "reversed"
       org_status: "active" | "suspended" | "trial"
+      party_status: "active" | "inactive" | "blocked"
+      ticket_status:
+        | "booked"
+        | "issued"
+        | "reissued"
+        | "void"
+        | "cancelled"
+        | "refund_requested"
+        | "refunded"
+      trip_type: "oneway" | "round" | "multicity"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -827,9 +1157,21 @@ export const Constants = {
         "cost_of_sales",
         "expense",
       ],
+      client_type: ["individual", "corporate", "agent", "sub_agent"],
       financial_account_kind: ["cash", "bank", "mobile"],
       journal_status: ["draft", "posted", "reversed"],
       org_status: ["active", "suspended", "trial"],
+      party_status: ["active", "inactive", "blocked"],
+      ticket_status: [
+        "booked",
+        "issued",
+        "reissued",
+        "void",
+        "cancelled",
+        "refund_requested",
+        "refunded",
+      ],
+      trip_type: ["oneway", "round", "multicity"],
     },
   },
 } as const
