@@ -223,18 +223,18 @@ export async function createTicketQuick(input: {
   const { data, error } = await supabase.rpc("create_ticket_quick", {
     _org: input.orgId,
     _client_id: input.clientId,
-    _passenger_id: input.passengerId || undefined,
-    _pnr: input.pnr || undefined,
-    _airline_name: input.airlineName || undefined,
-    _origin: input.origin || undefined,
-    _destination: input.destination || undefined,
     _trip_type: input.tripType,
-    _departure_date: input.departureDate || undefined,
     _supplier_cost: input.supplierCost,
     _service_charge: input.serviceCharge,
     _discount: input.discount,
     _selling_price: input.sellingPrice,
-    _remarks: input.remarks || undefined,
+    ...(input.passengerId ? { _passenger_id: input.passengerId } : {}),
+    ...(input.pnr ? { _pnr: input.pnr } : {}),
+    ...(input.airlineName ? { _airline_name: input.airlineName } : {}),
+    ...(input.origin ? { _origin: input.origin } : {}),
+    ...(input.destination ? { _destination: input.destination } : {}),
+    ...(input.departureDate ? { _departure_date: input.departureDate } : {}),
+    ...(input.remarks ? { _remarks: input.remarks } : {}),
   });
   if (error) throw error;
   return data as string;
