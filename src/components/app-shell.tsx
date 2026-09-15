@@ -48,7 +48,8 @@ type NavItem = {
     | "/clients"
     | "/tickets"
     | "/suppliers"
-    | "/airlines";
+    | "/airlines"
+    | "/visa";
 };
 
 const operations: NavItem[] = [
@@ -56,7 +57,7 @@ const operations: NavItem[] = [
   { label: "Clients", icon: Users, to: "/clients" },
   { label: "Air Tickets", icon: Plane, to: "/tickets" },
   { label: "Airlines", icon: PlaneTakeoff, to: "/airlines" },
-  { label: "Visa Processing", icon: Stamp },
+  { label: "Visa Processing", icon: Stamp, to: "/visa" },
   { label: "Tour Packages", icon: Package },
 ];
 
