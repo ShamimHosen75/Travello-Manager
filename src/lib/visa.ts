@@ -294,15 +294,24 @@ export type DashboardKpis = {
   sales_prev: number;
   ticket_sales: number;
   visa_sales: number;
+  package_sales: number;
   supplier_payable: number;
   client_receivable: number;
   cash_and_bank: number;
+  invoices_outstanding: number;
+  invoices_overdue: number;
+  invoices_draft: number;
+  uninvoiced_sales: number;
+  packages_live: number;
   visa_pipeline: number;
   passports_expiring: number;
   upcoming_travel: number;
   show_profit: boolean;
   profit?: number;
   profit_prev?: number;
+  ticket_profit?: number;
+  visa_profit?: number;
+  package_profit?: number;
 };
 
 export function dashboardKpisQuery(orgId: string | undefined) {
