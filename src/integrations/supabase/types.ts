@@ -273,6 +273,53 @@ export type Database = {
           },
         ]
       }
+      api_keys: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          environment: string
+          id: string
+          key_hash: string
+          key_prefix: string
+          last_used_at: string | null
+          name: string
+          organization_id: string
+          revoked_at: string | null
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          environment?: string
+          id?: string
+          key_hash: string
+          key_prefix: string
+          last_used_at?: string | null
+          name: string
+          organization_id: string
+          revoked_at?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          environment?: string
+          id?: string
+          key_hash?: string
+          key_prefix?: string
+          last_used_at?: string | null
+          name?: string
+          organization_id?: string
+          revoked_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "api_keys_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       audit_logs: {
         Row: {
           action: string
@@ -841,6 +888,50 @@ export type Database = {
           },
           {
             foreignKeyName: "financial_accounts_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      integrations: {
+        Row: {
+          config: Json
+          connected_at: string | null
+          connected_by: string | null
+          created_at: string
+          id: string
+          is_connected: boolean
+          organization_id: string
+          provider: string
+          updated_at: string
+        }
+        Insert: {
+          config?: Json
+          connected_at?: string | null
+          connected_by?: string | null
+          created_at?: string
+          id?: string
+          is_connected?: boolean
+          organization_id: string
+          provider: string
+          updated_at?: string
+        }
+        Update: {
+          config?: Json
+          connected_at?: string | null
+          connected_by?: string | null
+          created_at?: string
+          id?: string
+          is_connected?: boolean
+          organization_id?: string
+          provider?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "integrations_organization_id_fkey"
             columns: ["organization_id"]
             isOneToOne: false
             referencedRelation: "organizations"
@@ -2360,6 +2451,83 @@ export type Database = {
           },
         ]
       }
+      team_members: {
+        Row: {
+          created_at: string
+          team_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          team_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          team_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_members_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      teams: {
+        Row: {
+          branch_id: string | null
+          created_at: string
+          description: string | null
+          id: string
+          is_active: boolean
+          lead_user_id: string | null
+          name: string
+          organization_id: string
+          updated_at: string
+        }
+        Insert: {
+          branch_id?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          lead_user_id?: string | null
+          name: string
+          organization_id: string
+          updated_at?: string
+        }
+        Update: {
+          branch_id?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          lead_user_id?: string | null
+          name?: string
+          organization_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "teams_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "teams_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ticket_transactions: {
         Row: {
           agency_service_charge: number
@@ -2998,6 +3166,56 @@ export type Database = {
           },
         ]
       }
+      webhooks: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          events: string[]
+          id: string
+          is_active: boolean
+          last_delivery_at: string | null
+          name: string
+          organization_id: string
+          secret: string
+          target_url: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          events?: string[]
+          id?: string
+          is_active?: boolean
+          last_delivery_at?: string | null
+          name: string
+          organization_id: string
+          secret?: string
+          target_url: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          events?: string[]
+          id?: string
+          is_active?: boolean
+          last_delivery_at?: string | null
+          name?: string
+          organization_id?: string
+          secret?: string
+          target_url?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "webhooks_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       v_client_ledger: {
@@ -3483,6 +3701,10 @@ export type Database = {
         }
         Returns: string
       }
+      create_api_key: {
+        Args: { _environment?: string; _name: string; _org: string }
+        Returns: string
+      }
       create_booking: {
         Args: {
           _airline_id?: string
@@ -3611,6 +3833,15 @@ export type Database = {
           _supplier_id?: string
           _title: string
           _transport_cost?: number
+        }
+        Returns: string
+      }
+      create_role: {
+        Args: {
+          _copy_from?: string
+          _description?: string
+          _name: string
+          _org: string
         }
         Returns: string
       }
@@ -3847,10 +4078,30 @@ export type Database = {
         Args: { _entry_id: string; _org: string; _reason?: string }
         Returns: string
       }
+      revoke_api_key: {
+        Args: { _key_id: string; _org: string }
+        Returns: undefined
+      }
       seed_org_defaults: { Args: { _org: string }; Returns: undefined }
       set_account_mapping: {
         Args: { _account_id: string; _key: string; _org: string }
         Returns: string
+      }
+      set_member_active: {
+        Args: { _active: boolean; _member: string; _org: string }
+        Returns: undefined
+      }
+      set_member_branch: {
+        Args: { _branch: string; _member: string; _org: string }
+        Returns: undefined
+      }
+      set_member_role: {
+        Args: { _member: string; _org: string; _role: string }
+        Returns: undefined
+      }
+      set_role_permissions: {
+        Args: { _codes: string[]; _org: string; _role: string }
+        Returns: undefined
       }
       ticket_lifecycle_action: {
         Args: {

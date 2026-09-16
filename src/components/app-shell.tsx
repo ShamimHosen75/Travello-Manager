@@ -8,18 +8,25 @@ import {
   CalendarClock,
   FileText,
   LayoutDashboard,
+  KeyRound,
   LogOut,
   NotebookPen,
   Package,
   Plane,
   Scale,
   PlaneTakeoff,
+  Plug,
   Receipt,
+  ScrollText,
   Settings,
+  ShieldCheck,
   Stamp,
   Truck,
+  UserCog,
   Users,
+  UsersRound,
   Wallet,
+  Webhook,
   Landmark,
 } from "lucide-react";
 import {
@@ -63,7 +70,14 @@ type NavItem = {
     | "/invoices"
     | "/payments"
     | "/journal"
-    | "/ledger";
+    | "/ledger"
+    | "/admin"
+    | "/admin/users"
+    | "/admin/roles"
+    | "/admin/teams"
+    | "/admin/integrations"
+    | "/admin/api"
+    | "/admin/audit";
 };
 
 const operations: NavItem[] = [
@@ -91,6 +105,13 @@ const finance: NavItem[] = [
 ];
 
 const admin: NavItem[] = [
+  { label: "Workspace Admin", icon: ShieldCheck, to: "/admin" },
+  { label: "User Management", icon: UserCog, to: "/admin/users" },
+  { label: "Roles & Permissions", icon: KeyRound, to: "/admin/roles" },
+  { label: "Teams Management", icon: UsersRound, to: "/admin/teams" },
+  { label: "Integrations", icon: Plug, to: "/admin/integrations" },
+  { label: "API & Webhooks", icon: Webhook, to: "/admin/api" },
+  { label: "Audit Logs", icon: ScrollText, to: "/admin/audit" },
   { label: "Reports", icon: Briefcase },
   { label: "Settings", icon: Settings, to: "/settings" },
 ];
@@ -105,7 +126,11 @@ function NavGroup({ label, items }: { label: string; items: NavItem[] }) {
             <SidebarMenuItem key={item.label}>
               {item.to ? (
                 <SidebarMenuButton asChild tooltip={item.label}>
-                  <Link to={item.to} activeProps={{ "data-active": true }}>
+                  <Link
+                    to={item.to}
+                    activeOptions={{ exact: item.to === "/admin" }}
+                    activeProps={{ "data-active": true }}
+                  >
                     <item.icon />
                     <span>{item.label}</span>
                   </Link>
