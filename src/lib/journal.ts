@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import type { Json } from "@/integrations/supabase/types";
 
 export type JournalStatus = "draft" | "posted" | "reversed";
 
@@ -195,8 +196,8 @@ export async function createManualJournal(input: {
   const { data, error } = await supabase.rpc("create_manual_journal", {
     _org: input.orgId,
     _entry_date: input.entryDate,
-    _lines: input.lines as unknown as never,
-    ...(input.memo ? { _memo: input.memo } : {}),
+    _lines: input.lines as unknown as Json,
+    _memo: input.memo ?? "",
   });
   if (error) throw error;
   return data as string;
