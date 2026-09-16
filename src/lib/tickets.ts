@@ -171,7 +171,7 @@ export function ticketQuery(orgId: string | undefined, ticketId: string) {
       const { data, error } = await supabase
         .from("tickets")
         .select(
-          `${TICKET_COLUMNS}, clients!inner(name, client_code), passengers(full_name, passport_no)`,
+          `${TICKET_COLUMNS}, booking_id, clients!inner(name, client_code), passengers(full_name, passport_no), bookings(id, booking_no, status, booking_date, pnr, gds, quoted_fare, pax)`,
         )
         .eq("organization_id", orgId!)
         .eq("id", ticketId)
