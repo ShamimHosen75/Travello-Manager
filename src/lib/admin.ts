@@ -22,12 +22,22 @@ export function membersQuery(orgId: string | undefined) {
       const { data, error } = await supabase
         .from("org_members")
         .select(
-          "id, user_id, role_id, branch_id, is_active, created_at, roles(id, name, slug, is_system), branches(id, name), profiles(id, full_name, email, phone)",
+          "id, user_id, role_id, branch_id, is_active, created_at, roles(id, name, slug, is_system), branches(id, name)",
         )
         .eq("organization_id", orgId!)
         .order("created_at");
       if (error) throw error;
-      return (data ?? []) as unknown as MemberRow[];
+      const rows = (data ?? []) as unknown as Omit<MemberRow, "profiles">[];
+      if (rows.length === 0) return [];
+
+      const { data: profiles, error: profileError } = await supabase
+        .from("profiles")
+        .select("id, full_name, email, phone")
+        .in("id", rows.map((r) => r.user_id));
+      if (profileError) throw profileError;
+
+      const byId = new Map((profiles ?? []).map((p) => [p.id, p]));
+      return rows.map((r) => ({ ...r, profiles: byId.get(r.user_id) ?? null }));
     },
   };
 }
