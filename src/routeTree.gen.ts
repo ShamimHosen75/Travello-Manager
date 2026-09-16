@@ -47,6 +47,7 @@ import { Route as AuthenticatedTicketsTicketIdRouteImport } from './routes/_auth
 import { Route as AuthenticatedVisaIndexRouteImport } from './routes/_authenticated/visa.index'
 import { Route as AuthenticatedVisaApplicationIdRouteImport } from './routes/_authenticated/visa.$applicationId'
 import { Route as AuthenticatedVisaLedgerRouteImport } from './routes/_authenticated/visa.ledger'
+import { Route as ApiPublicMetaLeadsRouteImport } from './routes/api/public/meta/leads'
 import { Route as ApiPublicWhatsappWebhookRouteImport } from './routes/api/public/whatsapp/webhook'
 
 const IndexRoute = IndexRouteImport.update({
@@ -261,6 +262,11 @@ const AuthenticatedVisaLedgerRoute = AuthenticatedVisaLedgerRouteImport.update({
   path: '/visa/ledger',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiPublicMetaLeadsRoute = ApiPublicMetaLeadsRouteImport.update({
+  id: '/api/public/meta/leads',
+  path: '/api/public/meta/leads',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicWhatsappWebhookRoute =
   ApiPublicWhatsappWebhookRouteImport.update({
     id: '/api/public/whatsapp/webhook',
@@ -306,6 +312,7 @@ export interface FileRoutesByFullPath {
   '/suppliers/': typeof AuthenticatedSuppliersIndexRoute
   '/tickets/': typeof AuthenticatedTicketsIndexRoute
   '/visa/': typeof AuthenticatedVisaIndexRoute
+  '/api/public/meta/leads': typeof ApiPublicMetaLeadsRoute
   '/api/public/whatsapp/webhook': typeof ApiPublicWhatsappWebhookRoute
 }
 export interface FileRoutesByTo {
@@ -346,6 +353,7 @@ export interface FileRoutesByTo {
   '/suppliers': typeof AuthenticatedSuppliersIndexRoute
   '/tickets': typeof AuthenticatedTicketsIndexRoute
   '/visa': typeof AuthenticatedVisaIndexRoute
+  '/api/public/meta/leads': typeof ApiPublicMetaLeadsRoute
   '/api/public/whatsapp/webhook': typeof ApiPublicWhatsappWebhookRoute
 }
 export interface FileRoutesById {
@@ -388,6 +396,7 @@ export interface FileRoutesById {
   '/_authenticated/suppliers/': typeof AuthenticatedSuppliersIndexRoute
   '/_authenticated/tickets/': typeof AuthenticatedTicketsIndexRoute
   '/_authenticated/visa/': typeof AuthenticatedVisaIndexRoute
+  '/api/public/meta/leads': typeof ApiPublicMetaLeadsRoute
   '/api/public/whatsapp/webhook': typeof ApiPublicWhatsappWebhookRoute
 }
 export interface FileRouteTypes {
@@ -430,6 +439,7 @@ export interface FileRouteTypes {
     | '/suppliers/'
     | '/tickets/'
     | '/visa/'
+    | '/api/public/meta/leads'
     | '/api/public/whatsapp/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -470,6 +480,7 @@ export interface FileRouteTypes {
     | '/suppliers'
     | '/tickets'
     | '/visa'
+    | '/api/public/meta/leads'
     | '/api/public/whatsapp/webhook'
   id:
     | '__root__'
@@ -511,6 +522,7 @@ export interface FileRouteTypes {
     | '/_authenticated/suppliers/'
     | '/_authenticated/tickets/'
     | '/_authenticated/visa/'
+    | '/api/public/meta/leads'
     | '/api/public/whatsapp/webhook'
   fileRoutesById: FileRoutesById
 }
@@ -518,6 +530,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  ApiPublicMetaLeadsRoute: typeof ApiPublicMetaLeadsRoute
   ApiPublicWhatsappWebhookRoute: typeof ApiPublicWhatsappWebhookRoute
 }
 
@@ -789,6 +802,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedVisaLedgerRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/meta/leads': {
+      id: '/api/public/meta/leads'
+      path: '/api/public/meta/leads'
+      fullPath: '/api/public/meta/leads'
+      preLoaderRoute: typeof ApiPublicMetaLeadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/whatsapp/webhook': {
       id: '/api/public/whatsapp/webhook'
       path: '/api/public/whatsapp/webhook'
@@ -882,6 +902,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  ApiPublicMetaLeadsRoute: ApiPublicMetaLeadsRoute,
   ApiPublicWhatsappWebhookRoute: ApiPublicWhatsappWebhookRoute,
 }
 export const routeTree = rootRouteImport
