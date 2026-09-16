@@ -50,8 +50,10 @@ type NavItem = {
     | "/accounts"
     | "/settings"
     | "/clients"
+    | "/clients/ledger"
     | "/tickets"
     | "/suppliers"
+    | "/suppliers/ledger"
     | "/airlines"
     | "/visa"
     | "/visa/ledger"
@@ -76,6 +78,8 @@ const finance: NavItem[] = [
   { label: "Invoices", icon: FileText, to: "/invoices" },
   { label: "Client Payments", icon: Wallet, to: "/payments" },
   { label: "Suppliers", icon: Truck, to: "/suppliers" },
+  { label: "Client Ledger", icon: BookOpen, to: "/clients/ledger" },
+  { label: "Supplier Ledger", icon: BookOpen, to: "/suppliers/ledger" },
   { label: "Expenses", icon: Receipt },
   { label: "Accounting", icon: BookOpen, to: "/accounting" },
   { label: "Financial Accounts", icon: Landmark, to: "/accounts" },
