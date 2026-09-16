@@ -168,7 +168,7 @@ export function ledgerQuery(
         )
         .eq("organization_id", orgId!)
         .eq("account_id", accountId!)
-        .eq("status", "posted")
+        .in("status", ["posted", "reversed"])
         .order("entry_date", { ascending: true })
         .order("entry_no", { ascending: true })
         .limit(1000);
