@@ -14,6 +14,55 @@ export type Database = {
   }
   public: {
     Tables: {
+      account_mappings: {
+        Row: {
+          account_id: string
+          created_at: string
+          id: string
+          mapping_key: string
+          organization_id: string
+          updated_at: string | null
+        }
+        Insert: {
+          account_id: string
+          created_at?: string
+          id?: string
+          mapping_key: string
+          organization_id: string
+          updated_at?: string | null
+        }
+        Update: {
+          account_id?: string
+          created_at?: string
+          id?: string
+          mapping_key?: string
+          organization_id?: string
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "account_mappings_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "account_mappings_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_trial_balance"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_mappings_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       accounts: {
         Row: {
           code: string
@@ -2800,6 +2849,17 @@ export type Database = {
         Args: { _code: string; _org: string }
         Returns: string
       }
+      create_account: {
+        Args: {
+          _code: string
+          _currency?: string
+          _name: string
+          _org: string
+          _parent_id?: string
+          _type: Database["public"]["Enums"]["account_type"]
+        }
+        Returns: string
+      }
       create_airline: {
         Args: {
           _country?: string
@@ -2839,6 +2899,17 @@ export type Database = {
           _org: string
           _received_at?: string
           _reference?: string
+        }
+        Returns: string
+      }
+      create_financial_account: {
+        Args: {
+          _account_id: string
+          _account_no?: string
+          _bank_name?: string
+          _kind: Database["public"]["Enums"]["financial_account_kind"]
+          _name: string
+          _org: string
         }
         Returns: string
       }
@@ -3067,6 +3138,14 @@ export type Database = {
         Args: { _code: string; _org: string; _user_id: string }
         Returns: boolean
       }
+      mapped_account: {
+        Args: { _fallback_code: string; _key: string; _org: string }
+        Returns: string
+      }
+      mapping_expected_type: {
+        Args: { _key: string }
+        Returns: Database["public"]["Enums"]["account_type"]
+      }
       next_document_number: {
         Args: { _doc_type: string; _org: string; _period?: string }
         Returns: number
@@ -3118,6 +3197,10 @@ export type Database = {
         Returns: string
       }
       seed_org_defaults: { Args: { _org: string }; Returns: undefined }
+      set_account_mapping: {
+        Args: { _account_id: string; _key: string; _org: string }
+        Returns: string
+      }
       ticket_lifecycle_action: {
         Args: {
           _action: Database["public"]["Enums"]["ticket_txn_type"]
@@ -3131,6 +3214,29 @@ export type Database = {
           _supplier_fee?: number
           _ticket_id: string
           _txn_date?: string
+        }
+        Returns: string
+      }
+      update_account: {
+        Args: {
+          _account_id: string
+          _code?: string
+          _is_active?: boolean
+          _name?: string
+          _org: string
+          _parent_id?: string
+        }
+        Returns: string
+      }
+      update_financial_account: {
+        Args: {
+          _account_id?: string
+          _account_no?: string
+          _bank_name?: string
+          _financial_account_id: string
+          _is_active?: boolean
+          _name?: string
+          _org: string
         }
         Returns: string
       }

@@ -16,6 +16,7 @@ import { Route as AuthenticatedAccountingRouteImport } from './routes/_authentic
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
+import { Route as AuthenticatedAccountsIndexRouteImport } from './routes/_authenticated/accounts.index'
 import { Route as AuthenticatedAirlinesIndexRouteImport } from './routes/_authenticated/airlines.index'
 import { Route as AuthenticatedAirlinesAirlineIdRouteImport } from './routes/_authenticated/airlines.$airlineId'
 import { Route as AuthenticatedClientsIndexRouteImport } from './routes/_authenticated/clients.index'
@@ -70,6 +71,12 @@ const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAccountsIndexRoute =
+  AuthenticatedAccountsIndexRouteImport.update({
+    id: '/accounts/',
+    path: '/accounts/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAirlinesIndexRoute =
   AuthenticatedAirlinesIndexRouteImport.update({
     id: '/airlines/',
@@ -199,6 +206,7 @@ export interface FileRoutesByFullPath {
   '/tickets/$ticketId': typeof AuthenticatedTicketsTicketIdRoute
   '/visa/$applicationId': typeof AuthenticatedVisaApplicationIdRoute
   '/visa/ledger': typeof AuthenticatedVisaLedgerRoute
+  '/accounts/': typeof AuthenticatedAccountsIndexRoute
   '/airlines/': typeof AuthenticatedAirlinesIndexRoute
   '/clients/': typeof AuthenticatedClientsIndexRoute
   '/invoices/': typeof AuthenticatedInvoicesIndexRoute
@@ -226,6 +234,7 @@ export interface FileRoutesByTo {
   '/tickets/$ticketId': typeof AuthenticatedTicketsTicketIdRoute
   '/visa/$applicationId': typeof AuthenticatedVisaApplicationIdRoute
   '/visa/ledger': typeof AuthenticatedVisaLedgerRoute
+  '/accounts': typeof AuthenticatedAccountsIndexRoute
   '/airlines': typeof AuthenticatedAirlinesIndexRoute
   '/clients': typeof AuthenticatedClientsIndexRoute
   '/invoices': typeof AuthenticatedInvoicesIndexRoute
@@ -255,6 +264,7 @@ export interface FileRoutesById {
   '/_authenticated/tickets/$ticketId': typeof AuthenticatedTicketsTicketIdRoute
   '/_authenticated/visa/$applicationId': typeof AuthenticatedVisaApplicationIdRoute
   '/_authenticated/visa/ledger': typeof AuthenticatedVisaLedgerRoute
+  '/_authenticated/accounts/': typeof AuthenticatedAccountsIndexRoute
   '/_authenticated/airlines/': typeof AuthenticatedAirlinesIndexRoute
   '/_authenticated/clients/': typeof AuthenticatedClientsIndexRoute
   '/_authenticated/invoices/': typeof AuthenticatedInvoicesIndexRoute
@@ -284,6 +294,7 @@ export interface FileRouteTypes {
     | '/tickets/$ticketId'
     | '/visa/$applicationId'
     | '/visa/ledger'
+    | '/accounts/'
     | '/airlines/'
     | '/clients/'
     | '/invoices/'
@@ -311,6 +322,7 @@ export interface FileRouteTypes {
     | '/tickets/$ticketId'
     | '/visa/$applicationId'
     | '/visa/ledger'
+    | '/accounts'
     | '/airlines'
     | '/clients'
     | '/invoices'
@@ -339,6 +351,7 @@ export interface FileRouteTypes {
     | '/_authenticated/tickets/$ticketId'
     | '/_authenticated/visa/$applicationId'
     | '/_authenticated/visa/ledger'
+    | '/_authenticated/accounts/'
     | '/_authenticated/airlines/'
     | '/_authenticated/clients/'
     | '/_authenticated/invoices/'
@@ -406,6 +419,13 @@ declare module '@tanstack/react-router' {
       path: '/settings'
       fullPath: '/settings'
       preLoaderRoute: typeof AuthenticatedSettingsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/accounts/': {
+      id: '/_authenticated/accounts/'
+      path: '/accounts'
+      fullPath: '/accounts/'
+      preLoaderRoute: typeof AuthenticatedAccountsIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/airlines/': {
@@ -558,6 +578,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedTicketsTicketIdRoute: typeof AuthenticatedTicketsTicketIdRoute
   AuthenticatedVisaApplicationIdRoute: typeof AuthenticatedVisaApplicationIdRoute
   AuthenticatedVisaLedgerRoute: typeof AuthenticatedVisaLedgerRoute
+  AuthenticatedAccountsIndexRoute: typeof AuthenticatedAccountsIndexRoute
   AuthenticatedAirlinesIndexRoute: typeof AuthenticatedAirlinesIndexRoute
   AuthenticatedClientsIndexRoute: typeof AuthenticatedClientsIndexRoute
   AuthenticatedInvoicesIndexRoute: typeof AuthenticatedInvoicesIndexRoute
@@ -584,6 +605,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedTicketsTicketIdRoute: AuthenticatedTicketsTicketIdRoute,
   AuthenticatedVisaApplicationIdRoute: AuthenticatedVisaApplicationIdRoute,
   AuthenticatedVisaLedgerRoute: AuthenticatedVisaLedgerRoute,
+  AuthenticatedAccountsIndexRoute: AuthenticatedAccountsIndexRoute,
   AuthenticatedAirlinesIndexRoute: AuthenticatedAirlinesIndexRoute,
   AuthenticatedClientsIndexRoute: AuthenticatedClientsIndexRoute,
   AuthenticatedInvoicesIndexRoute: AuthenticatedInvoicesIndexRoute,

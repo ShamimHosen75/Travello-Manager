@@ -19,6 +19,7 @@ import {
   Truck,
   Users,
   Wallet,
+  Landmark,
 } from "lucide-react";
 import {
   Sidebar,
@@ -46,6 +47,7 @@ type NavItem = {
   to?:
     | "/dashboard"
     | "/accounting"
+    | "/accounts"
     | "/settings"
     | "/clients"
     | "/tickets"
@@ -76,6 +78,7 @@ const finance: NavItem[] = [
   { label: "Suppliers", icon: Truck, to: "/suppliers" },
   { label: "Expenses", icon: Receipt },
   { label: "Accounting", icon: BookOpen, to: "/accounting" },
+  { label: "Financial Accounts", icon: Landmark, to: "/accounts" },
   { label: "Journal", icon: NotebookPen, to: "/journal" },
   { label: "General Ledger", icon: Scale, to: "/ledger" },
 ];
