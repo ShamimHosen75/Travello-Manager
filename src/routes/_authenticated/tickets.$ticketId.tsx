@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { BOOKING_STATUS_LABELS, bookingStatusVariant } from "@/lib/bookings";
 import { money } from "@/lib/clients";
 import { can, membershipQuery } from "@/lib/org";
 import {
