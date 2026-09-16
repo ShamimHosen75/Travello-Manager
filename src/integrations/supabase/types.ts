@@ -320,6 +320,196 @@ export type Database = {
           },
         ]
       }
+      booking_transactions: {
+        Row: {
+          booking_id: string
+          created_at: string
+          created_by: string | null
+          from_status: Database["public"]["Enums"]["booking_status"] | null
+          id: string
+          notes: string | null
+          organization_id: string
+          to_status: Database["public"]["Enums"]["booking_status"]
+          txn_date: string
+          txn_type: Database["public"]["Enums"]["booking_txn_type"]
+        }
+        Insert: {
+          booking_id: string
+          created_at?: string
+          created_by?: string | null
+          from_status?: Database["public"]["Enums"]["booking_status"] | null
+          id?: string
+          notes?: string | null
+          organization_id: string
+          to_status: Database["public"]["Enums"]["booking_status"]
+          txn_date?: string
+          txn_type: Database["public"]["Enums"]["booking_txn_type"]
+        }
+        Update: {
+          booking_id?: string
+          created_at?: string
+          created_by?: string | null
+          from_status?: Database["public"]["Enums"]["booking_status"] | null
+          id?: string
+          notes?: string | null
+          organization_id?: string
+          to_status?: Database["public"]["Enums"]["booking_status"]
+          txn_date?: string
+          txn_type?: Database["public"]["Enums"]["booking_txn_type"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "booking_transactions_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: false
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "booking_transactions_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bookings: {
+        Row: {
+          airline_id: string | null
+          airline_name: string | null
+          booking_date: string
+          booking_no: string
+          branch_id: string | null
+          cabin_class: Database["public"]["Enums"]["cabin_class"]
+          client_id: string
+          created_at: string
+          created_by: string | null
+          currency: string
+          departure_date: string | null
+          destination: string | null
+          estimated_cost: number
+          gds: string | null
+          hold_deadline: string | null
+          id: string
+          organization_id: string
+          origin: string | null
+          passenger_id: string | null
+          pax: number
+          pnr: string | null
+          quoted_fare: number
+          remarks: string | null
+          return_date: string | null
+          status: Database["public"]["Enums"]["booking_status"]
+          trip_type: Database["public"]["Enums"]["trip_type"]
+          updated_at: string | null
+          updated_by: string | null
+        }
+        Insert: {
+          airline_id?: string | null
+          airline_name?: string | null
+          booking_date?: string
+          booking_no: string
+          branch_id?: string | null
+          cabin_class?: Database["public"]["Enums"]["cabin_class"]
+          client_id: string
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          departure_date?: string | null
+          destination?: string | null
+          estimated_cost?: number
+          gds?: string | null
+          hold_deadline?: string | null
+          id?: string
+          organization_id: string
+          origin?: string | null
+          passenger_id?: string | null
+          pax?: number
+          pnr?: string | null
+          quoted_fare?: number
+          remarks?: string | null
+          return_date?: string | null
+          status?: Database["public"]["Enums"]["booking_status"]
+          trip_type?: Database["public"]["Enums"]["trip_type"]
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Update: {
+          airline_id?: string | null
+          airline_name?: string | null
+          booking_date?: string
+          booking_no?: string
+          branch_id?: string | null
+          cabin_class?: Database["public"]["Enums"]["cabin_class"]
+          client_id?: string
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          departure_date?: string | null
+          destination?: string | null
+          estimated_cost?: number
+          gds?: string | null
+          hold_deadline?: string | null
+          id?: string
+          organization_id?: string
+          origin?: string | null
+          passenger_id?: string | null
+          pax?: number
+          pnr?: string | null
+          quoted_fare?: number
+          remarks?: string | null
+          return_date?: string | null
+          status?: Database["public"]["Enums"]["booking_status"]
+          trip_type?: Database["public"]["Enums"]["trip_type"]
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bookings_airline_id_fkey"
+            columns: ["airline_id"]
+            isOneToOne: false
+            referencedRelation: "airlines"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bookings_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bookings_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bookings_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "v_client_ledger"
+            referencedColumns: ["client_id"]
+          },
+          {
+            foreignKeyName: "bookings_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bookings_passenger_id_fkey"
+            columns: ["passenger_id"]
+            isOneToOne: false
+            referencedRelation: "passengers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       branches: {
         Row: {
           address: string | null
@@ -2278,6 +2468,7 @@ export type Database = {
           airline_id: string | null
           airline_name: string | null
           base_fare: number
+          booking_id: string | null
           branch_id: string | null
           cabin_class: Database["public"]["Enums"]["cabin_class"]
           client_id: string
@@ -2319,6 +2510,7 @@ export type Database = {
           airline_id?: string | null
           airline_name?: string | null
           base_fare?: number
+          booking_id?: string | null
           branch_id?: string | null
           cabin_class?: Database["public"]["Enums"]["cabin_class"]
           client_id: string
@@ -2360,6 +2552,7 @@ export type Database = {
           airline_id?: string | null
           airline_name?: string | null
           base_fare?: number
+          booking_id?: string | null
           branch_id?: string | null
           cabin_class?: Database["public"]["Enums"]["cabin_class"]
           client_id?: string
@@ -2402,6 +2595,13 @@ export type Database = {
             columns: ["airline_id"]
             isOneToOne: false
             referencedRelation: "airlines"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tickets_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: false
+            referencedRelation: "bookings"
             referencedColumns: ["id"]
           },
           {
@@ -3249,6 +3449,17 @@ export type Database = {
         Args: { _code: string; _org: string }
         Returns: string
       }
+      booking_lifecycle_action: {
+        Args: {
+          _action: Database["public"]["Enums"]["booking_txn_type"]
+          _booking_id: string
+          _hold_deadline?: string
+          _notes?: string
+          _org: string
+          _txn_date?: string
+        }
+        Returns: string
+      }
       create_account: {
         Args: {
           _code: string
@@ -3269,6 +3480,30 @@ export type Database = {
           _name: string
           _notes?: string
           _org: string
+        }
+        Returns: string
+      }
+      create_booking: {
+        Args: {
+          _airline_id?: string
+          _booking_date?: string
+          _cabin_class?: Database["public"]["Enums"]["cabin_class"]
+          _client_id: string
+          _departure_date?: string
+          _destination?: string
+          _estimated_cost?: number
+          _gds?: string
+          _hold_deadline?: string
+          _org: string
+          _origin?: string
+          _passenger_id?: string
+          _pax?: number
+          _pnr?: string
+          _quoted_fare?: number
+          _remarks?: string
+          _return_date?: string
+          _status?: Database["public"]["Enums"]["booking_status"]
+          _trip_type?: Database["public"]["Enums"]["trip_type"]
         }
         Returns: string
       }
@@ -3538,6 +3773,22 @@ export type Database = {
         Args: { _code: string; _org: string; _user_id: string }
         Returns: boolean
       }
+      issue_ticket_from_booking: {
+        Args: {
+          _booking_id: string
+          _direct_expense: number
+          _discount: number
+          _issue_date?: string
+          _org: string
+          _remarks?: string
+          _selling_price: number
+          _service_charge: number
+          _supplier_base_fare: number
+          _supplier_fee: number
+          _supplier_tax: number
+        }
+        Returns: string
+      }
       mapped_account: {
         Args: { _fallback_code: string; _key: string; _org: string }
         Returns: string
@@ -3691,6 +3942,20 @@ export type Database = {
         | "cost_of_sales"
         | "expense"
       bill_item_type: "ticket" | "visa" | "package" | "other"
+      booking_status:
+        | "inquiry"
+        | "held"
+        | "confirmed"
+        | "ticketed"
+        | "expired"
+        | "cancelled"
+      booking_txn_type:
+        | "create"
+        | "hold"
+        | "confirm"
+        | "ticket"
+        | "expire"
+        | "cancel"
       cabin_class: "economy" | "premium_economy" | "business" | "first"
       client_type: "individual" | "corporate" | "agent" | "sub_agent"
       doc_status: "draft" | "posted" | "void" | "cancelled"
@@ -3892,6 +4157,22 @@ export const Constants = {
         "expense",
       ],
       bill_item_type: ["ticket", "visa", "package", "other"],
+      booking_status: [
+        "inquiry",
+        "held",
+        "confirmed",
+        "ticketed",
+        "expired",
+        "cancelled",
+      ],
+      booking_txn_type: [
+        "create",
+        "hold",
+        "confirm",
+        "ticket",
+        "expire",
+        "cancel",
+      ],
       cabin_class: ["economy", "premium_economy", "business", "first"],
       client_type: ["individual", "corporate", "agent", "sub_agent"],
       doc_status: ["draft", "posted", "void", "cancelled"],
