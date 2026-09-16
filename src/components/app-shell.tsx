@@ -128,7 +128,7 @@ function NavGroup({ label, items }: { label: string; items: NavItem[] }) {
                 <SidebarMenuButton asChild tooltip={item.label}>
                   <Link
                     to={item.to}
-                    activeOptions={item.to === "/admin" ? { exact: true } : undefined}
+                    activeOptions={{ exact: item.to === "/admin" }}
                     activeProps={{ "data-active": true }}
                   >
                     <item.icon />
