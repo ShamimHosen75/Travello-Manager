@@ -42,9 +42,21 @@ export type TicketDetail = {
   status: TicketStatus;
   remarks: string | null;
   created_at: string;
+  booking_id?: string | null;
   clients?: { name: string; client_code: string } | null;
   passengers?: { full_name: string; passport_no: string | null } | null;
+  bookings?: {
+    id: string;
+    booking_no: string;
+    status: BookingStatus;
+    booking_date: string;
+    pnr: string | null;
+    gds: string | null;
+    quoted_fare: number;
+    pax: number;
+  } | null;
 };
+
 
 export type TicketTransaction = {
   id: string;
