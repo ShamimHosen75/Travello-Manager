@@ -254,6 +254,13 @@ export type Database = {
             foreignKeyName: "airlines_default_supplier_id_fkey"
             columns: ["default_supplier_id"]
             isOneToOne: false
+            referencedRelation: "v_supplier_ledger"
+            referencedColumns: ["supplier_id"]
+          },
+          {
+            foreignKeyName: "airlines_default_supplier_id_fkey"
+            columns: ["default_supplier_id"]
+            isOneToOne: false
             referencedRelation: "v_supplier_payables"
             referencedColumns: ["supplier_id"]
           },
@@ -428,6 +435,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "client_payments_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "v_client_ledger"
+            referencedColumns: ["client_id"]
+          },
+          {
             foreignKeyName: "client_payments_financial_account_id_fkey"
             columns: ["financial_account_id"]
             isOneToOne: false
@@ -440,6 +454,20 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "journal_entries"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "client_payments_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "v_client_statement"
+            referencedColumns: ["entry_id"]
+          },
+          {
+            foreignKeyName: "client_payments_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "v_supplier_statement"
+            referencedColumns: ["entry_id"]
           },
           {
             foreignKeyName: "client_payments_organization_id_fkey"
@@ -783,11 +811,32 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "invoices_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "v_client_ledger"
+            referencedColumns: ["client_id"]
+          },
+          {
             foreignKeyName: "invoices_journal_entry_id_fkey"
             columns: ["journal_entry_id"]
             isOneToOne: false
             referencedRelation: "journal_entries"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invoices_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "v_client_statement"
+            referencedColumns: ["entry_id"]
+          },
+          {
+            foreignKeyName: "invoices_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "v_supplier_statement"
+            referencedColumns: ["entry_id"]
           },
           {
             foreignKeyName: "invoices_organization_id_fkey"
@@ -802,6 +851,20 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "journal_entries"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invoices_reversal_entry_id_fkey"
+            columns: ["reversal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "v_client_statement"
+            referencedColumns: ["entry_id"]
+          },
+          {
+            foreignKeyName: "invoices_reversal_entry_id_fkey"
+            columns: ["reversal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "v_supplier_statement"
+            referencedColumns: ["entry_id"]
           },
         ]
       }
@@ -873,6 +936,20 @@ export type Database = {
             referencedRelation: "journal_entries"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "journal_entries_reversed_by_entry_id_fkey"
+            columns: ["reversed_by_entry_id"]
+            isOneToOne: false
+            referencedRelation: "v_client_statement"
+            referencedColumns: ["entry_id"]
+          },
+          {
+            foreignKeyName: "journal_entries_reversed_by_entry_id_fkey"
+            columns: ["reversed_by_entry_id"]
+            isOneToOne: false
+            referencedRelation: "v_supplier_statement"
+            referencedColumns: ["entry_id"]
+          },
         ]
       }
       journal_entry_lines: {
@@ -933,6 +1010,20 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "journal_entries"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "journal_entry_lines_entry_id_fkey"
+            columns: ["entry_id"]
+            isOneToOne: false
+            referencedRelation: "v_client_statement"
+            referencedColumns: ["entry_id"]
+          },
+          {
+            foreignKeyName: "journal_entry_lines_entry_id_fkey"
+            columns: ["entry_id"]
+            isOneToOne: false
+            referencedRelation: "v_supplier_statement"
+            referencedColumns: ["entry_id"]
           },
           {
             foreignKeyName: "journal_entry_lines_organization_id_fkey"
@@ -1131,6 +1222,20 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "package_transactions_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "v_client_statement"
+            referencedColumns: ["entry_id"]
+          },
+          {
+            foreignKeyName: "package_transactions_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "v_supplier_statement"
+            referencedColumns: ["entry_id"]
+          },
+          {
             foreignKeyName: "package_transactions_organization_id_fkey"
             columns: ["organization_id"]
             isOneToOne: false
@@ -1268,6 +1373,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "packages_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "v_client_ledger"
+            referencedColumns: ["client_id"]
+          },
+          {
             foreignKeyName: "packages_invoice_id_fkey"
             columns: ["invoice_id"]
             isOneToOne: false
@@ -1315,6 +1427,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "suppliers"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "packages_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "v_supplier_ledger"
+            referencedColumns: ["supplier_id"]
           },
           {
             foreignKeyName: "packages_supplier_id_fkey"
@@ -1387,6 +1506,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "clients"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "passengers_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "v_client_ledger"
+            referencedColumns: ["client_id"]
           },
           {
             foreignKeyName: "passengers_organization_id_fkey"
@@ -1719,6 +1845,20 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "supplier_bills_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "v_client_statement"
+            referencedColumns: ["entry_id"]
+          },
+          {
+            foreignKeyName: "supplier_bills_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "v_supplier_statement"
+            referencedColumns: ["entry_id"]
+          },
+          {
             foreignKeyName: "supplier_bills_organization_id_fkey"
             columns: ["organization_id"]
             isOneToOne: false
@@ -1733,11 +1873,32 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "supplier_bills_reversal_entry_id_fkey"
+            columns: ["reversal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "v_client_statement"
+            referencedColumns: ["entry_id"]
+          },
+          {
+            foreignKeyName: "supplier_bills_reversal_entry_id_fkey"
+            columns: ["reversal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "v_supplier_statement"
+            referencedColumns: ["entry_id"]
+          },
+          {
             foreignKeyName: "supplier_bills_supplier_id_fkey"
             columns: ["supplier_id"]
             isOneToOne: false
             referencedRelation: "suppliers"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "supplier_bills_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "v_supplier_ledger"
+            referencedColumns: ["supplier_id"]
           },
           {
             foreignKeyName: "supplier_bills_supplier_id_fkey"
@@ -1882,6 +2043,20 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "supplier_payments_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "v_client_statement"
+            referencedColumns: ["entry_id"]
+          },
+          {
+            foreignKeyName: "supplier_payments_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "v_supplier_statement"
+            referencedColumns: ["entry_id"]
+          },
+          {
             foreignKeyName: "supplier_payments_organization_id_fkey"
             columns: ["organization_id"]
             isOneToOne: false
@@ -1894,6 +2069,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "suppliers"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "supplier_payments_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "v_supplier_ledger"
+            referencedColumns: ["supplier_id"]
           },
           {
             foreignKeyName: "supplier_payments_supplier_id_fkey"
@@ -2061,6 +2243,20 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "ticket_transactions_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "v_client_statement"
+            referencedColumns: ["entry_id"]
+          },
+          {
+            foreignKeyName: "ticket_transactions_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "v_supplier_statement"
+            referencedColumns: ["entry_id"]
+          },
+          {
             foreignKeyName: "ticket_transactions_organization_id_fkey"
             columns: ["organization_id"]
             isOneToOne: false
@@ -2223,6 +2419,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "tickets_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "v_client_ledger"
+            referencedColumns: ["client_id"]
+          },
+          {
             foreignKeyName: "tickets_invoice_id_fkey"
             columns: ["invoice_id"]
             isOneToOne: false
@@ -2270,6 +2473,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "suppliers"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tickets_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "v_supplier_ledger"
+            referencedColumns: ["supplier_id"]
           },
           {
             foreignKeyName: "tickets_supplier_id_fkey"
@@ -2411,6 +2621,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "visa_applications_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "v_client_ledger"
+            referencedColumns: ["client_id"]
+          },
+          {
             foreignKeyName: "visa_applications_invoice_id_fkey"
             columns: ["invoice_id"]
             isOneToOne: false
@@ -2458,6 +2675,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "suppliers"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "visa_applications_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "v_supplier_ledger"
+            referencedColumns: ["supplier_id"]
           },
           {
             foreignKeyName: "visa_applications_supplier_id_fkey"
@@ -2552,6 +2776,20 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "visa_transactions_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "v_client_statement"
+            referencedColumns: ["entry_id"]
+          },
+          {
+            foreignKeyName: "visa_transactions_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "v_supplier_statement"
+            referencedColumns: ["entry_id"]
+          },
+          {
             foreignKeyName: "visa_transactions_organization_id_fkey"
             columns: ["organization_id"]
             isOneToOne: false
@@ -2562,11 +2800,64 @@ export type Database = {
       }
     }
     Views: {
+      v_client_ledger: {
+        Row: {
+          balance: number | null
+          client_code: string | null
+          client_id: string | null
+          credit: number | null
+          credit_limit: number | null
+          due: number | null
+          invoice_count: number | null
+          invoiced: number | null
+          name: string | null
+          organization_id: string | null
+          payment_count: number | null
+          received: number | null
+          status: Database["public"]["Enums"]["party_status"] | null
+          type: Database["public"]["Enums"]["client_type"] | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "clients_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       v_client_receivables: {
         Row: {
           client_id: string | null
           organization_id: string | null
           receivable: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "journal_entry_lines_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      v_client_statement: {
+        Row: {
+          account_code: string | null
+          account_name: string | null
+          amount: number | null
+          client_id: string | null
+          credit: number | null
+          debit: number | null
+          entry_date: string | null
+          entry_id: string | null
+          entry_no: string | null
+          memo: string | null
+          organization_id: string | null
+          source_type: string | null
+          status: Database["public"]["Enums"]["journal_status"] | null
         }
         Relationships: [
           {
@@ -2601,6 +2892,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "clients"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invoices_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "v_client_ledger"
+            referencedColumns: ["client_id"]
           },
           {
             foreignKeyName: "invoices_organization_id_fkey"
@@ -2643,6 +2941,20 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "journal_entries_reversed_by_entry_id_fkey"
+            columns: ["reversed_by_entry_id"]
+            isOneToOne: false
+            referencedRelation: "v_client_statement"
+            referencedColumns: ["entry_id"]
+          },
+          {
+            foreignKeyName: "journal_entries_reversed_by_entry_id_fkey"
+            columns: ["reversed_by_entry_id"]
+            isOneToOne: false
+            referencedRelation: "v_supplier_statement"
+            referencedColumns: ["entry_id"]
+          },
+          {
             foreignKeyName: "journal_entry_lines_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
@@ -2662,6 +2974,20 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "journal_entries"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "journal_entry_lines_entry_id_fkey"
+            columns: ["entry_id"]
+            isOneToOne: false
+            referencedRelation: "v_client_statement"
+            referencedColumns: ["entry_id"]
+          },
+          {
+            foreignKeyName: "journal_entry_lines_entry_id_fkey"
+            columns: ["entry_id"]
+            isOneToOne: false
+            referencedRelation: "v_supplier_statement"
+            referencedColumns: ["entry_id"]
           },
           {
             foreignKeyName: "journal_entry_lines_organization_id_fkey"
@@ -2707,8 +3033,42 @@ export type Database = {
             foreignKeyName: "supplier_bills_supplier_id_fkey"
             columns: ["supplier_id"]
             isOneToOne: false
+            referencedRelation: "v_supplier_ledger"
+            referencedColumns: ["supplier_id"]
+          },
+          {
+            foreignKeyName: "supplier_bills_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
             referencedRelation: "v_supplier_payables"
             referencedColumns: ["supplier_id"]
+          },
+        ]
+      }
+      v_supplier_ledger: {
+        Row: {
+          balance: number | null
+          bill_count: number | null
+          billed: number | null
+          credit: number | null
+          credit_limit: number | null
+          due: number | null
+          name: string | null
+          organization_id: string | null
+          paid: number | null
+          payment_count: number | null
+          status: Database["public"]["Enums"]["party_status"] | null
+          supplier_code: string | null
+          supplier_id: string | null
+          type: Database["public"]["Enums"]["supplier_type"] | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "suppliers_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -2723,6 +3083,32 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "suppliers_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      v_supplier_statement: {
+        Row: {
+          account_code: string | null
+          account_name: string | null
+          amount: number | null
+          credit: number | null
+          debit: number | null
+          entry_date: string | null
+          entry_id: string | null
+          entry_no: string | null
+          memo: string | null
+          organization_id: string | null
+          source_type: string | null
+          status: Database["public"]["Enums"]["journal_status"] | null
+          supplier_id: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "journal_entry_lines_organization_id_fkey"
             columns: ["organization_id"]
             isOneToOne: false
             referencedRelation: "organizations"
@@ -2793,6 +3179,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "visa_applications_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "v_client_ledger"
+            referencedColumns: ["client_id"]
+          },
+          {
             foreignKeyName: "visa_applications_invoice_id_fkey"
             columns: ["invoice_id"]
             isOneToOne: false
@@ -2833,6 +3226,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "suppliers"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "visa_applications_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "v_supplier_ledger"
+            referencedColumns: ["supplier_id"]
           },
           {
             foreignKeyName: "visa_applications_supplier_id_fkey"

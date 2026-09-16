@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
@@ -136,7 +136,10 @@ function Dashboard() {
                   </CardHeader>
                   <CardContent>
                     <p className="text-xs text-muted-foreground">
-                      Outstanding from posted entries
+                      Outstanding from posted entries ·{" "}
+                      <Link to="/clients/ledger" className="underline">
+                        Client ledger
+                      </Link>
                     </p>
                   </CardContent>
                 </Card>
@@ -149,7 +152,12 @@ function Dashboard() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-xs text-muted-foreground">Unpaid posted supplier bills</p>
+                    <p className="text-xs text-muted-foreground">
+                      Unpaid posted supplier bills ·{" "}
+                      <Link to="/suppliers/ledger" className="underline">
+                        Supplier ledger
+                      </Link>
+                    </p>
                   </CardContent>
                 </Card>
 

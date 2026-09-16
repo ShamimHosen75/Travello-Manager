@@ -244,3 +244,77 @@ export function money(value: number | string, currency = "BDT") {
   const n = typeof value === "string" ? Number(value) : value;
   return `${currency} ${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
+
+export type ClientLedgerRow = {
+  client_id: string;
+  client_code: string;
+  name: string;
+  type: ClientRow["type"];
+  status: ClientRow["status"];
+  credit_limit: number;
+  invoiced: number;
+  invoice_count: number;
+  received: number;
+  payment_count: number;
+  credit: number;
+  due: number;
+  balance: number;
+};
+
+export type PartyStatementRow = {
+  entry_id: string;
+  entry_no: string;
+  entry_date: string;
+  memo: string | null;
+  source_type: string | null;
+  status: string;
+  account_code: string;
+  account_name: string;
+  debit: number;
+  credit: number;
+  amount: number;
+};
+
+const STATEMENT_COLUMNS =
+  "entry_id, entry_no, entry_date, memo, source_type, status, account_code, account_name, debit, credit, amount";
+
+export function clientLedgerQuery(orgId: string | undefined, search: string) {
+  return {
+    queryKey: ["client-ledger", orgId, search] as const,
+    enabled: !!orgId,
+    queryFn: async (): Promise<ClientLedgerRow[]> => {
+      let q = supabase
+        .from("v_client_ledger")
+        .select(
+          "client_id, client_code, name, type, status, credit_limit, invoiced, invoice_count, received, payment_count, credit, due, balance",
+        )
+        .eq("organization_id", orgId!)
+        .order("name")
+        .limit(300);
+      const term = search.trim();
+      if (term) q = q.or(`name.ilike.%${term}%,client_code.ilike.%${term}%`);
+      const { data, error } = await q;
+      if (error) throw error;
+      return (data ?? []) as unknown as ClientLedgerRow[];
+    },
+  };
+}
+
+export function clientStatementQuery(orgId: string | undefined, clientId: string | undefined) {
+  return {
+    queryKey: ["client-statement", orgId, clientId] as const,
+    enabled: !!orgId && !!clientId,
+    queryFn: async (): Promise<PartyStatementRow[]> => {
+      const { data, error } = await supabase
+        .from("v_client_statement")
+        .select(STATEMENT_COLUMNS)
+        .eq("organization_id", orgId!)
+        .eq("client_id", clientId!)
+        .order("entry_date")
+        .order("entry_no")
+        .limit(500);
+      if (error) throw error;
+      return (data ?? []) as unknown as PartyStatementRow[];
+    },
+  };
+}
