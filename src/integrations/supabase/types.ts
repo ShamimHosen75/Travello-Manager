@@ -1315,6 +1315,136 @@ export type Database = {
           },
         ]
       }
+      marketing_leads: {
+        Row: {
+          ad_name: string | null
+          branch_id: string | null
+          campaign_name: string | null
+          client_id: string | null
+          created_at: string
+          email: string | null
+          external_id: string | null
+          form_name: string | null
+          full_name: string | null
+          id: string
+          message: string | null
+          organization_id: string
+          phone: string | null
+          raw: Json | null
+          received_at: string
+          source: Database["public"]["Enums"]["lead_source"]
+          status: Database["public"]["Enums"]["lead_status"]
+          updated_at: string
+        }
+        Insert: {
+          ad_name?: string | null
+          branch_id?: string | null
+          campaign_name?: string | null
+          client_id?: string | null
+          created_at?: string
+          email?: string | null
+          external_id?: string | null
+          form_name?: string | null
+          full_name?: string | null
+          id?: string
+          message?: string | null
+          organization_id: string
+          phone?: string | null
+          raw?: Json | null
+          received_at?: string
+          source?: Database["public"]["Enums"]["lead_source"]
+          status?: Database["public"]["Enums"]["lead_status"]
+          updated_at?: string
+        }
+        Update: {
+          ad_name?: string | null
+          branch_id?: string | null
+          campaign_name?: string | null
+          client_id?: string | null
+          created_at?: string
+          email?: string | null
+          external_id?: string | null
+          form_name?: string | null
+          full_name?: string | null
+          id?: string
+          message?: string | null
+          organization_id?: string
+          phone?: string | null
+          raw?: Json | null
+          received_at?: string
+          source?: Database["public"]["Enums"]["lead_source"]
+          status?: Database["public"]["Enums"]["lead_status"]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketing_leads_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "marketing_leads_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "marketing_leads_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "v_client_ledger"
+            referencedColumns: ["client_id"]
+          },
+          {
+            foreignKeyName: "marketing_leads_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marketing_webhook_events: {
+        Row: {
+          delivery_id: string | null
+          event: string | null
+          id: string
+          organization_id: string | null
+          payload: Json
+          provider: string
+          received_at: string
+        }
+        Insert: {
+          delivery_id?: string | null
+          event?: string | null
+          id?: string
+          organization_id?: string | null
+          payload: Json
+          provider: string
+          received_at?: string
+        }
+        Update: {
+          delivery_id?: string | null
+          event?: string | null
+          id?: string
+          organization_id?: string | null
+          payload?: Json
+          provider?: string
+          received_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketing_webhook_events_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       org_members: {
         Row: {
           branch_id: string | null
@@ -4212,6 +4342,8 @@ export type Database = {
       doc_status: "draft" | "posted" | "void" | "cancelled"
       financial_account_kind: "cash" | "bank" | "mobile"
       journal_status: "draft" | "posted" | "reversed"
+      lead_source: "whatsapp" | "meta_ads" | "meta_leads" | "manual"
+      lead_status: "new" | "contacted" | "qualified" | "converted" | "lost"
       org_status: "active" | "suspended" | "trial"
       package_status:
         | "draft"
@@ -4429,6 +4561,8 @@ export const Constants = {
       doc_status: ["draft", "posted", "void", "cancelled"],
       financial_account_kind: ["cash", "bank", "mobile"],
       journal_status: ["draft", "posted", "reversed"],
+      lead_source: ["whatsapp", "meta_ads", "meta_leads", "manual"],
+      lead_status: ["new", "contacted", "qualified", "converted", "lost"],
       org_status: ["active", "suspended", "trial"],
       package_status: [
         "draft",
