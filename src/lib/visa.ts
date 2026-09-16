@@ -303,6 +303,9 @@ export type DashboardKpis = {
   invoices_draft: number;
   uninvoiced_sales: number;
   packages_live: number;
+  bookings_open: number;
+  bookings_expiring: number;
+  bookings_value: number;
   visa_pipeline: number;
   passports_expiring: number;
   upcoming_travel: number;
