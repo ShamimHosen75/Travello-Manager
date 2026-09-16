@@ -21,6 +21,7 @@ import {
   Scale,
   PlaneTakeoff,
   Plug,
+  Radar,
   Receipt,
   ScrollText,
   Settings,
@@ -69,6 +70,7 @@ type NavItem = {
     | "/suppliers/ledger"
     | "/airlines"
     | "/bookings"
+    | "/gds"
     | "/visa"
     | "/visa/ledger"
     | "/packages"
@@ -94,6 +96,7 @@ const operations: NavItem[] = [
   { label: "Dashboard", icon: LayoutDashboard, to: "/dashboard" },
   { label: "Clients", icon: Users, to: "/clients" },
   { label: "Bookings", icon: CalendarClock, to: "/bookings" },
+  { label: "Flight & Hotel Rates", icon: Radar, to: "/gds" },
   { label: "Air Tickets", icon: Plane, to: "/tickets" },
   { label: "Airlines", icon: PlaneTakeoff, to: "/airlines" },
   { label: "Visa Processing", icon: Stamp, to: "/visa" },
