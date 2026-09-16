@@ -137,11 +137,11 @@ export async function searchFlightOffers(input: {
   origin: string;
   destination: string;
   departureDate: string;
-  returnDate?: string;
+  returnDate?: string | undefined;
   adults: number;
-  travelClass?: string;
+  travelClass?: string | undefined;
   currency: string;
-  nonStop?: boolean;
+  nonStop?: boolean | undefined;
 }): Promise<GdsFlightOffer[]> {
   const json = await amadeusGet<FlightOffersResponse>("/v2/shopping/flight-offers", {
     originLocationCode: input.origin.toUpperCase(),
