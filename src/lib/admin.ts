@@ -260,6 +260,30 @@ export const INTEGRATION_CATALOGUE: IntegrationDef[] = [
     description: "Two-way messaging with clients about bookings and documents.",
   },
   {
+    provider: "meta_ads",
+    name: "Meta Ads",
+    category: "Marketing",
+    description: "Ad spend, reach and results from your Facebook and Instagram campaigns.",
+  },
+  {
+    provider: "meta_leads",
+    name: "Meta Leads",
+    category: "Marketing",
+    description: "Pull enquiries from Facebook and Instagram lead forms into your workspace.",
+  },
+  {
+    provider: "social_overview",
+    name: "Social overview",
+    category: "Marketing",
+    description: "Page followers, posts and engagement across your social accounts.",
+  },
+  {
+    provider: "campaigns",
+    name: "Campaigns",
+    category: "Marketing",
+    description: "Track your marketing campaigns and the bookings they bring in.",
+  },
+  {
     provider: "email",
     name: "Transactional email",
     category: "Operations",
