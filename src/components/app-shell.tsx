@@ -2,7 +2,12 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import {
+  Activity,
   BadgeCheck,
+  BarChart3,
+  Megaphone,
+  MessageCircle,
+  UserPlus,
   BookOpen,
   Briefcase,
   CalendarClock,
@@ -77,7 +82,12 @@ type NavItem = {
     | "/admin/teams"
     | "/admin/integrations"
     | "/admin/api"
-    | "/admin/audit";
+    | "/admin/audit"
+    | "/marketing"
+    | "/marketing/campaigns"
+    | "/marketing/meta-ads"
+    | "/marketing/meta-leads"
+    | "/marketing/whatsapp";
 };
 
 const operations: NavItem[] = [
@@ -104,6 +114,14 @@ const finance: NavItem[] = [
   { label: "General Ledger", icon: Scale, to: "/ledger" },
 ];
 
+const marketing: NavItem[] = [
+  { label: "Social Overview", icon: Megaphone, to: "/marketing" },
+  { label: "Campaigns", icon: Activity, to: "/marketing/campaigns" },
+  { label: "Meta Ads", icon: BarChart3, to: "/marketing/meta-ads" },
+  { label: "Meta Leads", icon: UserPlus, to: "/marketing/meta-leads" },
+  { label: "WhatsApp", icon: MessageCircle, to: "/marketing/whatsapp" },
+];
+
 const admin: NavItem[] = [
   { label: "Workspace Admin", icon: ShieldCheck, to: "/admin" },
   { label: "User Management", icon: UserCog, to: "/admin/users" },
@@ -128,7 +146,7 @@ function NavGroup({ label, items }: { label: string; items: NavItem[] }) {
                 <SidebarMenuButton asChild tooltip={item.label}>
                   <Link
                     to={item.to}
-                    activeOptions={{ exact: item.to === "/admin" }}
+                    activeOptions={{ exact: item.to === "/admin" || item.to === "/marketing" }}
                     activeProps={{ "data-active": true }}
                   >
                     <item.icon />
@@ -182,6 +200,7 @@ export function AppShell({ title, children }: { title: string; children: ReactNo
         <SidebarContent>
           <NavGroup label="Operations" items={operations} />
           <NavGroup label="Finance" items={finance} />
+          <NavGroup label="Marketing" items={marketing} />
           <NavGroup label="Administration" items={admin} />
         </SidebarContent>
         <SidebarFooter>
