@@ -5,6 +5,7 @@ import {
   BadgeCheck,
   BookOpen,
   Briefcase,
+  CalendarClock,
   FileText,
   LayoutDashboard,
   LogOut,
@@ -55,6 +56,7 @@ type NavItem = {
     | "/suppliers"
     | "/suppliers/ledger"
     | "/airlines"
+    | "/bookings"
     | "/visa"
     | "/visa/ledger"
     | "/packages"
@@ -67,6 +69,7 @@ type NavItem = {
 const operations: NavItem[] = [
   { label: "Dashboard", icon: LayoutDashboard, to: "/dashboard" },
   { label: "Clients", icon: Users, to: "/clients" },
+  { label: "Bookings", icon: CalendarClock, to: "/bookings" },
   { label: "Air Tickets", icon: Plane, to: "/tickets" },
   { label: "Airlines", icon: PlaneTakeoff, to: "/airlines" },
   { label: "Visa Processing", icon: Stamp, to: "/visa" },

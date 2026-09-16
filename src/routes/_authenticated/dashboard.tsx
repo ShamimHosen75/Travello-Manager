@@ -217,7 +217,29 @@ function Dashboard() {
                 </Card>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-3">
+              <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-5">
+                <Card>
+                  <CardHeader className="pb-2">
+                    <CardDescription>Open bookings</CardDescription>
+                    <CardTitle className="text-2xl">{k.bookings_open}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-xs text-muted-foreground">
+                      <Link to="/bookings" className="hover:underline">
+                        {money(k.bookings_value, currency)} quoted
+                      </Link>
+                    </p>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardHeader className="pb-2">
+                    <CardDescription>Holds expiring soon</CardDescription>
+                    <CardTitle className="text-2xl">{k.bookings_expiring}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-xs text-muted-foreground">Within the next three days</p>
+                  </CardContent>
+                </Card>
                 <Card>
                   <CardHeader className="pb-2">
                     <CardDescription>Visa applications in progress</CardDescription>
