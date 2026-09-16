@@ -31,6 +31,7 @@ import { Route as AuthenticatedBookingsBookingIdRouteImport } from './routes/_au
 import { Route as AuthenticatedClientsIndexRouteImport } from './routes/_authenticated/clients.index'
 import { Route as AuthenticatedClientsClientIdRouteImport } from './routes/_authenticated/clients.$clientId'
 import { Route as AuthenticatedClientsLedgerRouteImport } from './routes/_authenticated/clients.ledger'
+import { Route as AuthenticatedGdsIndexRouteImport } from './routes/_authenticated/gds.index'
 import { Route as AuthenticatedInvoicesIndexRouteImport } from './routes/_authenticated/invoices.index'
 import { Route as AuthenticatedInvoicesInvoiceIdRouteImport } from './routes/_authenticated/invoices.$invoiceId'
 import { Route as AuthenticatedJournalIndexRouteImport } from './routes/_authenticated/journal.index'
@@ -173,6 +174,11 @@ const AuthenticatedClientsLedgerRoute =
     path: '/clients/ledger',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedGdsIndexRoute = AuthenticatedGdsIndexRouteImport.update({
+  id: '/gds/',
+  path: '/gds/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedInvoicesIndexRoute =
   AuthenticatedInvoicesIndexRouteImport.update({
     id: '/invoices/',
@@ -343,6 +349,7 @@ export interface FileRoutesByFullPath {
   '/airlines/': typeof AuthenticatedAirlinesIndexRoute
   '/bookings/': typeof AuthenticatedBookingsIndexRoute
   '/clients/': typeof AuthenticatedClientsIndexRoute
+  '/gds/': typeof AuthenticatedGdsIndexRoute
   '/invoices/': typeof AuthenticatedInvoicesIndexRoute
   '/journal/': typeof AuthenticatedJournalIndexRoute
   '/ledger/': typeof AuthenticatedLedgerIndexRoute
@@ -389,6 +396,7 @@ export interface FileRoutesByTo {
   '/airlines': typeof AuthenticatedAirlinesIndexRoute
   '/bookings': typeof AuthenticatedBookingsIndexRoute
   '/clients': typeof AuthenticatedClientsIndexRoute
+  '/gds': typeof AuthenticatedGdsIndexRoute
   '/invoices': typeof AuthenticatedInvoicesIndexRoute
   '/journal': typeof AuthenticatedJournalIndexRoute
   '/ledger': typeof AuthenticatedLedgerIndexRoute
@@ -437,6 +445,7 @@ export interface FileRoutesById {
   '/_authenticated/airlines/': typeof AuthenticatedAirlinesIndexRoute
   '/_authenticated/bookings/': typeof AuthenticatedBookingsIndexRoute
   '/_authenticated/clients/': typeof AuthenticatedClientsIndexRoute
+  '/_authenticated/gds/': typeof AuthenticatedGdsIndexRoute
   '/_authenticated/invoices/': typeof AuthenticatedInvoicesIndexRoute
   '/_authenticated/journal/': typeof AuthenticatedJournalIndexRoute
   '/_authenticated/ledger/': typeof AuthenticatedLedgerIndexRoute
@@ -485,6 +494,7 @@ export interface FileRouteTypes {
     | '/airlines/'
     | '/bookings/'
     | '/clients/'
+    | '/gds/'
     | '/invoices/'
     | '/journal/'
     | '/ledger/'
@@ -531,6 +541,7 @@ export interface FileRouteTypes {
     | '/airlines'
     | '/bookings'
     | '/clients'
+    | '/gds'
     | '/invoices'
     | '/journal'
     | '/ledger'
@@ -578,6 +589,7 @@ export interface FileRouteTypes {
     | '/_authenticated/airlines/'
     | '/_authenticated/bookings/'
     | '/_authenticated/clients/'
+    | '/_authenticated/gds/'
     | '/_authenticated/invoices/'
     | '/_authenticated/journal/'
     | '/_authenticated/ledger/'
@@ -753,6 +765,13 @@ declare module '@tanstack/react-router' {
       path: '/clients/ledger'
       fullPath: '/clients/ledger'
       preLoaderRoute: typeof AuthenticatedClientsLedgerRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/gds/': {
+      id: '/_authenticated/gds/'
+      path: '/gds'
+      fullPath: '/gds/'
+      preLoaderRoute: typeof AuthenticatedGdsIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/invoices/': {
@@ -951,6 +970,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAirlinesIndexRoute: typeof AuthenticatedAirlinesIndexRoute
   AuthenticatedBookingsIndexRoute: typeof AuthenticatedBookingsIndexRoute
   AuthenticatedClientsIndexRoute: typeof AuthenticatedClientsIndexRoute
+  AuthenticatedGdsIndexRoute: typeof AuthenticatedGdsIndexRoute
   AuthenticatedInvoicesIndexRoute: typeof AuthenticatedInvoicesIndexRoute
   AuthenticatedJournalIndexRoute: typeof AuthenticatedJournalIndexRoute
   AuthenticatedLedgerIndexRoute: typeof AuthenticatedLedgerIndexRoute
@@ -994,6 +1014,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAirlinesIndexRoute: AuthenticatedAirlinesIndexRoute,
   AuthenticatedBookingsIndexRoute: AuthenticatedBookingsIndexRoute,
   AuthenticatedClientsIndexRoute: AuthenticatedClientsIndexRoute,
+  AuthenticatedGdsIndexRoute: AuthenticatedGdsIndexRoute,
   AuthenticatedInvoicesIndexRoute: AuthenticatedInvoicesIndexRoute,
   AuthenticatedJournalIndexRoute: AuthenticatedJournalIndexRoute,
   AuthenticatedLedgerIndexRoute: AuthenticatedLedgerIndexRoute,

@@ -69,6 +69,7 @@ type NavItem = {
     | "/suppliers/ledger"
     | "/airlines"
     | "/bookings"
+    | "/gds"
     | "/visa"
     | "/visa/ledger"
     | "/packages"
