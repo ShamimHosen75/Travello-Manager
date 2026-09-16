@@ -22,6 +22,9 @@ import { Route as AuthenticatedClientsIndexRouteImport } from './routes/_authent
 import { Route as AuthenticatedClientsClientIdRouteImport } from './routes/_authenticated/clients.$clientId'
 import { Route as AuthenticatedInvoicesIndexRouteImport } from './routes/_authenticated/invoices.index'
 import { Route as AuthenticatedInvoicesInvoiceIdRouteImport } from './routes/_authenticated/invoices.$invoiceId'
+import { Route as AuthenticatedJournalIndexRouteImport } from './routes/_authenticated/journal.index'
+import { Route as AuthenticatedJournalEntryIdRouteImport } from './routes/_authenticated/journal.$entryId'
+import { Route as AuthenticatedLedgerIndexRouteImport } from './routes/_authenticated/ledger.index'
 import { Route as AuthenticatedPackagesIndexRouteImport } from './routes/_authenticated/packages.index'
 import { Route as AuthenticatedPackagesPackageIdRouteImport } from './routes/_authenticated/packages.$packageId'
 import { Route as AuthenticatedPaymentsIndexRouteImport } from './routes/_authenticated/payments.index'
@@ -103,6 +106,24 @@ const AuthenticatedInvoicesInvoiceIdRoute =
     path: '/invoices/$invoiceId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedJournalIndexRoute =
+  AuthenticatedJournalIndexRouteImport.update({
+    id: '/journal/',
+    path: '/journal/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedJournalEntryIdRoute =
+  AuthenticatedJournalEntryIdRouteImport.update({
+    id: '/journal/$entryId',
+    path: '/journal/$entryId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedLedgerIndexRoute =
+  AuthenticatedLedgerIndexRouteImport.update({
+    id: '/ledger/',
+    path: '/ledger/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedPackagesIndexRoute =
   AuthenticatedPackagesIndexRouteImport.update({
     id: '/packages/',
@@ -172,6 +193,7 @@ export interface FileRoutesByFullPath {
   '/airlines/$airlineId': typeof AuthenticatedAirlinesAirlineIdRoute
   '/clients/$clientId': typeof AuthenticatedClientsClientIdRoute
   '/invoices/$invoiceId': typeof AuthenticatedInvoicesInvoiceIdRoute
+  '/journal/$entryId': typeof AuthenticatedJournalEntryIdRoute
   '/packages/$packageId': typeof AuthenticatedPackagesPackageIdRoute
   '/suppliers/$supplierId': typeof AuthenticatedSuppliersSupplierIdRoute
   '/tickets/$ticketId': typeof AuthenticatedTicketsTicketIdRoute
@@ -180,6 +202,8 @@ export interface FileRoutesByFullPath {
   '/airlines/': typeof AuthenticatedAirlinesIndexRoute
   '/clients/': typeof AuthenticatedClientsIndexRoute
   '/invoices/': typeof AuthenticatedInvoicesIndexRoute
+  '/journal/': typeof AuthenticatedJournalIndexRoute
+  '/ledger/': typeof AuthenticatedLedgerIndexRoute
   '/packages/': typeof AuthenticatedPackagesIndexRoute
   '/payments/': typeof AuthenticatedPaymentsIndexRoute
   '/suppliers/': typeof AuthenticatedSuppliersIndexRoute
@@ -196,6 +220,7 @@ export interface FileRoutesByTo {
   '/airlines/$airlineId': typeof AuthenticatedAirlinesAirlineIdRoute
   '/clients/$clientId': typeof AuthenticatedClientsClientIdRoute
   '/invoices/$invoiceId': typeof AuthenticatedInvoicesInvoiceIdRoute
+  '/journal/$entryId': typeof AuthenticatedJournalEntryIdRoute
   '/packages/$packageId': typeof AuthenticatedPackagesPackageIdRoute
   '/suppliers/$supplierId': typeof AuthenticatedSuppliersSupplierIdRoute
   '/tickets/$ticketId': typeof AuthenticatedTicketsTicketIdRoute
@@ -204,6 +229,8 @@ export interface FileRoutesByTo {
   '/airlines': typeof AuthenticatedAirlinesIndexRoute
   '/clients': typeof AuthenticatedClientsIndexRoute
   '/invoices': typeof AuthenticatedInvoicesIndexRoute
+  '/journal': typeof AuthenticatedJournalIndexRoute
+  '/ledger': typeof AuthenticatedLedgerIndexRoute
   '/packages': typeof AuthenticatedPackagesIndexRoute
   '/payments': typeof AuthenticatedPaymentsIndexRoute
   '/suppliers': typeof AuthenticatedSuppliersIndexRoute
@@ -222,6 +249,7 @@ export interface FileRoutesById {
   '/_authenticated/airlines/$airlineId': typeof AuthenticatedAirlinesAirlineIdRoute
   '/_authenticated/clients/$clientId': typeof AuthenticatedClientsClientIdRoute
   '/_authenticated/invoices/$invoiceId': typeof AuthenticatedInvoicesInvoiceIdRoute
+  '/_authenticated/journal/$entryId': typeof AuthenticatedJournalEntryIdRoute
   '/_authenticated/packages/$packageId': typeof AuthenticatedPackagesPackageIdRoute
   '/_authenticated/suppliers/$supplierId': typeof AuthenticatedSuppliersSupplierIdRoute
   '/_authenticated/tickets/$ticketId': typeof AuthenticatedTicketsTicketIdRoute
@@ -230,6 +258,8 @@ export interface FileRoutesById {
   '/_authenticated/airlines/': typeof AuthenticatedAirlinesIndexRoute
   '/_authenticated/clients/': typeof AuthenticatedClientsIndexRoute
   '/_authenticated/invoices/': typeof AuthenticatedInvoicesIndexRoute
+  '/_authenticated/journal/': typeof AuthenticatedJournalIndexRoute
+  '/_authenticated/ledger/': typeof AuthenticatedLedgerIndexRoute
   '/_authenticated/packages/': typeof AuthenticatedPackagesIndexRoute
   '/_authenticated/payments/': typeof AuthenticatedPaymentsIndexRoute
   '/_authenticated/suppliers/': typeof AuthenticatedSuppliersIndexRoute
@@ -248,6 +278,7 @@ export interface FileRouteTypes {
     | '/airlines/$airlineId'
     | '/clients/$clientId'
     | '/invoices/$invoiceId'
+    | '/journal/$entryId'
     | '/packages/$packageId'
     | '/suppliers/$supplierId'
     | '/tickets/$ticketId'
@@ -256,6 +287,8 @@ export interface FileRouteTypes {
     | '/airlines/'
     | '/clients/'
     | '/invoices/'
+    | '/journal/'
+    | '/ledger/'
     | '/packages/'
     | '/payments/'
     | '/suppliers/'
@@ -272,6 +305,7 @@ export interface FileRouteTypes {
     | '/airlines/$airlineId'
     | '/clients/$clientId'
     | '/invoices/$invoiceId'
+    | '/journal/$entryId'
     | '/packages/$packageId'
     | '/suppliers/$supplierId'
     | '/tickets/$ticketId'
@@ -280,6 +314,8 @@ export interface FileRouteTypes {
     | '/airlines'
     | '/clients'
     | '/invoices'
+    | '/journal'
+    | '/ledger'
     | '/packages'
     | '/payments'
     | '/suppliers'
@@ -297,6 +333,7 @@ export interface FileRouteTypes {
     | '/_authenticated/airlines/$airlineId'
     | '/_authenticated/clients/$clientId'
     | '/_authenticated/invoices/$invoiceId'
+    | '/_authenticated/journal/$entryId'
     | '/_authenticated/packages/$packageId'
     | '/_authenticated/suppliers/$supplierId'
     | '/_authenticated/tickets/$ticketId'
@@ -305,6 +342,8 @@ export interface FileRouteTypes {
     | '/_authenticated/airlines/'
     | '/_authenticated/clients/'
     | '/_authenticated/invoices/'
+    | '/_authenticated/journal/'
+    | '/_authenticated/ledger/'
     | '/_authenticated/packages/'
     | '/_authenticated/payments/'
     | '/_authenticated/suppliers/'
@@ -411,6 +450,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedInvoicesInvoiceIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/journal/': {
+      id: '/_authenticated/journal/'
+      path: '/journal'
+      fullPath: '/journal/'
+      preLoaderRoute: typeof AuthenticatedJournalIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/journal/$entryId': {
+      id: '/_authenticated/journal/$entryId'
+      path: '/journal/$entryId'
+      fullPath: '/journal/$entryId'
+      preLoaderRoute: typeof AuthenticatedJournalEntryIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/ledger/': {
+      id: '/_authenticated/ledger/'
+      path: '/ledger'
+      fullPath: '/ledger/'
+      preLoaderRoute: typeof AuthenticatedLedgerIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/packages/': {
       id: '/_authenticated/packages/'
       path: '/packages'
@@ -492,6 +552,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAirlinesAirlineIdRoute: typeof AuthenticatedAirlinesAirlineIdRoute
   AuthenticatedClientsClientIdRoute: typeof AuthenticatedClientsClientIdRoute
   AuthenticatedInvoicesInvoiceIdRoute: typeof AuthenticatedInvoicesInvoiceIdRoute
+  AuthenticatedJournalEntryIdRoute: typeof AuthenticatedJournalEntryIdRoute
   AuthenticatedPackagesPackageIdRoute: typeof AuthenticatedPackagesPackageIdRoute
   AuthenticatedSuppliersSupplierIdRoute: typeof AuthenticatedSuppliersSupplierIdRoute
   AuthenticatedTicketsTicketIdRoute: typeof AuthenticatedTicketsTicketIdRoute
@@ -500,6 +561,8 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAirlinesIndexRoute: typeof AuthenticatedAirlinesIndexRoute
   AuthenticatedClientsIndexRoute: typeof AuthenticatedClientsIndexRoute
   AuthenticatedInvoicesIndexRoute: typeof AuthenticatedInvoicesIndexRoute
+  AuthenticatedJournalIndexRoute: typeof AuthenticatedJournalIndexRoute
+  AuthenticatedLedgerIndexRoute: typeof AuthenticatedLedgerIndexRoute
   AuthenticatedPackagesIndexRoute: typeof AuthenticatedPackagesIndexRoute
   AuthenticatedPaymentsIndexRoute: typeof AuthenticatedPaymentsIndexRoute
   AuthenticatedSuppliersIndexRoute: typeof AuthenticatedSuppliersIndexRoute
@@ -515,6 +578,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAirlinesAirlineIdRoute: AuthenticatedAirlinesAirlineIdRoute,
   AuthenticatedClientsClientIdRoute: AuthenticatedClientsClientIdRoute,
   AuthenticatedInvoicesInvoiceIdRoute: AuthenticatedInvoicesInvoiceIdRoute,
+  AuthenticatedJournalEntryIdRoute: AuthenticatedJournalEntryIdRoute,
   AuthenticatedPackagesPackageIdRoute: AuthenticatedPackagesPackageIdRoute,
   AuthenticatedSuppliersSupplierIdRoute: AuthenticatedSuppliersSupplierIdRoute,
   AuthenticatedTicketsTicketIdRoute: AuthenticatedTicketsTicketIdRoute,
@@ -523,6 +587,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAirlinesIndexRoute: AuthenticatedAirlinesIndexRoute,
   AuthenticatedClientsIndexRoute: AuthenticatedClientsIndexRoute,
   AuthenticatedInvoicesIndexRoute: AuthenticatedInvoicesIndexRoute,
+  AuthenticatedJournalIndexRoute: AuthenticatedJournalIndexRoute,
+  AuthenticatedLedgerIndexRoute: AuthenticatedLedgerIndexRoute,
   AuthenticatedPackagesIndexRoute: AuthenticatedPackagesIndexRoute,
   AuthenticatedPaymentsIndexRoute: AuthenticatedPaymentsIndexRoute,
   AuthenticatedSuppliersIndexRoute: AuthenticatedSuppliersIndexRoute,

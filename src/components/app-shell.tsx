@@ -8,8 +8,10 @@ import {
   FileText,
   LayoutDashboard,
   LogOut,
+  NotebookPen,
   Package,
   Plane,
+  Scale,
   PlaneTakeoff,
   Receipt,
   Settings,
@@ -53,7 +55,9 @@ type NavItem = {
     | "/visa/ledger"
     | "/packages"
     | "/invoices"
-    | "/payments";
+    | "/payments"
+    | "/journal"
+    | "/ledger";
 };
 
 const operations: NavItem[] = [
@@ -72,6 +76,8 @@ const finance: NavItem[] = [
   { label: "Suppliers", icon: Truck, to: "/suppliers" },
   { label: "Expenses", icon: Receipt },
   { label: "Accounting", icon: BookOpen, to: "/accounting" },
+  { label: "Journal", icon: NotebookPen, to: "/journal" },
+  { label: "General Ledger", icon: Scale, to: "/ledger" },
 ];
 
 const admin: NavItem[] = [
