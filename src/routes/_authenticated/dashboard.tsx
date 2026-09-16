@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { DashboardCharts } from "@/components/dashboard-charts";
+import { MarketingLeadsPanel } from "@/components/marketing-leads-panel";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { money } from "@/lib/clients";
@@ -270,6 +271,8 @@ function Dashboard() {
                   </CardContent>
                 </Card>
               </div>
+
+              {orgId && <MarketingLeadsPanel orgId={orgId} />}
 
               {orgId && <DashboardCharts orgId={orgId} currency={currency} months={6} />}
             </>
