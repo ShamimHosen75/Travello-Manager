@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import type { PartyStatementRow } from "@/lib/clients";
 
 export type SupplierType =
   | "airline"
@@ -427,4 +428,63 @@ export async function createSupplierPayment(input: {
   });
   if (error) throw error;
   return data as string;
+}
+
+export type SupplierLedgerRow = {
+  supplier_id: string;
+  supplier_code: string;
+  name: string;
+  type: SupplierType;
+  status: SupplierRow["status"];
+  credit_limit: number;
+  billed: number;
+  bill_count: number;
+  paid: number;
+  payment_count: number;
+  credit: number;
+  due: number;
+  balance: number;
+};
+
+export function supplierLedgerQuery(orgId: string | undefined, search: string) {
+  return {
+    queryKey: ["supplier-ledger", orgId, search] as const,
+    enabled: !!orgId,
+    queryFn: async (): Promise<SupplierLedgerRow[]> => {
+      let q = supabase
+        .from("v_supplier_ledger")
+        .select(
+          "supplier_id, supplier_code, name, type, status, credit_limit, billed, bill_count, paid, payment_count, credit, due, balance",
+        )
+        .eq("organization_id", orgId!)
+        .order("name")
+        .limit(300);
+      const term = search.trim();
+      if (term) q = q.or(`name.ilike.%${term}%,supplier_code.ilike.%${term}%`);
+      const { data, error } = await q;
+      if (error) throw error;
+      return (data ?? []) as unknown as SupplierLedgerRow[];
+    },
+  };
+}
+
+export function supplierStatementQuery(orgId: string | undefined, supplierId: string | undefined) {
+  return {
+    queryKey: ["supplier-statement", orgId, supplierId] as const,
+    enabled: !!orgId && !!supplierId,
+    queryFn: async (): Promise<PartyStatementRow[]> => {
+      const { data, error } = await supabase
+        .from("v_supplier_statement")
+        .select(
+          "entry_id, entry_no, entry_date, memo, source_type, status, account_code, account_name, debit, credit, amount",
+        )
+        .eq("organization_id", orgId!)
+        .eq("supplier_id", supplierId!)
+        .order("entry_date")
+        .order("entry_no")
+        .limit(500);
+      if (error) throw error;
+      return (data ?? []) as unknown as PartyStatementRow[];
+    },
+  };
 }
