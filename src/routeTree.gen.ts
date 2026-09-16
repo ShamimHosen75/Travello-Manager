@@ -36,6 +36,11 @@ import { Route as AuthenticatedInvoicesInvoiceIdRouteImport } from './routes/_au
 import { Route as AuthenticatedJournalIndexRouteImport } from './routes/_authenticated/journal.index'
 import { Route as AuthenticatedJournalEntryIdRouteImport } from './routes/_authenticated/journal.$entryId'
 import { Route as AuthenticatedLedgerIndexRouteImport } from './routes/_authenticated/ledger.index'
+import { Route as AuthenticatedMarketingIndexRouteImport } from './routes/_authenticated/marketing.index'
+import { Route as AuthenticatedMarketingCampaignsRouteImport } from './routes/_authenticated/marketing.campaigns'
+import { Route as AuthenticatedMarketingMetaAdsRouteImport } from './routes/_authenticated/marketing.meta-ads'
+import { Route as AuthenticatedMarketingMetaLeadsRouteImport } from './routes/_authenticated/marketing.meta-leads'
+import { Route as AuthenticatedMarketingWhatsappRouteImport } from './routes/_authenticated/marketing.whatsapp'
 import { Route as AuthenticatedPackagesIndexRouteImport } from './routes/_authenticated/packages.index'
 import { Route as AuthenticatedPackagesPackageIdRouteImport } from './routes/_authenticated/packages.$packageId'
 import { Route as AuthenticatedPaymentsIndexRouteImport } from './routes/_authenticated/payments.index'
@@ -198,6 +203,36 @@ const AuthenticatedLedgerIndexRoute =
     path: '/ledger/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedMarketingIndexRoute =
+  AuthenticatedMarketingIndexRouteImport.update({
+    id: '/marketing/',
+    path: '/marketing/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMarketingCampaignsRoute =
+  AuthenticatedMarketingCampaignsRouteImport.update({
+    id: '/marketing/campaigns',
+    path: '/marketing/campaigns',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMarketingMetaAdsRoute =
+  AuthenticatedMarketingMetaAdsRouteImport.update({
+    id: '/marketing/meta-ads',
+    path: '/marketing/meta-ads',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMarketingMetaLeadsRoute =
+  AuthenticatedMarketingMetaLeadsRouteImport.update({
+    id: '/marketing/meta-leads',
+    path: '/marketing/meta-leads',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMarketingWhatsappRoute =
+  AuthenticatedMarketingWhatsappRouteImport.update({
+    id: '/marketing/whatsapp',
+    path: '/marketing/whatsapp',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedPackagesIndexRoute =
   AuthenticatedPackagesIndexRouteImport.update({
     id: '/packages/',
@@ -293,6 +328,10 @@ export interface FileRoutesByFullPath {
   '/clients/ledger': typeof AuthenticatedClientsLedgerRoute
   '/invoices/$invoiceId': typeof AuthenticatedInvoicesInvoiceIdRoute
   '/journal/$entryId': typeof AuthenticatedJournalEntryIdRoute
+  '/marketing/campaigns': typeof AuthenticatedMarketingCampaignsRoute
+  '/marketing/meta-ads': typeof AuthenticatedMarketingMetaAdsRoute
+  '/marketing/meta-leads': typeof AuthenticatedMarketingMetaLeadsRoute
+  '/marketing/whatsapp': typeof AuthenticatedMarketingWhatsappRoute
   '/packages/$packageId': typeof AuthenticatedPackagesPackageIdRoute
   '/suppliers/$supplierId': typeof AuthenticatedSuppliersSupplierIdRoute
   '/suppliers/ledger': typeof AuthenticatedSuppliersLedgerRoute
@@ -307,6 +346,7 @@ export interface FileRoutesByFullPath {
   '/invoices/': typeof AuthenticatedInvoicesIndexRoute
   '/journal/': typeof AuthenticatedJournalIndexRoute
   '/ledger/': typeof AuthenticatedLedgerIndexRoute
+  '/marketing/': typeof AuthenticatedMarketingIndexRoute
   '/packages/': typeof AuthenticatedPackagesIndexRoute
   '/payments/': typeof AuthenticatedPaymentsIndexRoute
   '/suppliers/': typeof AuthenticatedSuppliersIndexRoute
@@ -334,6 +374,10 @@ export interface FileRoutesByTo {
   '/clients/ledger': typeof AuthenticatedClientsLedgerRoute
   '/invoices/$invoiceId': typeof AuthenticatedInvoicesInvoiceIdRoute
   '/journal/$entryId': typeof AuthenticatedJournalEntryIdRoute
+  '/marketing/campaigns': typeof AuthenticatedMarketingCampaignsRoute
+  '/marketing/meta-ads': typeof AuthenticatedMarketingMetaAdsRoute
+  '/marketing/meta-leads': typeof AuthenticatedMarketingMetaLeadsRoute
+  '/marketing/whatsapp': typeof AuthenticatedMarketingWhatsappRoute
   '/packages/$packageId': typeof AuthenticatedPackagesPackageIdRoute
   '/suppliers/$supplierId': typeof AuthenticatedSuppliersSupplierIdRoute
   '/suppliers/ledger': typeof AuthenticatedSuppliersLedgerRoute
@@ -348,6 +392,7 @@ export interface FileRoutesByTo {
   '/invoices': typeof AuthenticatedInvoicesIndexRoute
   '/journal': typeof AuthenticatedJournalIndexRoute
   '/ledger': typeof AuthenticatedLedgerIndexRoute
+  '/marketing': typeof AuthenticatedMarketingIndexRoute
   '/packages': typeof AuthenticatedPackagesIndexRoute
   '/payments': typeof AuthenticatedPaymentsIndexRoute
   '/suppliers': typeof AuthenticatedSuppliersIndexRoute
@@ -377,6 +422,10 @@ export interface FileRoutesById {
   '/_authenticated/clients/ledger': typeof AuthenticatedClientsLedgerRoute
   '/_authenticated/invoices/$invoiceId': typeof AuthenticatedInvoicesInvoiceIdRoute
   '/_authenticated/journal/$entryId': typeof AuthenticatedJournalEntryIdRoute
+  '/_authenticated/marketing/campaigns': typeof AuthenticatedMarketingCampaignsRoute
+  '/_authenticated/marketing/meta-ads': typeof AuthenticatedMarketingMetaAdsRoute
+  '/_authenticated/marketing/meta-leads': typeof AuthenticatedMarketingMetaLeadsRoute
+  '/_authenticated/marketing/whatsapp': typeof AuthenticatedMarketingWhatsappRoute
   '/_authenticated/packages/$packageId': typeof AuthenticatedPackagesPackageIdRoute
   '/_authenticated/suppliers/$supplierId': typeof AuthenticatedSuppliersSupplierIdRoute
   '/_authenticated/suppliers/ledger': typeof AuthenticatedSuppliersLedgerRoute
@@ -391,6 +440,7 @@ export interface FileRoutesById {
   '/_authenticated/invoices/': typeof AuthenticatedInvoicesIndexRoute
   '/_authenticated/journal/': typeof AuthenticatedJournalIndexRoute
   '/_authenticated/ledger/': typeof AuthenticatedLedgerIndexRoute
+  '/_authenticated/marketing/': typeof AuthenticatedMarketingIndexRoute
   '/_authenticated/packages/': typeof AuthenticatedPackagesIndexRoute
   '/_authenticated/payments/': typeof AuthenticatedPaymentsIndexRoute
   '/_authenticated/suppliers/': typeof AuthenticatedSuppliersIndexRoute
@@ -420,6 +470,10 @@ export interface FileRouteTypes {
     | '/clients/ledger'
     | '/invoices/$invoiceId'
     | '/journal/$entryId'
+    | '/marketing/campaigns'
+    | '/marketing/meta-ads'
+    | '/marketing/meta-leads'
+    | '/marketing/whatsapp'
     | '/packages/$packageId'
     | '/suppliers/$supplierId'
     | '/suppliers/ledger'
@@ -434,6 +488,7 @@ export interface FileRouteTypes {
     | '/invoices/'
     | '/journal/'
     | '/ledger/'
+    | '/marketing/'
     | '/packages/'
     | '/payments/'
     | '/suppliers/'
@@ -461,6 +516,10 @@ export interface FileRouteTypes {
     | '/clients/ledger'
     | '/invoices/$invoiceId'
     | '/journal/$entryId'
+    | '/marketing/campaigns'
+    | '/marketing/meta-ads'
+    | '/marketing/meta-leads'
+    | '/marketing/whatsapp'
     | '/packages/$packageId'
     | '/suppliers/$supplierId'
     | '/suppliers/ledger'
@@ -475,6 +534,7 @@ export interface FileRouteTypes {
     | '/invoices'
     | '/journal'
     | '/ledger'
+    | '/marketing'
     | '/packages'
     | '/payments'
     | '/suppliers'
@@ -503,6 +563,10 @@ export interface FileRouteTypes {
     | '/_authenticated/clients/ledger'
     | '/_authenticated/invoices/$invoiceId'
     | '/_authenticated/journal/$entryId'
+    | '/_authenticated/marketing/campaigns'
+    | '/_authenticated/marketing/meta-ads'
+    | '/_authenticated/marketing/meta-leads'
+    | '/_authenticated/marketing/whatsapp'
     | '/_authenticated/packages/$packageId'
     | '/_authenticated/suppliers/$supplierId'
     | '/_authenticated/suppliers/ledger'
@@ -517,6 +581,7 @@ export interface FileRouteTypes {
     | '/_authenticated/invoices/'
     | '/_authenticated/journal/'
     | '/_authenticated/ledger/'
+    | '/_authenticated/marketing/'
     | '/_authenticated/packages/'
     | '/_authenticated/payments/'
     | '/_authenticated/suppliers/'
@@ -725,6 +790,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedLedgerIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/marketing/': {
+      id: '/_authenticated/marketing/'
+      path: '/marketing'
+      fullPath: '/marketing/'
+      preLoaderRoute: typeof AuthenticatedMarketingIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/marketing/campaigns': {
+      id: '/_authenticated/marketing/campaigns'
+      path: '/marketing/campaigns'
+      fullPath: '/marketing/campaigns'
+      preLoaderRoute: typeof AuthenticatedMarketingCampaignsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/marketing/meta-ads': {
+      id: '/_authenticated/marketing/meta-ads'
+      path: '/marketing/meta-ads'
+      fullPath: '/marketing/meta-ads'
+      preLoaderRoute: typeof AuthenticatedMarketingMetaAdsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/marketing/meta-leads': {
+      id: '/_authenticated/marketing/meta-leads'
+      path: '/marketing/meta-leads'
+      fullPath: '/marketing/meta-leads'
+      preLoaderRoute: typeof AuthenticatedMarketingMetaLeadsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/marketing/whatsapp': {
+      id: '/_authenticated/marketing/whatsapp'
+      path: '/marketing/whatsapp'
+      fullPath: '/marketing/whatsapp'
+      preLoaderRoute: typeof AuthenticatedMarketingWhatsappRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/packages/': {
       id: '/_authenticated/packages/'
       path: '/packages'
@@ -836,6 +936,10 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedClientsLedgerRoute: typeof AuthenticatedClientsLedgerRoute
   AuthenticatedInvoicesInvoiceIdRoute: typeof AuthenticatedInvoicesInvoiceIdRoute
   AuthenticatedJournalEntryIdRoute: typeof AuthenticatedJournalEntryIdRoute
+  AuthenticatedMarketingCampaignsRoute: typeof AuthenticatedMarketingCampaignsRoute
+  AuthenticatedMarketingMetaAdsRoute: typeof AuthenticatedMarketingMetaAdsRoute
+  AuthenticatedMarketingMetaLeadsRoute: typeof AuthenticatedMarketingMetaLeadsRoute
+  AuthenticatedMarketingWhatsappRoute: typeof AuthenticatedMarketingWhatsappRoute
   AuthenticatedPackagesPackageIdRoute: typeof AuthenticatedPackagesPackageIdRoute
   AuthenticatedSuppliersSupplierIdRoute: typeof AuthenticatedSuppliersSupplierIdRoute
   AuthenticatedSuppliersLedgerRoute: typeof AuthenticatedSuppliersLedgerRoute
@@ -850,6 +954,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedInvoicesIndexRoute: typeof AuthenticatedInvoicesIndexRoute
   AuthenticatedJournalIndexRoute: typeof AuthenticatedJournalIndexRoute
   AuthenticatedLedgerIndexRoute: typeof AuthenticatedLedgerIndexRoute
+  AuthenticatedMarketingIndexRoute: typeof AuthenticatedMarketingIndexRoute
   AuthenticatedPackagesIndexRoute: typeof AuthenticatedPackagesIndexRoute
   AuthenticatedPaymentsIndexRoute: typeof AuthenticatedPaymentsIndexRoute
   AuthenticatedSuppliersIndexRoute: typeof AuthenticatedSuppliersIndexRoute
@@ -874,6 +979,10 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedClientsLedgerRoute: AuthenticatedClientsLedgerRoute,
   AuthenticatedInvoicesInvoiceIdRoute: AuthenticatedInvoicesInvoiceIdRoute,
   AuthenticatedJournalEntryIdRoute: AuthenticatedJournalEntryIdRoute,
+  AuthenticatedMarketingCampaignsRoute: AuthenticatedMarketingCampaignsRoute,
+  AuthenticatedMarketingMetaAdsRoute: AuthenticatedMarketingMetaAdsRoute,
+  AuthenticatedMarketingMetaLeadsRoute: AuthenticatedMarketingMetaLeadsRoute,
+  AuthenticatedMarketingWhatsappRoute: AuthenticatedMarketingWhatsappRoute,
   AuthenticatedPackagesPackageIdRoute: AuthenticatedPackagesPackageIdRoute,
   AuthenticatedSuppliersSupplierIdRoute: AuthenticatedSuppliersSupplierIdRoute,
   AuthenticatedSuppliersLedgerRoute: AuthenticatedSuppliersLedgerRoute,
@@ -888,6 +997,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedInvoicesIndexRoute: AuthenticatedInvoicesIndexRoute,
   AuthenticatedJournalIndexRoute: AuthenticatedJournalIndexRoute,
   AuthenticatedLedgerIndexRoute: AuthenticatedLedgerIndexRoute,
+  AuthenticatedMarketingIndexRoute: AuthenticatedMarketingIndexRoute,
   AuthenticatedPackagesIndexRoute: AuthenticatedPackagesIndexRoute,
   AuthenticatedPaymentsIndexRoute: AuthenticatedPaymentsIndexRoute,
   AuthenticatedSuppliersIndexRoute: AuthenticatedSuppliersIndexRoute,

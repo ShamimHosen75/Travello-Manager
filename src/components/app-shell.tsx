@@ -2,7 +2,12 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import {
+  Activity,
   BadgeCheck,
+  BarChart3,
+  Megaphone,
+  MessageCircle,
+  UserPlus,
   BookOpen,
   Briefcase,
   CalendarClock,
@@ -77,7 +82,12 @@ type NavItem = {
     | "/admin/teams"
     | "/admin/integrations"
     | "/admin/api"
-    | "/admin/audit";
+    | "/admin/audit"
+    | "/marketing"
+    | "/marketing/campaigns"
+    | "/marketing/meta-ads"
+    | "/marketing/meta-leads"
+    | "/marketing/whatsapp";
 };
 
 const operations: NavItem[] = [
@@ -102,6 +112,14 @@ const finance: NavItem[] = [
   { label: "Financial Accounts", icon: Landmark, to: "/accounts" },
   { label: "Journal", icon: NotebookPen, to: "/journal" },
   { label: "General Ledger", icon: Scale, to: "/ledger" },
+];
+
+const marketing: NavItem[] = [
+  { label: "Social Overview", icon: Megaphone, to: "/marketing" },
+  { label: "Campaigns", icon: Activity, to: "/marketing/campaigns" },
+  { label: "Meta Ads", icon: BarChart3, to: "/marketing/meta-ads" },
+  { label: "Meta Leads", icon: UserPlus, to: "/marketing/meta-leads" },
+  { label: "WhatsApp", icon: MessageCircle, to: "/marketing/whatsapp" },
 ];
 
 const admin: NavItem[] = [
