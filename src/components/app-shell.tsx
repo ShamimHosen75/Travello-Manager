@@ -8,6 +8,7 @@ import {
   CalendarClock,
   FileText,
   LayoutDashboard,
+  KeyRound,
   LogOut,
   NotebookPen,
   Package,

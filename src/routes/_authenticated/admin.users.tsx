@@ -132,8 +132,6 @@ function UserManagementPage() {
                 </TableHeader>
                 <TableBody>
                   {rows.map((m) => {
-                    const isSelf = m.user_id === membership?.id ? false : false;
-                    void isSelf;
                     return (
                       <TableRow key={m.id}>
                         <TableCell className="font-medium">{m.profiles?.full_name ?? "—"}</TableCell>
