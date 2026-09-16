@@ -200,6 +200,7 @@ export function AppShell({ title, children }: { title: string; children: ReactNo
         <SidebarContent>
           <NavGroup label="Operations" items={operations} />
           <NavGroup label="Finance" items={finance} />
+          <NavGroup label="Marketing" items={marketing} />
           <NavGroup label="Administration" items={admin} />
         </SidebarContent>
         <SidebarFooter>
