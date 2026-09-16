@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { BOOKING_STATUS_LABELS, bookingStatusVariant } from "@/lib/bookings";
 import { money } from "@/lib/clients";
 import { can, membershipQuery } from "@/lib/org";
 import {
@@ -130,6 +131,34 @@ function TicketDetailPage() {
               <Field label="Issued" value={t.issue_date} />
               <Field label="Departure" value={t.departure_date ?? "—"} />
               <Field label="Return" value={t.return_date ?? "—"} />
+              <div>
+                <p className="text-xs uppercase tracking-wide text-muted-foreground">Booking</p>
+                {t.bookings ? (
+                  <p className="flex flex-wrap items-center gap-2 text-sm">
+                    <Link
+                      to="/bookings/$bookingId"
+                      params={{ bookingId: t.bookings.id }}
+                      className="font-mono underline underline-offset-4"
+                    >
+                      {t.bookings.booking_no}
+                    </Link>
+                    <Badge variant={bookingStatusVariant(t.bookings.status)}>
+                      {BOOKING_STATUS_LABELS[t.bookings.status]}
+                    </Badge>
+                  </p>
+                ) : (
+                  <p className="text-sm text-muted-foreground">Sold without a booking</p>
+                )}
+              </div>
+              {t.bookings && (
+                <>
+                  <Field label="Booked on" value={t.bookings.booking_date} />
+                  <Field
+                    label="Quoted fare"
+                    value={`${money(t.bookings.quoted_fare, currency)} · ${t.bookings.pax} pax`}
+                  />
+                </>
+              )}
               {t.remarks && (
                 <div className="col-span-2 sm:col-span-3">
                   <p className="text-xs uppercase tracking-wide text-muted-foreground">Remarks</p>
@@ -137,6 +166,7 @@ function TicketDetailPage() {
                 </div>
               )}
             </CardContent>
+
           </Card>
 
           <Card>

@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import type { BookingStatus } from "@/lib/bookings";
 
 export type CabinClass = "economy" | "premium_economy" | "business" | "first";
 export type TicketStatus =
@@ -42,9 +43,21 @@ export type TicketDetail = {
   status: TicketStatus;
   remarks: string | null;
   created_at: string;
+  booking_id?: string | null;
   clients?: { name: string; client_code: string } | null;
   passengers?: { full_name: string; passport_no: string | null } | null;
+  bookings?: {
+    id: string;
+    booking_no: string;
+    status: BookingStatus;
+    booking_date: string;
+    pnr: string | null;
+    gds: string | null;
+    quoted_fare: number;
+    pax: number;
+  } | null;
 };
+
 
 export type TicketTransaction = {
   id: string;
@@ -158,7 +171,7 @@ export function ticketQuery(orgId: string | undefined, ticketId: string) {
       const { data, error } = await supabase
         .from("tickets")
         .select(
-          `${TICKET_COLUMNS}, clients!inner(name, client_code), passengers(full_name, passport_no)`,
+          `${TICKET_COLUMNS}, booking_id, clients!inner(name, client_code), passengers(full_name, passport_no), bookings(id, booking_no, status, booking_date, pnr, gds, quoted_fare, pax)`,
         )
         .eq("organization_id", orgId!)
         .eq("id", ticketId)
