@@ -2562,6 +2562,67 @@ export type Database = {
           },
         ]
       }
+      v_journal_lines: {
+        Row: {
+          account_code: string | null
+          account_id: string | null
+          account_name: string | null
+          account_type: Database["public"]["Enums"]["account_type"] | null
+          credit: number | null
+          debit: number | null
+          entry_date: string | null
+          entry_id: string | null
+          entry_no: string | null
+          line_id: string | null
+          line_memo: string | null
+          memo: string | null
+          organization_id: string | null
+          party_id: string | null
+          party_type: string | null
+          posted_at: string | null
+          reversed_by_entry_id: string | null
+          source_id: string | null
+          source_type: string | null
+          status: Database["public"]["Enums"]["journal_status"] | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "journal_entries_reversed_by_entry_id_fkey"
+            columns: ["reversed_by_entry_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "journal_entry_lines_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "journal_entry_lines_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_trial_balance"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "journal_entry_lines_entry_id_fkey"
+            columns: ["entry_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "journal_entry_lines_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       v_supplier_bill_balances: {
         Row: {
           balance: number | null
@@ -2808,6 +2869,10 @@ export type Database = {
         }
         Returns: string
       }
+      create_manual_journal: {
+        Args: { _entry_date: string; _lines: Json; _memo: string; _org: string }
+        Returns: string
+      }
       create_organization: {
         Args: {
           _base_currency?: string
@@ -3047,6 +3112,10 @@ export type Database = {
       recompute_invoice_payment_status: {
         Args: { _invoice_id: string }
         Returns: undefined
+      }
+      reverse_journal: {
+        Args: { _entry_id: string; _org: string; _reason?: string }
+        Returns: string
       }
       seed_org_defaults: { Args: { _org: string }; Returns: undefined }
       ticket_lifecycle_action: {
