@@ -21,6 +21,7 @@ import {
   Scale,
   PlaneTakeoff,
   Plug,
+  Radar,
   Receipt,
   ScrollText,
   Settings,
