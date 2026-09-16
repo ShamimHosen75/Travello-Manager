@@ -5,6 +5,7 @@ import {
   BadgeCheck,
   BookOpen,
   Briefcase,
+  CalendarClock,
   FileText,
   LayoutDashboard,
   LogOut,
