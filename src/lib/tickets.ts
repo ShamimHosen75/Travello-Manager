@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import type { BookingStatus } from "@/lib/bookings";
 
 export type CabinClass = "economy" | "premium_economy" | "business" | "first";
 export type TicketStatus =
