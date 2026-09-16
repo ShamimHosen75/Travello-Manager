@@ -14,12 +14,18 @@ import {
   Plane,
   Scale,
   PlaneTakeoff,
+  Plug,
   Receipt,
+  ScrollText,
   Settings,
+  ShieldCheck,
   Stamp,
   Truck,
+  UserCog,
   Users,
+  UsersRound,
   Wallet,
+  Webhook,
   Landmark,
 } from "lucide-react";
 import {
@@ -63,7 +69,14 @@ type NavItem = {
     | "/invoices"
     | "/payments"
     | "/journal"
-    | "/ledger";
+    | "/ledger"
+    | "/admin"
+    | "/admin/users"
+    | "/admin/roles"
+    | "/admin/teams"
+    | "/admin/integrations"
+    | "/admin/api"
+    | "/admin/audit";
 };
 
 const operations: NavItem[] = [
@@ -91,6 +104,13 @@ const finance: NavItem[] = [
 ];
 
 const admin: NavItem[] = [
+  { label: "Workspace Admin", icon: ShieldCheck, to: "/admin" },
+  { label: "User Management", icon: UserCog, to: "/admin/users" },
+  { label: "Roles & Permissions", icon: KeyRound, to: "/admin/roles" },
+  { label: "Teams Management", icon: UsersRound, to: "/admin/teams" },
+  { label: "Integrations", icon: Plug, to: "/admin/integrations" },
+  { label: "API & Webhooks", icon: Webhook, to: "/admin/api" },
+  { label: "Audit Logs", icon: ScrollText, to: "/admin/audit" },
   { label: "Reports", icon: Briefcase },
   { label: "Settings", icon: Settings, to: "/settings" },
 ];
