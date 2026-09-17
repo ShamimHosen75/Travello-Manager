@@ -186,7 +186,7 @@ function PermissionMatrix({
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="min-w-[240px]">Permission</TableHead>
+              <TableHead className="min-w-44 sm:min-w-60">Permission</TableHead>
               {roles.map((r) => (
                 <TableHead key={r.id} className="whitespace-nowrap text-center">
                   {r.name}

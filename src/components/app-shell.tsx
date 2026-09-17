@@ -49,6 +49,7 @@ import {
   SidebarMenuItem,
   SidebarProvider,
   SidebarTrigger,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
@@ -138,6 +139,8 @@ const admin: NavItem[] = [
 ];
 
 function NavGroup({ label, items }: { label: string; items: NavItem[] }) {
+  const { isMobile, setOpenMobile } = useSidebar();
+
   return (
     <SidebarGroup>
       <SidebarGroupLabel>{label}</SidebarGroupLabel>
@@ -151,6 +154,9 @@ function NavGroup({ label, items }: { label: string; items: NavItem[] }) {
                     to={item.to}
                     activeOptions={{ exact: item.to === "/admin" || item.to === "/marketing" }}
                     activeProps={{ "data-active": true }}
+                    onClick={() => {
+                      if (isMobile) setOpenMobile(false);
+                    }}
                   >
                     <item.icon />
                     <span>{item.label}</span>
@@ -218,18 +224,18 @@ export function AppShell({ title, children }: { title: string; children: ReactNo
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
-        <header className="flex h-14 items-center gap-3 border-b px-4">
-          <SidebarTrigger />
-          <Separator orientation="vertical" className="h-5" />
-          <h1 className="text-sm font-semibold">{title}</h1>
+        <header className="grid h-14 grid-cols-[auto_auto_minmax(0,1fr)_auto] items-center gap-2 border-b px-3 sm:gap-3 sm:px-4">
+          <SidebarTrigger className="size-9 shrink-0" />
+          <Separator orientation="vertical" className="h-5 shrink-0" />
+          <h1 className="min-w-0 truncate text-sm font-semibold">{title}</h1>
           {membership && (
-            <Badge variant="secondary" className="ml-auto gap-1">
+            <Badge variant="secondary" className="shrink-0 gap-1">
               <BadgeCheck className="h-3 w-3" />
               {membership.organization.base_currency}
             </Badge>
           )}
         </header>
-        <div className="flex-1 p-4 md:p-6">{children}</div>
+        <div className="min-w-0 flex-1 overflow-x-hidden p-3 sm:p-4 md:p-6">{children}</div>
       </SidebarInset>
     </SidebarProvider>
   );

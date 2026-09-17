@@ -278,8 +278,8 @@ function GdsFeedPage() {
                       }
                     />
                   </div>
-                  <div className="flex items-end">
-                    <Button type="submit" disabled={flights.isPending}>
+                  <div className="flex items-end sm:col-span-2 lg:col-span-1">
+                    <Button className="w-full lg:w-auto" type="submit" disabled={flights.isPending}>
                       {flights.isPending ? "Searching…" : "Search flights"}
                     </Button>
                   </div>
@@ -455,8 +455,8 @@ function GdsFeedPage() {
                       }
                     />
                   </div>
-                  <div className="flex items-end">
-                    <Button type="submit" disabled={hotels.isPending}>
+                  <div className="flex items-end sm:col-span-2 lg:col-span-1">
+                    <Button className="w-full lg:w-auto" type="submit" disabled={hotels.isPending}>
                       {hotels.isPending ? "Searching…" : "Search hotels"}
                     </Button>
                   </div>

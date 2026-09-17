@@ -55,7 +55,7 @@ export function LeadTable({
   }
 
   return (
-    <div className="overflow-x-auto">
+    <div className="max-w-full overflow-x-auto">
       <Table>
         <TableHeader>
           <TableRow>
@@ -64,7 +64,7 @@ export function LeadTable({
             <TableHead>Contact</TableHead>
             {showSource && <TableHead>From</TableHead>}
             <TableHead>Campaign</TableHead>
-            <TableHead className="min-w-52">Message</TableHead>
+            <TableHead className="min-w-40 sm:min-w-52">Message</TableHead>
             <TableHead className="w-40">Status</TableHead>
           </TableRow>
         </TableHeader>

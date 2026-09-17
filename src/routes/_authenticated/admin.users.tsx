@@ -110,7 +110,7 @@ function UserManagementPage() {
             placeholder="Search by name, email or role"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="max-w-sm"
+            className="w-full max-w-sm"
           />
 
           {members.isLoading ? (
@@ -142,7 +142,7 @@ function UserManagementPage() {
                               value={m.role_id}
                               onValueChange={(v) => roleMutation.mutate({ memberId: m.id, roleId: v })}
                             >
-                              <SelectTrigger className="w-[190px]">
+                              <SelectTrigger className="w-40 sm:w-48">
                                 <SelectValue />
                               </SelectTrigger>
                               <SelectContent>
@@ -165,7 +165,7 @@ function UserManagementPage() {
                                 branchMutation.mutate({ memberId: m.id, branchId: v === "none" ? null : v })
                               }
                             >
-                              <SelectTrigger className="w-[170px]">
+                              <SelectTrigger className="w-36 sm:w-44">
                                 <SelectValue />
                               </SelectTrigger>
                               <SelectContent>
