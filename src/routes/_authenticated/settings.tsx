@@ -1,7 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { Check, Laptop, Moon, Sun } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
+import { useTheme, type ThemePreference } from "@/components/theme-provider";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { supabase } from "@/integrations/supabase/client";
@@ -24,15 +27,17 @@ export const Route = createFileRoute("/_authenticated/settings")({
 function SettingsPage() {
   const { data: membership } = useQuery(membershipQuery);
   const orgId = membership?.organization_id;
+  const { theme, setTheme } = useTheme();
 
   const roles = useQuery({
     queryKey: ["roles", orgId],
     enabled: !!orgId,
     queryFn: async () => {
+      if (!orgId) return [];
       const { data, error } = await supabase
         .from("roles")
         .select("id, name, slug, is_system, role_permissions(permission_code)")
-        .eq("organization_id", orgId!)
+        .eq("organization_id", orgId)
         .order("name");
       if (error) throw error;
       return data;
@@ -43,10 +48,11 @@ function SettingsPage() {
     queryKey: ["branches", orgId],
     enabled: !!orgId,
     queryFn: async () => {
+      if (!orgId) return [];
       const { data, error } = await supabase
         .from("branches")
         .select("id, name, code, is_active")
-        .eq("organization_id", orgId!)
+        .eq("organization_id", orgId)
         .order("name");
       if (error) throw error;
       return data;
@@ -56,6 +62,20 @@ function SettingsPage() {
   return (
     <AppShell title="Settings">
       <div className="grid gap-6 lg:grid-cols-2">
+        <Card className="lg:col-span-2">
+          <CardHeader>
+            <CardTitle>Appearance</CardTitle>
+            <CardDescription>Choose how Travello-Manager looks on this device.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label="Theme">
+              <ThemeOption value="light" label="Light" icon={Sun} selected={theme === "light"} onSelect={setTheme} />
+              <ThemeOption value="dark" label="Dark" icon={Moon} selected={theme === "dark"} onSelect={setTheme} />
+              <ThemeOption value="system" label="System" icon={Laptop} selected={theme === "system"} onSelect={setTheme} />
+            </div>
+          </CardContent>
+        </Card>
+
         <Card>
           <CardHeader>
             <CardTitle>Company</CardTitle>
@@ -114,6 +134,35 @@ function SettingsPage() {
         </Card>
       </div>
     </AppShell>
+  );
+}
+
+function ThemeOption({
+  value,
+  label,
+  icon: Icon,
+  selected,
+  onSelect,
+}: {
+  value: ThemePreference;
+  label: string;
+  icon: typeof Sun;
+  selected: boolean;
+  onSelect: (theme: ThemePreference) => void;
+}) {
+  return (
+    <Button
+      type="button"
+      variant={selected ? "default" : "outline"}
+      className="h-20 justify-start px-4"
+      role="radio"
+      aria-checked={selected}
+      onClick={() => onSelect(value)}
+    >
+      <Icon className="size-5" />
+      <span>{label}</span>
+      {selected && <Check className="ml-auto size-4" aria-hidden="true" />}
+    </Button>
   );
 }
 
