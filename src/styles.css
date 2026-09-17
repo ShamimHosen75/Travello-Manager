@@ -140,6 +140,32 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    min-width: 320px;
+    overflow-x: hidden;
+  }
+
+  input,
+  select,
+  textarea {
+    min-width: 0;
+  }
+
+  .responsive-table {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklch, var(--foreground) 25%, transparent) transparent;
+  }
+
+  .responsive-table::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .responsive-table::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .responsive-table::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background: color-mix(in oklch, var(--foreground) 25%, transparent);
   }
 
   /* Subtle, transparent scrollbar for the sidebar — both light and dark */
