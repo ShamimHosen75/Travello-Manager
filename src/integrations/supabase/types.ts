@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.17"
   }
   public: {
     Tables: {
@@ -438,6 +438,9 @@ export type Database = {
           estimated_cost: number
           gds: string | null
           hold_deadline: string | null
+          hotel_check_in: string | null
+          hotel_check_out: string | null
+          hotel_name: string | null
           id: string
           organization_id: string
           origin: string | null
@@ -468,6 +471,9 @@ export type Database = {
           estimated_cost?: number
           gds?: string | null
           hold_deadline?: string | null
+          hotel_check_in?: string | null
+          hotel_check_out?: string | null
+          hotel_name?: string | null
           id?: string
           organization_id: string
           origin?: string | null
@@ -498,6 +504,9 @@ export type Database = {
           estimated_cost?: number
           gds?: string | null
           hold_deadline?: string | null
+          hotel_check_in?: string | null
+          hotel_check_out?: string | null
+          hotel_name?: string | null
           id?: string
           organization_id?: string
           origin?: string | null
@@ -3846,6 +3855,33 @@ export type Database = {
           _estimated_cost?: number
           _gds?: string
           _hold_deadline?: string
+          _org: string
+          _origin?: string
+          _passenger_id?: string
+          _pax?: number
+          _pnr?: string
+          _quoted_fare?: number
+          _remarks?: string
+          _return_date?: string
+          _status?: Database["public"]["Enums"]["booking_status"]
+          _trip_type?: Database["public"]["Enums"]["trip_type"]
+        }
+        Returns: string
+      }
+      create_booking_with_hotel: {
+        Args: {
+          _airline_id?: string
+          _booking_date?: string
+          _cabin_class?: Database["public"]["Enums"]["cabin_class"]
+          _client_id: string
+          _departure_date?: string
+          _destination?: string
+          _estimated_cost?: number
+          _gds?: string
+          _hold_deadline?: string
+          _hotel_check_in?: string
+          _hotel_check_out?: string
+          _hotel_name?: string
           _org: string
           _origin?: string
           _passenger_id?: string
