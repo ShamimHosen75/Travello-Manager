@@ -26,6 +26,7 @@ import { Route as AuthenticatedAdminTeamsRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAdminUsersRouteImport } from './routes/_authenticated/admin.users'
 import { Route as AuthenticatedAirlinesIndexRouteImport } from './routes/_authenticated/airlines.index'
 import { Route as AuthenticatedAirlinesAirlineIdRouteImport } from './routes/_authenticated/airlines.$airlineId'
+import { Route as AuthenticatedBookingConfirmationBookingIdRouteImport } from './routes/_authenticated/booking-confirmation.$bookingId'
 import { Route as AuthenticatedBookingsIndexRouteImport } from './routes/_authenticated/bookings.index'
 import { Route as AuthenticatedBookingsBookingIdRouteImport } from './routes/_authenticated/bookings.$bookingId'
 import { Route as AuthenticatedClientsIndexRouteImport } from './routes/_authenticated/clients.index'
@@ -142,6 +143,12 @@ const AuthenticatedAirlinesAirlineIdRoute =
   AuthenticatedAirlinesAirlineIdRouteImport.update({
     id: '/airlines/$airlineId',
     path: '/airlines/$airlineId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedBookingConfirmationBookingIdRoute =
+  AuthenticatedBookingConfirmationBookingIdRouteImport.update({
+    id: '/booking-confirmation/$bookingId',
+    path: '/booking-confirmation/$bookingId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedBookingsIndexRoute =
@@ -329,6 +336,7 @@ export interface FileRoutesByFullPath {
   '/admin/teams': typeof AuthenticatedAdminTeamsRoute
   '/admin/users': typeof AuthenticatedAdminUsersRoute
   '/airlines/$airlineId': typeof AuthenticatedAirlinesAirlineIdRoute
+  '/booking-confirmation/$bookingId': typeof AuthenticatedBookingConfirmationBookingIdRoute
   '/bookings/$bookingId': typeof AuthenticatedBookingsBookingIdRoute
   '/clients/$clientId': typeof AuthenticatedClientsClientIdRoute
   '/clients/ledger': typeof AuthenticatedClientsLedgerRoute
@@ -376,6 +384,7 @@ export interface FileRoutesByTo {
   '/admin/teams': typeof AuthenticatedAdminTeamsRoute
   '/admin/users': typeof AuthenticatedAdminUsersRoute
   '/airlines/$airlineId': typeof AuthenticatedAirlinesAirlineIdRoute
+  '/booking-confirmation/$bookingId': typeof AuthenticatedBookingConfirmationBookingIdRoute
   '/bookings/$bookingId': typeof AuthenticatedBookingsBookingIdRoute
   '/clients/$clientId': typeof AuthenticatedClientsClientIdRoute
   '/clients/ledger': typeof AuthenticatedClientsLedgerRoute
@@ -425,6 +434,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/teams': typeof AuthenticatedAdminTeamsRoute
   '/_authenticated/admin/users': typeof AuthenticatedAdminUsersRoute
   '/_authenticated/airlines/$airlineId': typeof AuthenticatedAirlinesAirlineIdRoute
+  '/_authenticated/booking-confirmation/$bookingId': typeof AuthenticatedBookingConfirmationBookingIdRoute
   '/_authenticated/bookings/$bookingId': typeof AuthenticatedBookingsBookingIdRoute
   '/_authenticated/clients/$clientId': typeof AuthenticatedClientsClientIdRoute
   '/_authenticated/clients/ledger': typeof AuthenticatedClientsLedgerRoute
@@ -474,6 +484,7 @@ export interface FileRouteTypes {
     | '/admin/teams'
     | '/admin/users'
     | '/airlines/$airlineId'
+    | '/booking-confirmation/$bookingId'
     | '/bookings/$bookingId'
     | '/clients/$clientId'
     | '/clients/ledger'
@@ -521,6 +532,7 @@ export interface FileRouteTypes {
     | '/admin/teams'
     | '/admin/users'
     | '/airlines/$airlineId'
+    | '/booking-confirmation/$bookingId'
     | '/bookings/$bookingId'
     | '/clients/$clientId'
     | '/clients/ledger'
@@ -569,6 +581,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/teams'
     | '/_authenticated/admin/users'
     | '/_authenticated/airlines/$airlineId'
+    | '/_authenticated/booking-confirmation/$bookingId'
     | '/_authenticated/bookings/$bookingId'
     | '/_authenticated/clients/$clientId'
     | '/_authenticated/clients/ledger'
@@ -730,6 +743,13 @@ declare module '@tanstack/react-router' {
       path: '/airlines/$airlineId'
       fullPath: '/airlines/$airlineId'
       preLoaderRoute: typeof AuthenticatedAirlinesAirlineIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/booking-confirmation/$bookingId': {
+      id: '/_authenticated/booking-confirmation/$bookingId'
+      path: '/booking-confirmation/$bookingId'
+      fullPath: '/booking-confirmation/$bookingId'
+      preLoaderRoute: typeof AuthenticatedBookingConfirmationBookingIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/bookings/': {
@@ -950,6 +970,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminTeamsRoute: typeof AuthenticatedAdminTeamsRoute
   AuthenticatedAdminUsersRoute: typeof AuthenticatedAdminUsersRoute
   AuthenticatedAirlinesAirlineIdRoute: typeof AuthenticatedAirlinesAirlineIdRoute
+  AuthenticatedBookingConfirmationBookingIdRoute: typeof AuthenticatedBookingConfirmationBookingIdRoute
   AuthenticatedBookingsBookingIdRoute: typeof AuthenticatedBookingsBookingIdRoute
   AuthenticatedClientsClientIdRoute: typeof AuthenticatedClientsClientIdRoute
   AuthenticatedClientsLedgerRoute: typeof AuthenticatedClientsLedgerRoute
@@ -994,6 +1015,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminTeamsRoute: AuthenticatedAdminTeamsRoute,
   AuthenticatedAdminUsersRoute: AuthenticatedAdminUsersRoute,
   AuthenticatedAirlinesAirlineIdRoute: AuthenticatedAirlinesAirlineIdRoute,
+  AuthenticatedBookingConfirmationBookingIdRoute:
+    AuthenticatedBookingConfirmationBookingIdRoute,
   AuthenticatedBookingsBookingIdRoute: AuthenticatedBookingsBookingIdRoute,
   AuthenticatedClientsClientIdRoute: AuthenticatedClientsClientIdRoute,
   AuthenticatedClientsLedgerRoute: AuthenticatedClientsLedgerRoute,

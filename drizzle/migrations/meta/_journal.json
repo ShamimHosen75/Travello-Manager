@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1793870095949,
+      "tag": "0000_booking_hotel_confirmation_details",
+      "breakpoints": true
+    }
+  ]
+}

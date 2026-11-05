@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep booking confirmation details in the organization-scoped booking row and reuse its lifecycle status; this keeps confirmations aligned with the audited booking and ticket records.

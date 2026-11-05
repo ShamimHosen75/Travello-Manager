@@ -116,6 +116,14 @@ function BookingDetailPage() {
                 </CardDescription>
               </div>
               <div className="flex flex-wrap gap-2">
+                <Button asChild variant="outline">
+                  <Link
+                    to="/booking-confirmation/$bookingId"
+                    params={{ bookingId: b.id }}
+                  >
+                    Confirmation page
+                  </Link>
+                </Button>
                 {showIssue && (
                   <Button onClick={() => setIssuing(true)}>Issue ticket</Button>
                 )}
@@ -141,6 +149,9 @@ function BookingDetailPage() {
                 <Field label="Booked on" value={b.booking_date} />
                 <Field label="Departure" value={b.departure_date} />
                 <Field label="Return" value={b.return_date} />
+                <Field label="Hotel" value={b.hotel_name} />
+                <Field label="Hotel check-in" value={b.hotel_check_in} />
+                <Field label="Hotel check-out" value={b.hotel_check_out} />
                 <Field
                   label="Hold expires"
                   value={b.hold_deadline ? new Date(b.hold_deadline).toLocaleString() : null}
