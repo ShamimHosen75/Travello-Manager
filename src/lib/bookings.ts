@@ -28,6 +28,9 @@ export type BookingRow = {
   booking_date: string;
   departure_date: string | null;
   return_date: string | null;
+  hotel_name: string | null;
+  hotel_check_in: string | null;
+  hotel_check_out: string | null;
   hold_deadline: string | null;
   quoted_fare: number;
   estimated_cost: number;
@@ -102,7 +105,7 @@ export function bookingStatusVariant(
 }
 
 const BOOKING_COLUMNS =
-  "id, booking_no, client_id, passenger_id, airline_id, airline_name, pnr, gds, cabin_class, trip_type, origin, destination, pax, booking_date, departure_date, return_date, hold_deadline, quoted_fare, estimated_cost, currency, status, remarks, created_at";
+  "id, booking_no, client_id, passenger_id, airline_id, airline_name, pnr, gds, cabin_class, trip_type, origin, destination, pax, booking_date, departure_date, return_date, hotel_name, hotel_check_in, hotel_check_out, hold_deadline, quoted_fare, estimated_cost, currency, status, remarks, created_at";
 
 export function bookingListQuery(
   orgId: string | undefined,
@@ -206,8 +209,11 @@ export async function createBooking(input: {
   estimatedCost: number;
   status: "inquiry" | "held" | "confirmed";
   remarks?: string;
+  hotelName?: string;
+  hotelCheckIn?: string;
+  hotelCheckOut?: string;
 }) {
-  const { data, error } = await supabase.rpc("create_booking", {
+  const { data, error } = await supabase.rpc("create_booking_with_hotel", {
     _org: input.orgId,
     _client_id: input.clientId,
     _cabin_class: input.cabinClass,
@@ -216,6 +222,9 @@ export async function createBooking(input: {
     _quoted_fare: input.quotedFare,
     _estimated_cost: input.estimatedCost,
     _status: input.status,
+    ...(input.hotelName ? { _hotel_name: input.hotelName } : {}),
+    ...(input.hotelCheckIn ? { _hotel_check_in: input.hotelCheckIn } : {}),
+    ...(input.hotelCheckOut ? { _hotel_check_out: input.hotelCheckOut } : {}),
     ...(input.passengerId ? { _passenger_id: input.passengerId } : {}),
     ...(input.airlineId ? { _airline_id: input.airlineId } : {}),
     ...(input.pnr ? { _pnr: input.pnr } : {}),

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
 import { toast } from "sonner";
@@ -43,6 +44,9 @@ const empty = {
   bookingDate: "",
   departureDate: "",
   returnDate: "",
+  hotelName: "",
+  hotelCheckIn: "",
+  hotelCheckOut: "",
   holdDeadline: "",
   quotedFare: "",
   estimatedCost: "",
@@ -54,6 +58,7 @@ export function NewBookingDialog({ orgId, currency, clientId }: Props) {
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ ...empty, clientId: clientId ?? "" });
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
 
   const clients = useQuery({ ...clientsQuery(orgId, ""), enabled: open && !clientId });
   const passengers = useQuery({
@@ -90,18 +95,25 @@ export function NewBookingDialog({ orgId, currency, clientId }: Props) {
         ...(form.bookingDate ? { bookingDate: form.bookingDate } : {}),
         ...(form.departureDate ? { departureDate: form.departureDate } : {}),
         ...(form.returnDate ? { returnDate: form.returnDate } : {}),
+        ...(form.hotelName.trim() ? { hotelName: form.hotelName.trim() } : {}),
+        ...(form.hotelCheckIn ? { hotelCheckIn: form.hotelCheckIn } : {}),
+        ...(form.hotelCheckOut ? { hotelCheckOut: form.hotelCheckOut } : {}),
         ...(form.holdDeadline
           ? { holdDeadline: new Date(form.holdDeadline).toISOString() }
           : {}),
         ...(form.remarks ? { remarks: form.remarks } : {}),
       });
     },
-    onSuccess: () => {
+    onSuccess: (bookingId) => {
       toast.success("Booking saved");
       setForm({ ...empty, clientId: clientId ?? "" });
       setOpen(false);
       void queryClient.invalidateQueries({ queryKey: ["bookings"] });
       void queryClient.invalidateQueries({ queryKey: ["dashboard-kpis"] });
+      void navigate({
+        to: "/booking-confirmation/$bookingId",
+        params: { bookingId },
+      });
     },
     onError: (error: Error) =>
       toast.error("Could not save the booking", { description: error.message }),
@@ -297,6 +309,37 @@ export function NewBookingDialog({ orgId, currency, clientId }: Props) {
               type="date"
               value={form.returnDate}
               onChange={(e) => set("returnDate")(e.target.value)}
+            />
+          </div>
+
+          <div className="grid gap-2 sm:col-span-2">
+            <Label htmlFor="bk-hotel-name">Hotel name</Label>
+            <Input
+              id="bk-hotel-name"
+              placeholder="Optional hotel property"
+              value={form.hotelName}
+              onChange={(e) => set("hotelName")(e.target.value)}
+            />
+          </div>
+
+          <div className="grid gap-2">
+            <Label htmlFor="bk-hotel-check-in">Hotel check-in</Label>
+            <Input
+              id="bk-hotel-check-in"
+              type="date"
+              value={form.hotelCheckIn}
+              onChange={(e) => set("hotelCheckIn")(e.target.value)}
+            />
+          </div>
+
+          <div className="grid gap-2">
+            <Label htmlFor="bk-hotel-check-out">Hotel check-out</Label>
+            <Input
+              id="bk-hotel-check-out"
+              type="date"
+              min={form.hotelCheckIn || undefined}
+              value={form.hotelCheckOut}
+              onChange={(e) => set("hotelCheckOut")(e.target.value)}
             />
           </div>
 
