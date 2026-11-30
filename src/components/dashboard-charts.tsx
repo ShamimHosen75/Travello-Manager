@@ -78,7 +78,7 @@ export function DashboardCharts({
 
   return (
     <div className="grid gap-4 lg:grid-cols-2">
-      <Card className="lg:col-span-2">
+      <Card className="rounded-2xl lg:col-span-2">
         <CardHeader>
           <CardTitle>Sales overview</CardTitle>
           <CardDescription>
@@ -120,7 +120,7 @@ export function DashboardCharts({
       </Card>
 
       {data.show_profit && (
-        <Card>
+        <Card className="rounded-2xl">
           <CardHeader>
             <CardTitle>Profit overview</CardTitle>
             <CardDescription>Monthly profit by what you sold.</CardDescription>
@@ -175,7 +175,7 @@ export function DashboardCharts({
         </Card>
       )}
 
-      <Card>
+      <Card className="rounded-2xl">
         <CardHeader>
           <CardTitle>Income and expense</CardTitle>
           <CardDescription>From posted entries in your books, month by month.</CardDescription>
@@ -215,7 +215,7 @@ export function DashboardCharts({
         </CardContent>
       </Card>
 
-      <Card>
+      <Card className="rounded-2xl">
         <CardHeader>
           <CardTitle>Sales mix</CardTitle>
           <CardDescription>Share of selling value by product.</CardDescription>
@@ -239,7 +239,7 @@ export function DashboardCharts({
         </CardContent>
       </Card>
 
-      <Card>
+      <Card className="rounded-2xl">
         <CardHeader>
           <CardTitle>Where the money goes</CardTitle>
           <CardDescription>Cost and expense accounts in this period.</CardDescription>
