@@ -1,12 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 
 export type PackageStatus =
-  | "draft"
-  | "confirmed"
-  | "in_progress"
-  | "completed"
-  | "cancelled"
-  | "refunded";
+  "draft" | "confirmed" | "in_progress" | "completed" | "cancelled" | "refunded";
 export type PackageTxnType = "create" | "confirm" | "start" | "complete" | "cancel" | "refund";
 export type PackageAction = Exclude<PackageTxnType, "create">;
 

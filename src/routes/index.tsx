@@ -25,12 +25,36 @@ export const Route = createFileRoute("/")({
 });
 
 const features = [
-  { icon: Plane, title: "Ticketing", body: "Issue, reissue, void, cancel and refund with the profit trail intact." },
-  { icon: Stamp, title: "Visa processing", body: "Checklists, passport custody and embassy fees tracked end to end." },
-  { icon: Users, title: "Clients & agents", body: "Corporate, retail, agent and sub-agent ledgers with credit limits." },
-  { icon: Wallet, title: "Invoicing & payments", body: "Allocate one payment across many invoices, safely under load." },
-  { icon: BookOpen, title: "Real accounting", body: "Double entry only — every balance derived from the ledger." },
-  { icon: ShieldCheck, title: "Enterprise security", body: "Role-based access enforced in the database, not just the UI." },
+  {
+    icon: Plane,
+    title: "Ticketing",
+    body: "Issue, reissue, void, cancel and refund with the profit trail intact.",
+  },
+  {
+    icon: Stamp,
+    title: "Visa processing",
+    body: "Checklists, passport custody and embassy fees tracked end to end.",
+  },
+  {
+    icon: Users,
+    title: "Clients & agents",
+    body: "Corporate, retail, agent and sub-agent ledgers with credit limits.",
+  },
+  {
+    icon: Wallet,
+    title: "Invoicing & payments",
+    body: "Allocate one payment across many invoices, safely under load.",
+  },
+  {
+    icon: BookOpen,
+    title: "Real accounting",
+    body: "Double entry only — every balance derived from the ledger.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Enterprise security",
+    body: "Role-based access enforced in the database, not just the UI.",
+  },
 ];
 
 function Landing() {
@@ -51,8 +75,8 @@ function Landing() {
           The operating system for travel agencies
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-          Ticketing, visa processing, tour packages, invoicing, supplier payables and full double-entry
-          accounting — one workspace per agency, built to scale to many.
+          Ticketing, visa processing, tour packages, invoicing, supplier payables and full
+          double-entry accounting — one workspace per agency, built to scale to many.
         </p>
         <div className="mt-8 flex justify-center gap-3">
           <Button asChild size="lg">

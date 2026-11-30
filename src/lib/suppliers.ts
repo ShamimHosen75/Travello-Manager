@@ -2,13 +2,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { PartyStatementRow } from "@/lib/clients";
 
 export type SupplierType =
-  | "airline"
-  | "gds"
-  | "visa"
-  | "hotel"
-  | "tour_operator"
-  | "transport"
-  | "other";
+  "airline" | "gds" | "visa" | "hotel" | "tour_operator" | "transport" | "other";
 export type DocStatus = "draft" | "posted" | "void" | "cancelled";
 export type SettlementStatus = "unpaid" | "partial" | "paid";
 export type PaymentMethod = "cash" | "bank" | "mobile" | "card" | "cheque" | "gateway";
@@ -21,7 +15,7 @@ export type SupplierRow = {
   name: string;
   contact_person: string | null;
   phone: string | null;
-  email: string | null
+  email: string | null;
   country: string | null;
   opening_balance: number;
   credit_limit: number;
@@ -224,7 +218,9 @@ export function billBalancesQuery(orgId: string | undefined, supplierId?: string
     queryFn: async (): Promise<BillBalanceRow[]> => {
       let q = supabase
         .from("v_supplier_bill_balances")
-        .select("bill_id, bill_no, bill_date, due_date, grand_total, paid, balance, status, payment_status")
+        .select(
+          "bill_id, bill_no, bill_date, due_date, grand_total, paid, balance, status, payment_status",
+        )
         .eq("organization_id", orgId!)
         .order("bill_date", { ascending: false });
       if (supplierId) q = q.eq("supplier_id", supplierId);
@@ -280,7 +276,9 @@ export function unbilledTicketsQuery(orgId: string | undefined) {
     queryFn: async (): Promise<UnbilledTicketRow[]> => {
       const { data, error } = await supabase
         .from("tickets")
-        .select("id, ticket_no, pnr, airline_name, origin, destination, issue_date, supplier_cost, status")
+        .select(
+          "id, ticket_no, pnr, airline_name, origin, destination, issue_date, supplier_cost, status",
+        )
         .eq("organization_id", orgId!)
         .is("supplier_bill_id", null)
         .not("status", "in", "(void,cancelled)")

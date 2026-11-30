@@ -42,7 +42,9 @@ function MetaAdsPage() {
   const integrations = useQuery(integrationsQuery(orgId));
 
   const connected = !!integrations.data?.find((r) => r.provider === "meta_ads")?.is_connected;
-  const rows = (leads.data ?? []).filter((l) => l.source === "meta_ads" || l.source === "meta_leads");
+  const rows = (leads.data ?? []).filter(
+    (l) => l.source === "meta_ads" || l.source === "meta_leads",
+  );
   const ads = groupLeads(rows, "ad_name");
 
   return (

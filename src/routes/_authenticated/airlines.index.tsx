@@ -8,7 +8,14 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { airlineFaresQuery, airlinesQuery } from "@/lib/airlines";
 import { can, membershipQuery } from "@/lib/org";
 
@@ -18,12 +25,14 @@ export const Route = createFileRoute("/_authenticated/airlines/")({
       { title: "Airlines — Travello-Manager" },
       {
         name: "description",
-        content: "Airline register with codes, default suppliers and standard route fares for ticketing.",
+        content:
+          "Airline register with codes, default suppliers and standard route fares for ticketing.",
       },
       { property: "og:title", content: "Airlines — Travello-Manager" },
       {
         property: "og:description",
-        content: "Keep airline names, codes and standard route fares consistent across every ticket.",
+        content:
+          "Keep airline names, codes and standard route fares consistent across every ticket.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -50,8 +59,8 @@ function AirlinesPage() {
           <div>
             <CardTitle>Airline register</CardTitle>
             <CardDescription>
-              Pick airlines from this list when booking, so names, codes and usual fares stay the same on every
-              ticket.
+              Pick airlines from this list when booking, so names, codes and usual fares stay the
+              same on every ticket.
             </CardDescription>
           </div>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
@@ -112,7 +121,9 @@ function AirlinesPage() {
                           {a.name}
                         </Link>
                       </TableCell>
-                      <TableCell className="hidden md:table-cell text-sm">{a.country ?? "—"}</TableCell>
+                      <TableCell className="hidden md:table-cell text-sm">
+                        {a.country ?? "—"}
+                      </TableCell>
                       <TableCell className="hidden md:table-cell text-sm text-muted-foreground">
                         {a.suppliers?.name ?? "—"}
                       </TableCell>

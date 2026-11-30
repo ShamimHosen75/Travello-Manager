@@ -1,6 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 
-export type AccountType = "asset" | "liability" | "equity" | "revenue" | "cost_of_sales" | "expense";
+export type AccountType =
+  "asset" | "liability" | "equity" | "revenue" | "cost_of_sales" | "expense";
 export type FinancialAccountKind = "cash" | "bank" | "mobile";
 
 export const ACCOUNT_TYPE_LABELS: Record<AccountType, string> = {
@@ -216,7 +217,9 @@ export function orgFinancialAccountsQuery(orgId: string | undefined) {
     queryFn: async (): Promise<FinancialAccountRow[]> => {
       const { data, error } = await supabase
         .from("financial_accounts")
-        .select("id, name, kind, account_id, bank_name, account_no, is_active, accounts(code, name)")
+        .select(
+          "id, name, kind, account_id, bank_name, account_no, is_active, accounts(code, name)",
+        )
         .eq("organization_id", orgId!)
         .order("name");
       if (error) throw error;
@@ -263,7 +266,11 @@ export async function updateAccount(input: {
   return data as string;
 }
 
-export async function setAccountMapping(input: { orgId: string; key: MappingKey; accountId: string }) {
+export async function setAccountMapping(input: {
+  orgId: string;
+  key: MappingKey;
+  accountId: string;
+}) {
   const { data, error } = await supabase.rpc("set_account_mapping", {
     _org: input.orgId,
     _key: input.key,

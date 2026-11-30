@@ -15,15 +15,17 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { money } from "@/lib/clients";
 import { can, membershipQuery } from "@/lib/org";
-import {
-  VISA_STATUS_LABELS,
-  visaListQuery,
-  visaStatusVariant,
-  type VisaStatus,
-} from "@/lib/visa";
+import { VISA_STATUS_LABELS, visaListQuery, visaStatusVariant, type VisaStatus } from "@/lib/visa";
 
 export const Route = createFileRoute("/_authenticated/visa/")({
   head: () => ({
@@ -37,7 +39,8 @@ export const Route = createFileRoute("/_authenticated/visa/")({
       { property: "og:title", content: "Visa Processing — Travello-Manager" },
       {
         property: "og:description",
-        content: "Full visa application lifecycle with fees, service charge and server-calculated profit.",
+        content:
+          "Full visa application lifecycle with fees, service charge and server-calculated profit.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -144,7 +147,9 @@ function VisaPage() {
                           {v.application_no}
                         </Link>
                         {v.visa_number && (
-                          <span className="block text-xs text-muted-foreground">{v.visa_number}</span>
+                          <span className="block text-xs text-muted-foreground">
+                            {v.visa_number}
+                          </span>
                         )}
                       </TableCell>
                       <TableCell className="text-sm">

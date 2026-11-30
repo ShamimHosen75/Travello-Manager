@@ -44,18 +44,18 @@ type TokenCache = { token: string; expiresAt: number };
 let tokenCache: TokenCache | null = null;
 
 function baseUrl() {
-  return process.env['AMADEUS_ENV'] === "production"
+  return process.env["AMADEUS_ENV"] === "production"
     ? "https://api.amadeus.com"
     : "https://test.api.amadeus.com";
 }
 
 export function gdsCredentialsPresent() {
-  return Boolean(process.env['AMADEUS_API_KEY'] && process.env['AMADEUS_API_SECRET']);
+  return Boolean(process.env["AMADEUS_API_KEY"] && process.env["AMADEUS_API_SECRET"]);
 }
 
 async function accessToken(): Promise<string> {
-  const key = process.env['AMADEUS_API_KEY'];
-  const secret = process.env['AMADEUS_API_SECRET'];
+  const key = process.env["AMADEUS_API_KEY"];
+  const secret = process.env["AMADEUS_API_SECRET"];
   if (!key || !secret) throw new Error("GDS_NOT_CONFIGURED");
 
   if (tokenCache && tokenCache.expiresAt > Date.now() + 30_000) return tokenCache.token;

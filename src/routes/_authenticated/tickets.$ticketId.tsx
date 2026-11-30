@@ -8,7 +8,14 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { BOOKING_STATUS_LABELS, bookingStatusVariant } from "@/lib/bookings";
 import { money } from "@/lib/clients";
 import { can, membershipQuery } from "@/lib/org";
@@ -31,7 +38,8 @@ export const Route = createFileRoute("/_authenticated/tickets/$ticketId")({
       { title: "Ticket details — Travello-Manager" },
       {
         name: "description",
-        content: "Ticket pricing, airline, cabin class, booking status and complete lifecycle history.",
+        content:
+          "Ticket pricing, airline, cabin class, booking status and complete lifecycle history.",
       },
       { property: "og:title", content: "Ticket details — Travello-Manager" },
       {
@@ -166,13 +174,14 @@ function TicketDetailPage() {
                 </div>
               )}
             </CardContent>
-
           </Card>
 
           <Card>
             <CardHeader>
               <CardTitle>Pricing</CardTitle>
-              <CardDescription>Supplier cost and profit are calculated by the server.</CardDescription>
+              <CardDescription>
+                Supplier cost and profit are calculated by the server.
+              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-2 text-sm">
               {[
@@ -265,7 +274,9 @@ function TicketDetailPage() {
                       {history.data!.map((h) => (
                         <TableRow key={h.id}>
                           <TableCell className="text-sm">{h.txn_date}</TableCell>
-                          <TableCell className="text-sm font-medium">{TXN_LABELS[h.txn_type]}</TableCell>
+                          <TableCell className="text-sm font-medium">
+                            {TXN_LABELS[h.txn_type]}
+                          </TableCell>
                           <TableCell className="hidden md:table-cell text-xs text-muted-foreground">
                             {h.from_status ? `${STATUS_LABELS[h.from_status]} → ` : ""}
                             {STATUS_LABELS[h.to_status]}

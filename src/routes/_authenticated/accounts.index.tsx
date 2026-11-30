@@ -9,9 +9,22 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { can, membershipQuery } from "@/lib/org";
 import {
@@ -39,7 +52,8 @@ export const Route = createFileRoute("/_authenticated/accounts/")({
       { property: "og:title", content: "Financial Accounts — Travello-Manager" },
       {
         property: "og:description",
-        content: "Your chart of accounts, posting accounts and cash, bank and mobile accounts in one place.",
+        content:
+          "Your chart of accounts, posting accounts and cash, bank and mobile accounts in one place.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -77,17 +91,23 @@ function AccountsPage() {
       toast.success("Account updated");
       void queryClient.invalidateQueries({ queryKey: ["chart-accounts"] });
     },
-    onError: (error: Error) => toast.error("Could not update the account", { description: error.message }),
+    onError: (error: Error) =>
+      toast.error("Could not update the account", { description: error.message }),
   });
 
   const toggleFinancial = useMutation({
     mutationFn: (input: { id: string; isActive: boolean }) =>
-      updateFinancialAccount({ orgId: orgId!, financialAccountId: input.id, isActive: input.isActive }),
+      updateFinancialAccount({
+        orgId: orgId!,
+        financialAccountId: input.id,
+        isActive: input.isActive,
+      }),
     onSuccess: () => {
       toast.success("Account updated");
       void queryClient.invalidateQueries({ queryKey: ["org-financial-accounts"] });
     },
-    onError: (error: Error) => toast.error("Could not update the account", { description: error.message }),
+    onError: (error: Error) =>
+      toast.error("Could not update the account", { description: error.message }),
   });
 
   return (
@@ -105,8 +125,8 @@ function AccountsPage() {
               <div>
                 <CardTitle>Chart of accounts</CardTitle>
                 <CardDescription>
-                  Your own accounts sit alongside the built-in ones. Built-in accounts can be renamed but not
-                  removed, so existing entries stay valid.
+                  Your own accounts sit alongside the built-in ones. Built-in accounts can be
+                  renamed but not removed, so existing entries stay valid.
                 </CardDescription>
               </div>
               {manage && orgId && <AccountDialog orgId={orgId} />}
@@ -161,7 +181,10 @@ function AccountsPage() {
                                   size="sm"
                                   disabled={toggleAccount.isPending}
                                   onClick={() =>
-                                    toggleAccount.mutate({ accountId: a.id, isActive: !a.is_active })
+                                    toggleAccount.mutate({
+                                      accountId: a.id,
+                                      isActive: !a.is_active,
+                                    })
                                   }
                                 >
                                   {a.is_active ? "Deactivate" : "Activate"}
@@ -234,8 +257,8 @@ function AccountsPage() {
               <div>
                 <CardTitle>Cash, bank and mobile accounts</CardTitle>
                 <CardDescription>
-                  Every receipt and payment moves money through one of these, and each is linked to a ledger
-                  account.
+                  Every receipt and payment moves money through one of these, and each is linked to
+                  a ledger account.
                 </CardDescription>
               </div>
               {manage && orgId && <FinancialAccountDialog orgId={orgId} />}
@@ -262,7 +285,9 @@ function AccountsPage() {
                         <TableCell>
                           {f.name}
                           {f.bank_name && (
-                            <span className="block text-xs text-muted-foreground">{f.bank_name}</span>
+                            <span className="block text-xs text-muted-foreground">
+                              {f.bank_name}
+                            </span>
                           )}
                         </TableCell>
                         <TableCell className="text-xs text-muted-foreground">
@@ -271,7 +296,9 @@ function AccountsPage() {
                         <TableCell className="text-xs">
                           {f.accounts ? `${f.accounts.code} · ${f.accounts.name}` : "—"}
                         </TableCell>
-                        <TableCell className="text-xs">{f.is_active ? "Active" : "Inactive"}</TableCell>
+                        <TableCell className="text-xs">
+                          {f.is_active ? "Active" : "Inactive"}
+                        </TableCell>
                         {manage && orgId && (
                           <TableCell className="text-right">
                             <div className="flex justify-end gap-2">
@@ -288,7 +315,9 @@ function AccountsPage() {
                                 variant="ghost"
                                 size="sm"
                                 disabled={toggleFinancial.isPending}
-                                onClick={() => toggleFinancial.mutate({ id: f.id, isActive: !f.is_active })}
+                                onClick={() =>
+                                  toggleFinancial.mutate({ id: f.id, isActive: !f.is_active })
+                                }
                               >
                                 {f.is_active ? "Deactivate" : "Activate"}
                               </Button>

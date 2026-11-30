@@ -14,7 +14,13 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { SUPPLIER_TYPE_LABELS, createSupplier, type SupplierType } from "@/lib/suppliers";
 
@@ -58,10 +64,12 @@ export function NewSupplierDialog({ orgId }: { orgId: string }) {
       void queryClient.invalidateQueries({ queryKey: ["suppliers"] });
       void queryClient.invalidateQueries({ queryKey: ["supplier-payables"] });
     },
-    onError: (error: Error) => toast.error("Could not add the supplier", { description: error.message }),
+    onError: (error: Error) =>
+      toast.error("Could not add the supplier", { description: error.message }),
   });
 
-  const set = (key: keyof typeof empty) => (value: string) => setForm((f) => ({ ...f, [key]: value }));
+  const set = (key: keyof typeof empty) => (value: string) =>
+    setForm((f) => ({ ...f, [key]: value }));
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -74,7 +82,8 @@ export function NewSupplierDialog({ orgId }: { orgId: string }) {
         <DialogHeader>
           <DialogTitle>New supplier</DialogTitle>
           <DialogDescription>
-            A supplier code is generated automatically. Any opening amount owed is posted to the books.
+            A supplier code is generated automatically. Any opening amount owed is posted to the
+            books.
           </DialogDescription>
         </DialogHeader>
         <form
@@ -88,7 +97,12 @@ export function NewSupplierDialog({ orgId }: { orgId: string }) {
             <Label htmlFor="s-name">
               Name <span className="text-destructive">*</span>
             </Label>
-            <Input id="s-name" required value={form.name} onChange={(e) => set("name")(e.target.value)} />
+            <Input
+              id="s-name"
+              required
+              value={form.name}
+              onChange={(e) => set("name")(e.target.value)}
+            />
           </div>
           <div className="grid gap-2">
             <Label htmlFor="s-type">Type</Label>
@@ -128,7 +142,11 @@ export function NewSupplierDialog({ orgId }: { orgId: string }) {
           </div>
           <div className="grid gap-2">
             <Label htmlFor="s-country">Country</Label>
-            <Input id="s-country" value={form.country} onChange={(e) => set("country")(e.target.value)} />
+            <Input
+              id="s-country"
+              value={form.country}
+              onChange={(e) => set("country")(e.target.value)}
+            />
           </div>
           <div className="grid gap-2">
             <Label htmlFor="s-open">Opening amount owed</Label>
@@ -154,11 +172,20 @@ export function NewSupplierDialog({ orgId }: { orgId: string }) {
           </div>
           <div className="grid gap-2 sm:col-span-2">
             <Label htmlFor="s-address">Address</Label>
-            <Input id="s-address" value={form.address} onChange={(e) => set("address")(e.target.value)} />
+            <Input
+              id="s-address"
+              value={form.address}
+              onChange={(e) => set("address")(e.target.value)}
+            />
           </div>
           <div className="grid gap-2 sm:col-span-2">
             <Label htmlFor="s-notes">Notes</Label>
-            <Textarea id="s-notes" rows={2} value={form.notes} onChange={(e) => set("notes")(e.target.value)} />
+            <Textarea
+              id="s-notes"
+              rows={2}
+              value={form.notes}
+              onChange={(e) => set("notes")(e.target.value)}
+            />
           </div>
           <DialogFooter className="sm:col-span-2">
             <Button type="button" variant="ghost" onClick={() => setOpen(false)}>

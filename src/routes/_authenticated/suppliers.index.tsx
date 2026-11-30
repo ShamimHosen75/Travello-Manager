@@ -8,7 +8,14 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { money } from "@/lib/clients";
 import { can, membershipQuery } from "@/lib/org";
 import { SUPPLIER_TYPE_LABELS, payablesQuery, suppliersQuery } from "@/lib/suppliers";
@@ -19,7 +26,8 @@ export const Route = createFileRoute("/_authenticated/suppliers/")({
       { title: "Suppliers — Travello-Manager" },
       {
         name: "description",
-        content: "Airlines, GDS, visa, hotel and transport suppliers with bills and outstanding payables.",
+        content:
+          "Airlines, GDS, visa, hotel and transport suppliers with bills and outstanding payables.",
       },
       { property: "og:title", content: "Suppliers — Travello-Manager" },
       {
@@ -110,7 +118,9 @@ function SuppliersPage() {
                           {s.name}
                         </Link>
                         {s.contact_person && (
-                          <span className="block text-xs text-muted-foreground">{s.contact_person}</span>
+                          <span className="block text-xs text-muted-foreground">
+                            {s.contact_person}
+                          </span>
                         )}
                       </TableCell>
                       <TableCell className="hidden md:table-cell text-sm">
@@ -123,7 +133,9 @@ function SuppliersPage() {
                         {payables.isLoading ? "…" : money(payables.data?.[s.id] ?? 0, currency)}
                       </TableCell>
                       <TableCell>
-                        <Badge variant={s.status === "active" ? "secondary" : "outline"}>{s.status}</Badge>
+                        <Badge variant={s.status === "active" ? "secondary" : "outline"}>
+                          {s.status}
+                        </Badge>
                       </TableCell>
                     </TableRow>
                   ))}

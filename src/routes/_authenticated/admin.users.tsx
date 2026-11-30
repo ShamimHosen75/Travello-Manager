@@ -15,7 +15,14 @@ import {
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { can, membershipQuery } from "@/lib/org";
 import {
   branchesQuery,
@@ -57,7 +64,8 @@ function UserManagementPage() {
   };
 
   const roleMutation = useMutation({
-    mutationFn: (v: { memberId: string; roleId: string }) => setMemberRole(orgId!, v.memberId, v.roleId),
+    mutationFn: (v: { memberId: string; roleId: string }) =>
+      setMemberRole(orgId!, v.memberId, v.roleId),
     onSuccess: () => {
       toast.success("Role updated");
       refresh();
@@ -76,7 +84,8 @@ function UserManagementPage() {
   });
 
   const activeMutation = useMutation({
-    mutationFn: (v: { memberId: string; active: boolean }) => setMemberActive(orgId!, v.memberId, v.active),
+    mutationFn: (v: { memberId: string; active: boolean }) =>
+      setMemberActive(orgId!, v.memberId, v.active),
     onSuccess: () => {
       toast.success("Access updated");
       refresh();
@@ -134,13 +143,19 @@ function UserManagementPage() {
                   {rows.map((m) => {
                     return (
                       <TableRow key={m.id}>
-                        <TableCell className="font-medium">{m.profiles?.full_name ?? "—"}</TableCell>
-                        <TableCell className="text-muted-foreground">{m.profiles?.email ?? "—"}</TableCell>
+                        <TableCell className="font-medium">
+                          {m.profiles?.full_name ?? "—"}
+                        </TableCell>
+                        <TableCell className="text-muted-foreground">
+                          {m.profiles?.email ?? "—"}
+                        </TableCell>
                         <TableCell>
                           {canManage ? (
                             <Select
                               value={m.role_id}
-                              onValueChange={(v) => roleMutation.mutate({ memberId: m.id, roleId: v })}
+                              onValueChange={(v) =>
+                                roleMutation.mutate({ memberId: m.id, roleId: v })
+                              }
                             >
                               <SelectTrigger className="w-40 sm:w-48">
                                 <SelectValue />
@@ -162,7 +177,10 @@ function UserManagementPage() {
                             <Select
                               value={m.branch_id ?? "none"}
                               onValueChange={(v) =>
-                                branchMutation.mutate({ memberId: m.id, branchId: v === "none" ? null : v })
+                                branchMutation.mutate({
+                                  memberId: m.id,
+                                  branchId: v === "none" ? null : v,
+                                })
                               }
                             >
                               <SelectTrigger className="w-36 sm:w-44">
@@ -188,7 +206,9 @@ function UserManagementPage() {
                           {canManage ? (
                             <Switch
                               checked={m.is_active}
-                              onCheckedChange={(v) => activeMutation.mutate({ memberId: m.id, active: v })}
+                              onCheckedChange={(v) =>
+                                activeMutation.mutate({ memberId: m.id, active: v })
+                              }
                             />
                           ) : (
                             <Badge variant={m.is_active ? "secondary" : "outline"}>
@@ -205,8 +225,8 @@ function UserManagementPage() {
           )}
 
           <p className="text-xs text-muted-foreground">
-            New staff join by signing up with your agency invite link; once they appear here you can set their role
-            and branch.
+            New staff join by signing up with your agency invite link; once they appear here you can
+            set their role and branch.
           </p>
         </CardContent>
       </Card>

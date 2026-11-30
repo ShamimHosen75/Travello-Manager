@@ -202,7 +202,9 @@ export function AppShell({ title, children }: { title: string; children: ReactNo
               <p className="truncate text-sm font-semibold leading-tight">
                 {membership?.organization.name ?? "Travello-Manager"}
               </p>
-              <p className="truncate text-xs text-muted-foreground">{membership?.role.name ?? "—"}</p>
+              <p className="truncate text-xs text-muted-foreground">
+                {membership?.role.name ?? "—"}
+              </p>
             </div>
           </div>
         </SidebarHeader>

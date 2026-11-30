@@ -18,11 +18,30 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
-import { CLIENT_TYPE_LABELS, clientsQuery, createClient, money, type ClientRow } from "@/lib/clients";
+import {
+  CLIENT_TYPE_LABELS,
+  clientsQuery,
+  createClient,
+  money,
+  type ClientRow,
+} from "@/lib/clients";
 import { can, membershipQuery } from "@/lib/org";
 
 export const Route = createFileRoute("/_authenticated/clients/")({
@@ -84,7 +103,8 @@ function NewClientDialog({ orgId }: { orgId: string }) {
       setOpen(false);
       void queryClient.invalidateQueries({ queryKey: ["clients"] });
     },
-    onError: (error: Error) => toast.error("Could not add the client", { description: error.message }),
+    onError: (error: Error) =>
+      toast.error("Could not add the client", { description: error.message }),
   });
 
   const set = (key: keyof typeof emptyClient) => (value: string) =>
@@ -115,7 +135,12 @@ function NewClientDialog({ orgId }: { orgId: string }) {
             <Label htmlFor="c-name">
               Name <span className="text-destructive">*</span>
             </Label>
-            <Input id="c-name" required value={form.name} onChange={(e) => set("name")(e.target.value)} />
+            <Input
+              id="c-name"
+              required
+              value={form.name}
+              onChange={(e) => set("name")(e.target.value)}
+            />
           </div>
           <div className="grid gap-2">
             <Label htmlFor="c-type">Type</Label>
@@ -134,7 +159,11 @@ function NewClientDialog({ orgId }: { orgId: string }) {
           </div>
           <div className="grid gap-2">
             <Label htmlFor="c-company">Company</Label>
-            <Input id="c-company" value={form.company} onChange={(e) => set("company")(e.target.value)} />
+            <Input
+              id="c-company"
+              value={form.company}
+              onChange={(e) => set("company")(e.target.value)}
+            />
           </div>
           <div className="grid gap-2">
             <Label htmlFor="c-phone">Phone</Label>
@@ -151,7 +180,11 @@ function NewClientDialog({ orgId }: { orgId: string }) {
           </div>
           <div className="grid gap-2">
             <Label htmlFor="c-country">Country</Label>
-            <Input id="c-country" value={form.country} onChange={(e) => set("country")(e.target.value)} />
+            <Input
+              id="c-country"
+              value={form.country}
+              onChange={(e) => set("country")(e.target.value)}
+            />
           </div>
           <div className="grid gap-2">
             <Label htmlFor="c-open">Opening balance due</Label>
@@ -177,7 +210,11 @@ function NewClientDialog({ orgId }: { orgId: string }) {
           </div>
           <div className="grid gap-2 sm:col-span-2">
             <Label htmlFor="c-address">Address</Label>
-            <Input id="c-address" value={form.address} onChange={(e) => set("address")(e.target.value)} />
+            <Input
+              id="c-address"
+              value={form.address}
+              onChange={(e) => set("address")(e.target.value)}
+            />
           </div>
           <div className="grid gap-2 sm:col-span-2">
             <Label htmlFor="c-notes">Notes</Label>
@@ -291,7 +328,9 @@ function ClientsPage() {
                         {money(c.credit_limit, currency)}
                       </TableCell>
                       <TableCell>
-                        <Badge variant={c.status === "active" ? "secondary" : "outline"}>{c.status}</Badge>
+                        <Badge variant={c.status === "active" ? "secondary" : "outline"}>
+                          {c.status}
+                        </Badge>
                       </TableCell>
                     </TableRow>
                   ))}

@@ -6,13 +6,23 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { membershipQuery } from "@/lib/org";
-import { apiKeysQuery, auditLogsQuery, branchesQuery, membersQuery, rolesQuery, teamsQuery } from "@/lib/admin";
+import {
+  apiKeysQuery,
+  auditLogsQuery,
+  branchesQuery,
+  membersQuery,
+  rolesQuery,
+  teamsQuery,
+} from "@/lib/admin";
 
 export const Route = createFileRoute("/_authenticated/admin/")({
   head: () => ({
     meta: [
       { title: "Workspace Admin — Travello-Manager" },
-      { name: "description", content: "People, roles, teams and access for your travel agency workspace." },
+      {
+        name: "description",
+        content: "People, roles, teams and access for your travel agency workspace.",
+      },
       { property: "og:title", content: "Workspace Admin — Travello-Manager" },
       { property: "og:description", content: "One place to manage your agency workspace." },
       { property: "og:type", content: "website" },
@@ -85,7 +95,9 @@ function WorkspaceAdminPage() {
       <div className="space-y-6">
         <div>
           <h2 className="text-lg font-semibold">{membership?.organization.name ?? "Workspace"}</h2>
-          <p className="text-sm text-muted-foreground">Everything about who works here and what they can reach.</p>
+          <p className="text-sm text-muted-foreground">
+            Everything about who works here and what they can reach.
+          </p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
@@ -94,7 +106,9 @@ function WorkspaceAdminPage() {
               <Card className="h-full transition-colors hover:border-primary/50">
                 <CardHeader className="pb-2">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-sm font-medium text-muted-foreground">{tile.label}</CardTitle>
+                    <CardTitle className="text-sm font-medium text-muted-foreground">
+                      {tile.label}
+                    </CardTitle>
                     <tile.icon className="h-4 w-4 text-muted-foreground" />
                   </div>
                 </CardHeader>
@@ -133,7 +147,10 @@ function WorkspaceAdminPage() {
                 <Skeleton className="h-32 w-full" />
               ) : audit.data && audit.data.length > 0 ? (
                 audit.data.slice(0, 10).map((row) => (
-                  <div key={row.id} className="flex items-center justify-between rounded-md border px-3 py-2">
+                  <div
+                    key={row.id}
+                    className="flex items-center justify-between rounded-md border px-3 py-2"
+                  >
                     <span className="truncate">{row.action}</span>
                     <Badge variant="outline" className="shrink-0">
                       {new Date(row.created_at).toLocaleString()}

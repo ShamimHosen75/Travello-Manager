@@ -20,7 +20,14 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import {
   CLIENT_TYPE_LABELS,
   clientQuery,
@@ -69,7 +76,8 @@ function NewPassengerDialog({ orgId, clientId }: { orgId: string; clientId: stri
       setOpen(false);
       void queryClient.invalidateQueries({ queryKey: ["passengers"] });
     },
-    onError: (error: Error) => toast.error("Could not add the passenger", { description: error.message }),
+    onError: (error: Error) =>
+      toast.error("Could not add the passenger", { description: error.message }),
   });
 
   const set = (key: keyof typeof emptyPassenger) => (value: string) =>
@@ -85,7 +93,9 @@ function NewPassengerDialog({ orgId, clientId }: { orgId: string; clientId: stri
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-xl">
         <DialogHeader>
           <DialogTitle>Add passenger</DialogTitle>
-          <DialogDescription>Passport expiry feeds the expiry reminders later on.</DialogDescription>
+          <DialogDescription>
+            Passport expiry feeds the expiry reminders later on.
+          </DialogDescription>
         </DialogHeader>
         <form
           className="grid gap-4 sm:grid-cols-2"
@@ -116,7 +126,11 @@ function NewPassengerDialog({ orgId, clientId }: { orgId: string; clientId: stri
           </div>
           <div className="grid gap-2">
             <Label htmlFor="p-gender">Gender</Label>
-            <Input id="p-gender" value={form.gender} onChange={(e) => set("gender")(e.target.value)} />
+            <Input
+              id="p-gender"
+              value={form.gender}
+              onChange={(e) => set("gender")(e.target.value)}
+            />
           </div>
           <div className="grid gap-2">
             <Label htmlFor="p-nationality">Nationality</Label>
@@ -128,7 +142,12 @@ function NewPassengerDialog({ orgId, clientId }: { orgId: string; clientId: stri
           </div>
           <div className="grid gap-2">
             <Label htmlFor="p-dob">Date of birth</Label>
-            <Input id="p-dob" type="date" value={form.dob} onChange={(e) => set("dob")(e.target.value)} />
+            <Input
+              id="p-dob"
+              type="date"
+              value={form.dob}
+              onChange={(e) => set("dob")(e.target.value)}
+            />
           </div>
           <div className="grid gap-2">
             <Label htmlFor="p-passport">Passport number</Label>
@@ -345,7 +364,9 @@ function ClientDetailPage() {
                         <TableCell>
                           <span className="font-mono text-xs">{t.ticket_no}</span>
                           {t.airline_name && (
-                            <span className="block text-xs text-muted-foreground">{t.airline_name}</span>
+                            <span className="block text-xs text-muted-foreground">
+                              {t.airline_name}
+                            </span>
                           )}
                         </TableCell>
                         <TableCell className="hidden sm:table-cell text-sm">

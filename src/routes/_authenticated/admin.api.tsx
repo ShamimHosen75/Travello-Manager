@@ -44,7 +44,10 @@ export const Route = createFileRoute("/_authenticated/admin/api")({
   head: () => ({
     meta: [
       { title: "API & Webhooks — Travello-Manager" },
-      { name: "description", content: "Let other systems read from and react to your agency workspace." },
+      {
+        name: "description",
+        content: "Let other systems read from and react to your agency workspace.",
+      },
       { property: "og:title", content: "API & Webhooks — Travello-Manager" },
       { property: "og:description", content: "Manage API keys and event webhooks." },
       { property: "og:type", content: "website" },
@@ -64,7 +67,9 @@ function ApiWebhooksPage() {
       <div className="space-y-6">
         <div>
           <h2 className="text-lg font-semibold">API &amp; webhooks</h2>
-          <p className="text-sm text-muted-foreground">Let other systems read from and react to this workspace.</p>
+          <p className="text-sm text-muted-foreground">
+            Let other systems read from and react to this workspace.
+          </p>
         </div>
 
         {!canManage ? (
@@ -125,7 +130,8 @@ function ApiKeys({ orgId }: { orgId: string | undefined }) {
       <CardHeader>
         <CardTitle>API keys</CardTitle>
         <CardDescription>
-          A key is shown once, at creation. Only a fingerprint is stored, so keep your copy somewhere safe.
+          A key is shown once, at creation. Only a fingerprint is stored, so keep your copy
+          somewhere safe.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -182,7 +188,9 @@ function ApiKeys({ orgId }: { orgId: string | undefined }) {
                 <div className="flex items-center gap-3 text-xs text-muted-foreground">
                   <span>Created {new Date(k.created_at).toLocaleDateString()}</span>
                   <span>
-                    {k.last_used_at ? `Used ${new Date(k.last_used_at).toLocaleDateString()}` : "Never used"}
+                    {k.last_used_at
+                      ? `Used ${new Date(k.last_used_at).toLocaleDateString()}`
+                      : "Never used"}
                   </span>
                   {!k.revoked_at && (
                     <Button
@@ -216,7 +224,10 @@ function ApiKeys({ orgId }: { orgId: string | undefined }) {
             </div>
             <div className="grid gap-2">
               <Label>Environment</Label>
-              <Select value={environment} onValueChange={(v) => setEnvironment(v as "live" | "test")}>
+              <Select
+                value={environment}
+                onValueChange={(v) => setEnvironment(v as "live" | "test")}
+              >
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
@@ -231,7 +242,10 @@ function ApiKeys({ orgId }: { orgId: string | undefined }) {
             <Button variant="ghost" onClick={() => setOpen(false)}>
               Cancel
             </Button>
-            <Button onClick={() => createMutation.mutate()} disabled={!name.trim() || createMutation.isPending}>
+            <Button
+              onClick={() => createMutation.mutate()}
+              disabled={!name.trim() || createMutation.isPending}
+            >
               {createMutation.isPending ? "Creating…" : "Create key"}
             </Button>
           </DialogFooter>
@@ -283,7 +297,9 @@ function Webhooks({ orgId }: { orgId: string | undefined }) {
     <Card>
       <CardHeader>
         <CardTitle>Webhooks</CardTitle>
-        <CardDescription>We post the chosen events to your address, signed with the shown secret.</CardDescription>
+        <CardDescription>
+          We post the chosen events to your address, signed with the shown secret.
+        </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <Button onClick={() => setOpen(true)}>
@@ -334,7 +350,9 @@ function Webhooks({ orgId }: { orgId: string | undefined }) {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Add webhook</DialogTitle>
-            <DialogDescription>Choose which events to send and where to send them.</DialogDescription>
+            <DialogDescription>
+              Choose which events to send and where to send them.
+            </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4">
             <div className="grid gap-2">
@@ -358,7 +376,9 @@ function Webhooks({ orgId }: { orgId: string | undefined }) {
                     <Checkbox
                       checked={events.includes(e)}
                       onCheckedChange={(v) =>
-                        setEvents((prev) => (v === true ? [...prev, e] : prev.filter((x) => x !== e)))
+                        setEvents((prev) =>
+                          v === true ? [...prev, e] : prev.filter((x) => x !== e),
+                        )
                       }
                     />
                     {e}
@@ -373,7 +393,9 @@ function Webhooks({ orgId }: { orgId: string | undefined }) {
             </Button>
             <Button
               onClick={() => createMutation.mutate()}
-              disabled={!name.trim() || !url.trim() || events.length === 0 || createMutation.isPending}
+              disabled={
+                !name.trim() || !url.trim() || events.length === 0 || createMutation.isPending
+              }
             >
               {createMutation.isPending ? "Saving…" : "Add webhook"}
             </Button>
