@@ -38,7 +38,9 @@ export function MarketingLeadsPanel({ orgId }: { orgId: string }) {
       <Card className="lg:col-span-2">
         <CardHeader className="pb-2">
           <CardTitle className="text-base">Latest enquiries</CardTitle>
-          <CardDescription>Newest first, as they arrive from your connected accounts.</CardDescription>
+          <CardDescription>
+            Newest first, as they arrive from your connected accounts.
+          </CardDescription>
         </CardHeader>
         <CardContent>
           {rows.length === 0 ? (

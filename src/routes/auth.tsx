@@ -21,7 +21,8 @@ export const Route = createFileRoute("/auth")({
       { property: "og:title", content: "Sign in — Travello-Manager" },
       {
         property: "og:description",
-        content: "Access your travel agency workspace: ticketing, visa, packages, invoicing and accounts.",
+        content:
+          "Access your travel agency workspace: ticketing, visa, packages, invoicing and accounts.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

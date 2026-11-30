@@ -79,7 +79,8 @@ export function TicketLifecycleDialog({ orgId, ticketId, ticketNo, action, onClo
       toast.error("Could not record that change", { description: error.message }),
   });
 
-  const set = (key: keyof typeof empty) => (value: string) => setForm((f) => ({ ...f, [key]: value }));
+  const set = (key: keyof typeof empty) => (value: string) =>
+    setForm((f) => ({ ...f, [key]: value }));
 
   const showReissue = action === "reissue";
   const showPenalty = action === "reissue" || action === "void" || action === "cancel";

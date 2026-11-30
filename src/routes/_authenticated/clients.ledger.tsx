@@ -7,7 +7,14 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { CLIENT_TYPE_LABELS, clientLedgerQuery, clientStatementQuery, money } from "@/lib/clients";
 import { sourceLabel } from "@/lib/journal";
 import { membershipQuery } from "@/lib/org";
@@ -151,7 +158,10 @@ function ClientLedgerPage() {
                   </TableHeader>
                   <TableBody>
                     {rows.map((r) => (
-                      <TableRow key={r.client_id} data-state={selected === r.client_id ? "selected" : undefined}>
+                      <TableRow
+                        key={r.client_id}
+                        data-state={selected === r.client_id ? "selected" : undefined}
+                      >
                         <TableCell>
                           <Link
                             to="/clients/$clientId"
@@ -169,11 +179,15 @@ function ClientLedgerPage() {
                         </TableCell>
                         <TableCell className="text-right font-mono text-xs">
                           {money(r.invoiced, currency)}
-                          <span className="block text-muted-foreground">{r.invoice_count} invoices</span>
+                          <span className="block text-muted-foreground">
+                            {r.invoice_count} invoices
+                          </span>
                         </TableCell>
                         <TableCell className="text-right font-mono text-xs">
                           {money(r.received, currency)}
-                          <span className="block text-muted-foreground">{r.payment_count} receipts</span>
+                          <span className="block text-muted-foreground">
+                            {r.payment_count} receipts
+                          </span>
                         </TableCell>
                         <TableCell className="text-right font-mono text-xs">
                           {money(r.credit, currency)}

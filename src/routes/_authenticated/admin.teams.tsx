@@ -36,7 +36,10 @@ export const Route = createFileRoute("/_authenticated/admin/teams")({
   head: () => ({
     meta: [
       { title: "Teams Management — Travello-Manager" },
-      { name: "description", content: "How your agency is grouped for ticketing, visa and package delivery." },
+      {
+        name: "description",
+        content: "How your agency is grouped for ticketing, visa and package delivery.",
+      },
       { property: "og:title", content: "Teams Management — Travello-Manager" },
       { property: "og:description", content: "Group staff into teams with a lead." },
       { property: "og:type", content: "website" },
@@ -50,7 +53,10 @@ function TeamsPage() {
   const { data: membership } = useQuery(membershipQuery);
   const orgId = membership?.organization_id;
   const canManage = can(membership, "user.manage");
-  const [dialog, setDialog] = useState<{ open: boolean; team: TeamRow | null }>({ open: false, team: null });
+  const [dialog, setDialog] = useState<{ open: boolean; team: TeamRow | null }>({
+    open: false,
+    team: null,
+  });
 
   const teams = useQuery(teamsQuery(orgId));
   const members = useQuery(membersQuery(orgId));
@@ -108,7 +114,11 @@ function TeamsPage() {
                   <p className="text-muted-foreground">{t.team_members?.length ?? 0} members</p>
                   {canManage && (
                     <div className="flex gap-2">
-                      <Button size="sm" variant="outline" onClick={() => setDialog({ open: true, team: t })}>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => setDialog({ open: true, team: t })}
+                      >
                         Open
                       </Button>
                       <Button
@@ -164,7 +174,9 @@ function TeamDialog({
   const [description, setDescription] = useState(team?.description ?? "");
   const [lead, setLead] = useState(team?.lead_user_id ?? "none");
   const [isActive, setIsActive] = useState(team?.is_active ?? true);
-  const [memberIds, setMemberIds] = useState<string[]>((team?.team_members ?? []).map((m) => m.user_id));
+  const [memberIds, setMemberIds] = useState<string[]>(
+    (team?.team_members ?? []).map((m) => m.user_id),
+  );
   const queryClient = useQueryClient();
 
   const mutation = useMutation({
@@ -198,7 +210,9 @@ function TeamDialog({
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{team ? team.name : "New team"}</DialogTitle>
-          <DialogDescription>Give the team a name, a lead and the people who belong to it.</DialogDescription>
+          <DialogDescription>
+            Give the team a name, a lead and the people who belong to it.
+          </DialogDescription>
         </DialogHeader>
         <div className="grid gap-4">
           <div className="grid gap-2">
@@ -207,7 +221,12 @@ function TeamDialog({
           </div>
           <div className="grid gap-2">
             <Label htmlFor="team-desc">Description</Label>
-            <Textarea id="team-desc" rows={2} value={description} onChange={(e) => setDescription(e.target.value)} />
+            <Textarea
+              id="team-desc"
+              rows={2}
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+            />
           </div>
           <div className="grid gap-2">
             <Label>Team lead</Label>
@@ -234,7 +253,9 @@ function TeamDialog({
                     checked={memberIds.includes(p.userId)}
                     onCheckedChange={(v) =>
                       setMemberIds((prev) =>
-                        v === true ? [...new Set([...prev, p.userId])] : prev.filter((id) => id !== p.userId),
+                        v === true
+                          ? [...new Set([...prev, p.userId])]
+                          : prev.filter((id) => id !== p.userId),
                       )
                     }
                   />

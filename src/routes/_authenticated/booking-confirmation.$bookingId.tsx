@@ -22,7 +22,8 @@ export const Route = createFileRoute("/_authenticated/booking-confirmation/$book
       { title: "Booking confirmation — Travello-Manager" },
       {
         name: "description",
-        content: "Flight and hotel booking details, travel dates, ticket link, and booking progress.",
+        content:
+          "Flight and hotel booking details, travel dates, ticket link, and booking progress.",
       },
       { property: "og:title", content: "Booking confirmation — Travello-Manager" },
       {
@@ -62,7 +63,9 @@ function BookingConfirmationPage() {
         <Card>
           <CardHeader>
             <CardTitle>Booking not found</CardTitle>
-            <CardDescription>This booking is unavailable or belongs to another agency.</CardDescription>
+            <CardDescription>
+              This booking is unavailable or belongs to another agency.
+            </CardDescription>
           </CardHeader>
           <CardContent>
             <Button asChild variant="outline">
@@ -98,7 +101,9 @@ function BookingConfirmationPage() {
                   <Plane className="size-4 text-primary" aria-hidden="true" /> Flight
                 </CardTitle>
                 <CardDescription>
-                  {b.origin && b.destination ? `${b.origin} → ${b.destination}` : "Flight itinerary"}
+                  {b.origin && b.destination
+                    ? `${b.origin} → ${b.destination}`
+                    : "Flight itinerary"}
                 </CardDescription>
               </CardHeader>
               <CardContent className="grid grid-cols-2 gap-x-4 gap-y-5">
@@ -130,7 +135,10 @@ function BookingConfirmationPage() {
                 <DateValue label="Check-in" value={b.hotel_check_in} />
                 <DateValue label="Check-out" value={b.hotel_check_out} />
                 <div className="col-span-2 flex items-start gap-2 border-t pt-4 text-sm">
-                  <CalendarDays className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                  <CalendarDays
+                    className="mt-0.5 size-4 shrink-0 text-muted-foreground"
+                    aria-hidden="true"
+                  />
                   <span className="text-muted-foreground">
                     Hotel details reflect the information recorded with this booking.
                   </span>

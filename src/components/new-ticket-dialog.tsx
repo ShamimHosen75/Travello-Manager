@@ -14,7 +14,13 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { airlineFaresQuery, airlinesQuery, matchFare } from "@/lib/airlines";
 import { clientsQuery, money, passengersQuery } from "@/lib/clients";
@@ -115,7 +121,8 @@ export function NewTicketDialog({
 
   const num = (v: string) => (v.trim() === "" ? 0 : Number(v));
   const supplierCost = num(form.supplierBaseFare) + num(form.supplierTax) + num(form.supplierFee);
-  const profit = num(form.sellingPrice) - supplierCost - num(form.discount) - num(form.directExpense);
+  const profit =
+    num(form.sellingPrice) - supplierCost - num(form.discount) - num(form.directExpense);
 
   const mutation = useMutation({
     mutationFn: async () => {
@@ -155,10 +162,12 @@ export function NewTicketDialog({
       setOpen(false);
       void queryClient.invalidateQueries({ queryKey: ["tickets"] });
     },
-    onError: (error: Error) => toast.error("Could not save the ticket", { description: error.message }),
+    onError: (error: Error) =>
+      toast.error("Could not save the ticket", { description: error.message }),
   });
 
-  const set = (key: keyof typeof empty) => (value: string) => setForm((f) => ({ ...f, [key]: value }));
+  const set = (key: keyof typeof empty) => (value: string) =>
+    setForm((f) => ({ ...f, [key]: value }));
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -171,7 +180,8 @@ export function NewTicketDialog({
         <DialogHeader>
           <DialogTitle>New ticket{clientName ? ` for ${clientName}` : ""}</DialogTitle>
           <DialogDescription>
-            Supplier cost and profit are recalculated and stored by the server from the figures below.
+            Supplier cost and profit are recalculated and stored by the server from the figures
+            below.
           </DialogDescription>
         </DialogHeader>
 
@@ -478,14 +488,14 @@ export function NewTicketDialog({
 
           {fare && (
             <p className="text-xs text-muted-foreground sm:col-span-3">
-              Filled in from the saved standard fare for {fare.origin} → {fare.destination}. You can still
-              change any figure.
+              Filled in from the saved standard fare for {fare.origin} → {fare.destination}. You can
+              still change any figure.
             </p>
           )}
 
           <div className="rounded-md bg-muted px-3 py-2 text-sm sm:col-span-3">
-            Supplier cost <span className="font-semibold">{money(supplierCost, currency)}</span> · expected
-            profit <span className="font-semibold">{money(profit, currency)}</span>{" "}
+            Supplier cost <span className="font-semibold">{money(supplierCost, currency)}</span> ·
+            expected profit <span className="font-semibold">{money(profit, currency)}</span>{" "}
             <span className="text-xs text-muted-foreground">
               (the server stores its own calculated figure)
             </span>

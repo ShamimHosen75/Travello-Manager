@@ -117,16 +117,11 @@ function BookingDetailPage() {
               </div>
               <div className="flex flex-wrap gap-2">
                 <Button asChild variant="outline">
-                  <Link
-                    to="/booking-confirmation/$bookingId"
-                    params={{ bookingId: b.id }}
-                  >
+                  <Link to="/booking-confirmation/$bookingId" params={{ bookingId: b.id }}>
                     Confirmation page
                   </Link>
                 </Button>
-                {showIssue && (
-                  <Button onClick={() => setIssuing(true)}>Issue ticket</Button>
-                )}
+                {showIssue && <Button onClick={() => setIssuing(true)}>Issue ticket</Button>}
                 {actions.map((a) => (
                   <Button key={a} variant="outline" onClick={() => setAction(a)}>
                     {BOOKING_ACTION_LABELS[a]}
@@ -156,14 +151,8 @@ function BookingDetailPage() {
                   label="Hold expires"
                   value={b.hold_deadline ? new Date(b.hold_deadline).toLocaleString() : null}
                 />
-                <Field
-                  label="Quoted total"
-                  value={money(b.quoted_fare * b.pax, currency)}
-                />
-                <Field
-                  label="Estimated cost"
-                  value={money(b.estimated_cost * b.pax, currency)}
-                />
+                <Field label="Quoted total" value={money(b.quoted_fare * b.pax, currency)} />
+                <Field label="Estimated cost" value={money(b.estimated_cost * b.pax, currency)} />
                 <Field
                   label="Ticket"
                   value={

@@ -98,9 +98,7 @@ export function NewBookingDialog({ orgId, currency, clientId }: Props) {
         ...(form.hotelName.trim() ? { hotelName: form.hotelName.trim() } : {}),
         ...(form.hotelCheckIn ? { hotelCheckIn: form.hotelCheckIn } : {}),
         ...(form.hotelCheckOut ? { hotelCheckOut: form.hotelCheckOut } : {}),
-        ...(form.holdDeadline
-          ? { holdDeadline: new Date(form.holdDeadline).toISOString() }
-          : {}),
+        ...(form.holdDeadline ? { holdDeadline: new Date(form.holdDeadline).toISOString() } : {}),
         ...(form.remarks ? { remarks: form.remarks } : {}),
       });
     },

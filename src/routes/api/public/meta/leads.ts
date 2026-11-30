@@ -61,9 +61,8 @@ export const Route = createFileRoute("/api/public/meta/leads")({
         }
 
         const payload = JSON.parse(body) as { object?: string; entry?: MetaLeadEntry[] };
-        const { recordDelivery, resolveOrgForProvider, upsertLead } = await import(
-          "@/lib/marketing.server"
-        );
+        const { recordDelivery, resolveOrgForProvider, upsertLead } =
+          await import("@/lib/marketing.server");
 
         const orgId =
           (await resolveOrgForProvider("meta_leads")) ?? (await resolveOrgForProvider("meta_ads"));

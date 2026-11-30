@@ -3,13 +3,7 @@ import type { BookingStatus } from "@/lib/bookings";
 
 export type CabinClass = "economy" | "premium_economy" | "business" | "first";
 export type TicketStatus =
-  | "booked"
-  | "issued"
-  | "reissued"
-  | "void"
-  | "cancelled"
-  | "refund_requested"
-  | "refunded";
+  "booked" | "issued" | "reissued" | "void" | "cancelled" | "refund_requested" | "refunded";
 export type TripType = "oneway" | "round" | "multicity";
 export type TicketAction = "reissue" | "void" | "cancel" | "refund_request" | "refund";
 
@@ -57,7 +51,6 @@ export type TicketDetail = {
     pax: number;
   } | null;
 };
-
 
 export type TicketTransaction = {
   id: string;
@@ -287,7 +280,9 @@ export async function ticketLifecycleAction(input: {
   return data as string;
 }
 
-export function statusVariant(status: TicketStatus): "default" | "secondary" | "outline" | "destructive" {
+export function statusVariant(
+  status: TicketStatus,
+): "default" | "secondary" | "outline" | "destructive" {
   if (status === "issued" || status === "reissued") return "secondary";
   if (status === "void" || status === "cancelled") return "destructive";
   if (status === "refunded" || status === "refund_requested") return "outline";

@@ -11,14 +11,7 @@ export type VisaStatus =
   | "refunded";
 
 export type VisaTxnType =
-  | "create"
-  | "submit"
-  | "process"
-  | "approve"
-  | "reject"
-  | "deliver"
-  | "cancel"
-  | "refund";
+  "create" | "submit" | "process" | "approve" | "reject" | "deliver" | "cancel" | "refund";
 
 export type VisaAction = Exclude<VisaTxnType, "create">;
 

@@ -13,9 +13,15 @@ export const Route = createFileRoute("/_authenticated/onboarding")({
   head: () => ({
     meta: [
       { title: "Create your agency — Travello-Manager" },
-      { name: "description", content: "Name your travel agency and we'll set up roles, ledgers and books." },
+      {
+        name: "description",
+        content: "Name your travel agency and we'll set up roles, ledgers and books.",
+      },
       { property: "og:title", content: "Create your agency — Travello-Manager" },
-      { property: "og:description", content: "Set up your agency workspace with roles and a full chart of accounts." },
+      {
+        property: "og:description",
+        content: "Set up your agency workspace with roles and a full chart of accounts.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -63,8 +69,8 @@ function Onboarding() {
         <CardHeader>
           <CardTitle>Create your agency</CardTitle>
           <CardDescription>
-            We'll create your company, an owner role with full access, the eight standard staff roles and a
-            complete chart of accounts.
+            We'll create your company, an owner role with full access, the eight standard staff
+            roles and a complete chart of accounts.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -81,7 +87,12 @@ function Onboarding() {
             </div>
             <div className="space-y-2">
               <Label htmlFor="fullName">Your name</Label>
-              <Input id="fullName" value={fullName} onChange={(e) => setFullName(e.target.value)} required />
+              <Input
+                id="fullName"
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                required
+              />
             </div>
             <Button type="submit" className="w-full" disabled={busy || isLoading}>
               Create agency

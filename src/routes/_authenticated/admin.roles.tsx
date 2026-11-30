@@ -26,7 +26,14 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { can, membershipQuery } from "@/lib/org";
@@ -139,14 +146,20 @@ function PermissionMatrix({
 }: {
   orgId: string | undefined;
   canManage: boolean;
-  roles: { id: string; name: string; is_system: boolean; role_permissions: { permission_code: string }[] | null }[];
+  roles: {
+    id: string;
+    name: string;
+    is_system: boolean;
+    role_permissions: { permission_code: string }[] | null;
+  }[];
   permissions: { code: string; category: string; description: string | null }[];
   loading: boolean;
 }) {
   const queryClient = useQueryClient();
 
   const mutation = useMutation({
-    mutationFn: (v: { roleId: string; codes: string[] }) => setRolePermissions(orgId!, v.roleId, v.codes),
+    mutationFn: (v: { roleId: string; codes: string[] }) =>
+      setRolePermissions(orgId!, v.roleId, v.codes),
     onSuccess: () => {
       toast.success("Permissions saved");
       void queryClient.invalidateQueries({ queryKey: ["admin-roles"] });
@@ -178,8 +191,8 @@ function PermissionMatrix({
       <CardHeader>
         <CardTitle>Permission matrix</CardTitle>
         <CardDescription>
-          Standard roles are fixed. Tick or untick a permission on a custom role to change it — the change is
-          enforced by the database, not just this screen.
+          Standard roles are fixed. Tick or untick a permission on a custom role to change it — the
+          change is enforced by the database, not just this screen.
         </CardDescription>
       </CardHeader>
       <CardContent className="overflow-x-auto">
@@ -190,7 +203,9 @@ function PermissionMatrix({
               {roles.map((r) => (
                 <TableHead key={r.id} className="whitespace-nowrap text-center">
                   {r.name}
-                  {r.is_system && <span className="ml-1 text-xs text-muted-foreground">(fixed)</span>}
+                  {r.is_system && (
+                    <span className="ml-1 text-xs text-muted-foreground">(fixed)</span>
+                  )}
                 </TableHead>
               ))}
             </TableRow>
@@ -210,7 +225,9 @@ function PermissionMatrix({
                       <span className="ml-2 text-xs text-muted-foreground">{p.code}</span>
                     </TableCell>
                     {roles.map((r) => {
-                      const granted = (r.role_permissions ?? []).some((rp) => rp.permission_code === p.code);
+                      const granted = (r.role_permissions ?? []).some(
+                        (rp) => rp.permission_code === p.code,
+                      );
                       const editable = canManage && !r.is_system;
                       return (
                         <TableCell key={r.id} className="text-center">
@@ -233,7 +250,15 @@ function PermissionMatrix({
   );
 }
 
-function NewRoleDialog({ orgId, open, onClose }: { orgId: string; open: boolean; onClose: () => void }) {
+function NewRoleDialog({
+  orgId,
+  open,
+  onClose,
+}: {
+  orgId: string;
+  open: boolean;
+  onClose: () => void;
+}) {
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [copyFrom, setCopyFrom] = useState("none");
@@ -264,7 +289,9 @@ function NewRoleDialog({ orgId, open, onClose }: { orgId: string; open: boolean;
       <DialogContent>
         <DialogHeader>
           <DialogTitle>New role</DialogTitle>
-          <DialogDescription>Start from scratch or copy the permissions of an existing role.</DialogDescription>
+          <DialogDescription>
+            Start from scratch or copy the permissions of an existing role.
+          </DialogDescription>
         </DialogHeader>
         <div className="grid gap-4">
           <div className="grid gap-2">
@@ -273,7 +300,12 @@ function NewRoleDialog({ orgId, open, onClose }: { orgId: string; open: boolean;
           </div>
           <div className="grid gap-2">
             <Label htmlFor="role-desc">Description</Label>
-            <Textarea id="role-desc" rows={2} value={description} onChange={(e) => setDescription(e.target.value)} />
+            <Textarea
+              id="role-desc"
+              rows={2}
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+            />
           </div>
           <div className="grid gap-2">
             <Label>Copy permissions from</Label>

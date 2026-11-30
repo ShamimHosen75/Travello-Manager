@@ -7,7 +7,14 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { can, membershipQuery } from "@/lib/org";
 import { auditLogsQuery, membersQuery } from "@/lib/admin";
 
@@ -15,7 +22,10 @@ export const Route = createFileRoute("/_authenticated/admin/audit")({
   head: () => ({
     meta: [
       { title: "Audit Logs — Travello-Manager" },
-      { name: "description", content: "Every recorded action in your agency workspace, with who and when." },
+      {
+        name: "description",
+        content: "Every recorded action in your agency workspace, with who and when.",
+      },
       { property: "og:title", content: "Audit Logs — Travello-Manager" },
       { property: "og:description", content: "A dated trail of workspace actions." },
       { property: "og:type", content: "website" },
@@ -66,11 +76,21 @@ function AuditLogsPage() {
                 </div>
                 <div className="grid gap-1">
                   <Label htmlFor="al-from">From</Label>
-                  <Input id="al-from" type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
+                  <Input
+                    id="al-from"
+                    type="date"
+                    value={from}
+                    onChange={(e) => setFrom(e.target.value)}
+                  />
                 </div>
                 <div className="grid gap-1">
                   <Label htmlFor="al-to">To</Label>
-                  <Input id="al-to" type="date" value={to} onChange={(e) => setTo(e.target.value)} />
+                  <Input
+                    id="al-to"
+                    type="date"
+                    value={to}
+                    onChange={(e) => setTo(e.target.value)}
+                  />
                 </div>
               </div>
 
@@ -97,7 +117,9 @@ function AuditLogsPage() {
                           <TableCell>
                             <Badge variant="outline">{row.action}</Badge>
                           </TableCell>
-                          <TableCell className="text-muted-foreground">{row.entity_type ?? "—"}</TableCell>
+                          <TableCell className="text-muted-foreground">
+                            {row.entity_type ?? "—"}
+                          </TableCell>
                         </TableRow>
                       ))}
                     </TableBody>

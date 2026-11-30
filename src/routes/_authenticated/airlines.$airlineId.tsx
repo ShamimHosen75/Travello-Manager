@@ -8,7 +8,14 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { airlineFaresQuery, airlineQuery } from "@/lib/airlines";
 import { money } from "@/lib/clients";
 import { can, membershipQuery } from "@/lib/org";
@@ -54,7 +61,9 @@ function AirlineDetailPage() {
   const airline = useQuery(airlineQuery(orgId, airlineId));
   const fares = useQuery(airlineFaresQuery(orgId, airlineId));
   const tickets = useQuery(ticketListQuery(orgId, { search: "", status: "all" }));
-  const airlineTickets = (tickets.data ?? []).filter((t) => t.airline_id === airlineId).slice(0, 25);
+  const airlineTickets = (tickets.data ?? [])
+    .filter((t) => t.airline_id === airlineId)
+    .slice(0, 25);
 
   const a = airline.data;
 
@@ -80,7 +89,9 @@ function AirlineDetailPage() {
             <CardHeader className="gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <CardTitle>{a.name}</CardTitle>
-                <CardDescription className="font-mono text-xs">{a.iata_code ?? "no code"}</CardDescription>
+                <CardDescription className="font-mono text-xs">
+                  {a.iata_code ?? "no code"}
+                </CardDescription>
               </div>
               <Badge variant={a.is_active ? "secondary" : "outline"}>
                 {a.is_active ? "active" : "inactive"}
@@ -100,8 +111,8 @@ function AirlineDetailPage() {
               <div>
                 <CardTitle>Standard fares</CardTitle>
                 <CardDescription>
-                  These prices fill in automatically when someone books this airline on the same route and
-                  class.
+                  These prices fill in automatically when someone books this airline on the same
+                  route and class.
                 </CardDescription>
               </div>
               {canManage && (
@@ -203,7 +214,9 @@ function AirlineDetailPage() {
                           <TableCell className="hidden md:table-cell font-mono text-xs">
                             {t.origin ?? "—"} → {t.destination ?? "—"}
                           </TableCell>
-                          <TableCell className="hidden md:table-cell text-sm">{t.issue_date}</TableCell>
+                          <TableCell className="hidden md:table-cell text-sm">
+                            {t.issue_date}
+                          </TableCell>
                           <TableCell className="text-right font-mono text-xs">
                             {money(t.selling_price, currency)}
                           </TableCell>

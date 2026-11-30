@@ -120,7 +120,10 @@ function PackageDetail() {
             </CardHeader>
             <CardContent className="grid gap-2 text-sm">
               <Row label="Booked on" value={p.booking_date} />
-              <Row label="Travel" value={`${p.start_date ?? "—"}${p.end_date ? ` → ${p.end_date}` : ""}`} />
+              <Row
+                label="Travel"
+                value={`${p.start_date ?? "—"}${p.end_date ? ` → ${p.end_date}` : ""}`}
+              />
               <Row label="Package type" value={p.package_type ?? "—"} />
               <Row label="Lead traveller" value={p.passengers?.full_name ?? "—"} />
               <Row label="Supplier" value={p.suppliers?.name ?? "—"} />
@@ -177,7 +180,9 @@ function PackageDetail() {
                 <TableBody>
                   {(history.data ?? []).map((t) => (
                     <TableRow key={t.id}>
-                      <TableCell className="font-medium">{PACKAGE_TXN_LABELS[t.txn_type]}</TableCell>
+                      <TableCell className="font-medium">
+                        {PACKAGE_TXN_LABELS[t.txn_type]}
+                      </TableCell>
                       <TableCell>{t.txn_date}</TableCell>
                       <TableCell>
                         {t.from_status ? PACKAGE_STATUS_LABELS[t.from_status] : "—"}

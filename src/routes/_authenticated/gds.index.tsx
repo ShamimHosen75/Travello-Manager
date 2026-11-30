@@ -5,13 +5,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { AppShell } from "@/components/app-shell";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -342,7 +336,9 @@ function GdsFeedPage() {
                             <TableCell className="capitalize">
                               {(o.cabin ?? "").toLowerCase().replace("_", " ") || "—"}
                             </TableCell>
-                            <TableCell className="text-right">{money(o.base, o.currency)}</TableCell>
+                            <TableCell className="text-right">
+                              {money(o.base, o.currency)}
+                            </TableCell>
                             <TableCell className="text-right">
                               {money(o.taxes, o.currency)}
                             </TableCell>
@@ -351,7 +347,9 @@ function GdsFeedPage() {
                             </TableCell>
                             <TableCell>
                               {o.seatsAvailable != null ? (
-                                <Badge variant={o.seatsAvailable <= 3 ? "destructive" : "secondary"}>
+                                <Badge
+                                  variant={o.seatsAvailable <= 3 ? "destructive" : "secondary"}
+                                >
                                   {o.seatsAvailable} left
                                 </Badge>
                               ) : (
@@ -419,7 +417,9 @@ function GdsFeedPage() {
                       type="date"
                       min={hotelForm.checkInDate}
                       value={hotelForm.checkOutDate}
-                      onChange={(e) => setHotelForm((f) => ({ ...f, checkOutDate: e.target.value }))}
+                      onChange={(e) =>
+                        setHotelForm((f) => ({ ...f, checkOutDate: e.target.value }))
+                      }
                     />
                   </div>
                   <div className="space-y-1">

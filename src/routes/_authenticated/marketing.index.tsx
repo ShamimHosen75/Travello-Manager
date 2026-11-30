@@ -27,7 +27,9 @@ export const Route = createFileRoute("/_authenticated/marketing/")({
   component: SocialOverviewPage,
 });
 
-const SOURCE_LINKS: Partial<Record<LeadSource, "/marketing/whatsapp" | "/marketing/meta-leads" | "/marketing/meta-ads">> = {
+const SOURCE_LINKS: Partial<
+  Record<LeadSource, "/marketing/whatsapp" | "/marketing/meta-leads" | "/marketing/meta-ads">
+> = {
   whatsapp: "/marketing/whatsapp",
   meta_leads: "/marketing/meta-leads",
   meta_ads: "/marketing/meta-ads",

@@ -7,7 +7,14 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { money } from "@/lib/clients";
 import { can, membershipQuery } from "@/lib/org";
 import {
@@ -28,7 +35,8 @@ export const Route = createFileRoute("/_authenticated/visa/$applicationId")({
       { title: "Visa application — Travello-Manager" },
       {
         name: "description",
-        content: "Visa application details, fees and the full history of every step taken on the file.",
+        content:
+          "Visa application details, fees and the full history of every step taken on the file.",
       },
       { property: "og:title", content: "Visa application — Travello-Manager" },
       {
@@ -63,7 +71,9 @@ function VisaDetailPage() {
   const [action, setAction] = useState<VisaAction | null>(null);
 
   const v = application.data;
-  const actions = v ? allowedVisaActions(v.status).filter((a) => can(membership, visaPermission(a))) : [];
+  const actions = v
+    ? allowedVisaActions(v.status).filter((a) => can(membership, visaPermission(a)))
+    : [];
 
   return (
     <AppShell title={v ? `Visa ${v.application_no}` : "Visa application"}>
@@ -90,7 +100,9 @@ function VisaDetailPage() {
               <div>
                 <CardTitle className="flex items-center gap-2">
                   <span className="font-mono text-base">{v.application_no}</span>
-                  <Badge variant={visaStatusVariant(v.status)}>{VISA_STATUS_LABELS[v.status]}</Badge>
+                  <Badge variant={visaStatusVariant(v.status)}>
+                    {VISA_STATUS_LABELS[v.status]}
+                  </Badge>
                 </CardTitle>
                 <CardDescription>
                   {v.country}
@@ -154,11 +166,22 @@ function VisaDetailPage() {
                 <Field label="Embassy fee" value={money(v.embassy_fee, v.currency || currency)} />
                 <Field label="Supplier fee" value={money(v.supplier_fee, v.currency || currency)} />
                 <Field label="Total cost" value={money(v.supplier_cost, v.currency || currency)} />
-                <Field label="Service charge" value={money(v.service_charge, v.currency || currency)} />
+                <Field
+                  label="Service charge"
+                  value={money(v.service_charge, v.currency || currency)}
+                />
                 <Field label="Discount" value={money(v.discount, v.currency || currency)} />
-                <Field label="Direct expense" value={money(v.direct_expense, v.currency || currency)} />
-                <Field label="Selling price" value={money(v.selling_price, v.currency || currency)} />
-                {showProfit && <Field label="Profit" value={money(v.profit, v.currency || currency)} />}
+                <Field
+                  label="Direct expense"
+                  value={money(v.direct_expense, v.currency || currency)}
+                />
+                <Field
+                  label="Selling price"
+                  value={money(v.selling_price, v.currency || currency)}
+                />
+                {showProfit && (
+                  <Field label="Profit" value={money(v.profit, v.currency || currency)} />
+                )}
               </dl>
             </CardContent>
           </Card>
@@ -193,7 +216,9 @@ function VisaDetailPage() {
                       {history.data!.map((t) => (
                         <TableRow key={t.id}>
                           <TableCell className="text-sm">{VISA_TXN_LABELS[t.txn_type]}</TableCell>
-                          <TableCell className="text-sm text-muted-foreground">{t.txn_date}</TableCell>
+                          <TableCell className="text-sm text-muted-foreground">
+                            {t.txn_date}
+                          </TableCell>
                           <TableCell className="hidden md:table-cell text-xs text-muted-foreground">
                             {t.from_status ? `${VISA_STATUS_LABELS[t.from_status]} → ` : ""}
                             {VISA_STATUS_LABELS[t.to_status]}

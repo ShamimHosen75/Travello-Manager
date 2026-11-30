@@ -113,10 +113,7 @@ function JournalPage() {
               </div>
               <div className="grid gap-1">
                 <Label className="text-xs">Status</Label>
-                <Select
-                  value={status}
-                  onValueChange={(v) => setStatus(v as JournalStatus | "all")}
-                >
+                <Select value={status} onValueChange={(v) => setStatus(v as JournalStatus | "all")}>
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
@@ -180,9 +177,7 @@ function JournalPage() {
                         {sourceLabel(e.source_type)}
                       </TableCell>
                       <TableCell className="max-w-72 truncate">{e.memo ?? "—"}</TableCell>
-                      <TableCell className="text-right">
-                        {money(entryTotal(e), currency)}
-                      </TableCell>
+                      <TableCell className="text-right">{money(entryTotal(e), currency)}</TableCell>
                       <TableCell>
                         <Badge variant={e.status === "reversed" ? "outline" : "secondary"}>
                           {JOURNAL_STATUS_LABELS[e.status]}

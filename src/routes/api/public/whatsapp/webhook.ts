@@ -37,9 +37,8 @@ export const Route = createFileRoute("/api/public/whatsapp/webhook")({
           throw error;
         }
 
-        const { recordDelivery, resolveOrgForProvider, upsertLead } = await import(
-          "@/lib/marketing.server"
-        );
+        const { recordDelivery, resolveOrgForProvider, upsertLead } =
+          await import("@/lib/marketing.server");
 
         const deliveryId = request.headers.get("X-Lovable-Delivery");
         const event = request.headers.get("X-Lovable-Event");

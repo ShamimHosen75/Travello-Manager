@@ -1,13 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { CabinClass, TripType } from "@/lib/tickets";
 
-export type BookingStatus =
-  | "inquiry"
-  | "held"
-  | "confirmed"
-  | "ticketed"
-  | "expired"
-  | "cancelled";
+export type BookingStatus = "inquiry" | "held" | "confirmed" | "ticketed" | "expired" | "cancelled";
 export type BookingTxnType = "create" | "hold" | "confirm" | "ticket" | "expire" | "cancel";
 export type BookingAction = "hold" | "confirm" | "expire" | "cancel";
 

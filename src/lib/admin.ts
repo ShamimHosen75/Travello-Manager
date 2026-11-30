@@ -11,7 +11,12 @@ export type MemberRow = {
   created_at: string;
   roles: { id: string; name: string; slug: string; is_system: boolean } | null;
   branches: { id: string; name: string } | null;
-  profiles: { id: string; full_name: string | null; email: string | null; phone: string | null } | null;
+  profiles: {
+    id: string;
+    full_name: string | null;
+    email: string | null;
+    phone: string | null;
+  } | null;
 };
 
 export function membersQuery(orgId: string | undefined) {
@@ -33,7 +38,10 @@ export function membersQuery(orgId: string | undefined) {
       const { data: profiles, error: profileError } = await supabase
         .from("profiles")
         .select("id, full_name, email, phone")
-        .in("id", rows.map((r) => r.user_id));
+        .in(
+          "id",
+          rows.map((r) => r.user_id),
+        );
       if (profileError) throw profileError;
 
       const byId = new Map((profiles ?? []).map((p) => [p.id, p]));
@@ -175,7 +183,9 @@ export function teamsQuery(orgId: string | undefined) {
     queryFn: async (): Promise<TeamRow[]> => {
       const { data, error } = await supabase
         .from("teams")
-        .select("id, name, description, lead_user_id, branch_id, is_active, created_at, team_members(user_id)")
+        .select(
+          "id, name, description, lead_user_id, branch_id, is_active, created_at, team_members(user_id)",
+        )
         .eq("organization_id", orgId!)
         .order("name");
       if (error) throw error;
@@ -494,7 +504,13 @@ export function auditLogsQuery(
   filters: { search?: string; from?: string; to?: string } = {},
 ) {
   return {
-    queryKey: ["admin-audit", orgId, filters.search ?? "", filters.from ?? "", filters.to ?? ""] as const,
+    queryKey: [
+      "admin-audit",
+      orgId,
+      filters.search ?? "",
+      filters.from ?? "",
+      filters.to ?? "",
+    ] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<AuditLogRow[]> => {
       let q = supabase
@@ -503,7 +519,8 @@ export function auditLogsQuery(
         .eq("organization_id", orgId!)
         .order("created_at", { ascending: false })
         .limit(300);
-      if (filters.search) q = q.or(`action.ilike.%${filters.search}%,entity_type.ilike.%${filters.search}%`);
+      if (filters.search)
+        q = q.or(`action.ilike.%${filters.search}%,entity_type.ilike.%${filters.search}%`);
       if (filters.from) q = q.gte("created_at", filters.from);
       if (filters.to) q = q.lte("created_at", `${filters.to}T23:59:59`);
       const { data, error } = await q;

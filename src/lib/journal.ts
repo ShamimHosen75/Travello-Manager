@@ -92,7 +92,13 @@ export function journalEntriesQuery(
   filters: { from?: string; to?: string; status?: JournalStatus | "all" } = {},
 ) {
   return {
-    queryKey: ["journal-entries", orgId, filters.from ?? "", filters.to ?? "", filters.status ?? "all"] as const,
+    queryKey: [
+      "journal-entries",
+      orgId,
+      filters.from ?? "",
+      filters.to ?? "",
+      filters.status ?? "all",
+    ] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<JournalEntryRow[]> => {
       let query = supabase

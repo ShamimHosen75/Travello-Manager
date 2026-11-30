@@ -34,7 +34,8 @@ export async function recordDelivery(input: {
     organization_id: input.organizationId,
   });
   if (error) {
-    if (error.code === "23505" || error.code === "23305" || error.code === "23000") return "duplicate";
+    if (error.code === "23505" || error.code === "23305" || error.code === "23000")
+      return "duplicate";
     if (error.message.includes("duplicate key")) return "duplicate";
     throw error;
   }

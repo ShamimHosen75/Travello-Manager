@@ -110,8 +110,7 @@ function Dashboard() {
                     <Change value={percentChange(k.sales, k.sales_prev)} />
                     <p className="text-xs text-muted-foreground">
                       Tickets {money(k.ticket_sales, currency)} · visa{" "}
-                      {money(k.visa_sales, currency)} · packages{" "}
-                      {money(k.package_sales, currency)}
+                      {money(k.visa_sales, currency)} · packages {money(k.package_sales, currency)}
                     </p>
                   </CardContent>
                 </Card>
@@ -211,9 +210,7 @@ function Dashboard() {
                     <CardTitle className="text-2xl">{k.packages_live}</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-xs text-muted-foreground">
-                      Draft, confirmed or travelling
-                    </p>
+                    <p className="text-xs text-muted-foreground">Draft, confirmed or travelling</p>
                   </CardContent>
                 </Card>
               </div>
