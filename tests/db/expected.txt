@@ -1,0 +1,10 @@
+isolation: B sees A clients = 0
+probe: B learns A has client.create = false
+own: A has client.create = true
+direct update clients rows = 0
+forged audit rows = 0
+direct client rows = 0
+rpc create_client ok = true
+rpc create_ticket_quick ok = true
+direct update tickets rows = 0
+forged ticket txn rows = 0
