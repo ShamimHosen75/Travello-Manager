@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Plane } from "lucide-react";
+import { BrandLogo } from "@/components/brand";
 
 /** True while the app runs against the Lovable Cloud managed Supabase project. */
 function usesLovableCloud(): boolean {
@@ -116,7 +116,7 @@ function AuthPage() {
     <main className="flex min-h-screen items-center justify-center bg-muted/40 px-4 py-12">
       <div className="w-full max-w-md">
         <Link to="/" className="mb-6 flex items-center justify-center gap-2 text-foreground">
-          <Plane className="h-5 w-5 text-primary" />
+          <BrandLogo className="size-10" />
           <span className="text-lg font-semibold tracking-tight">Travello-Manager</span>
         </Link>
         <Card>

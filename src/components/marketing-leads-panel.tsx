@@ -19,7 +19,7 @@ export function MarketingLeadsPanel({ orgId }: { orgId: string }) {
 
   return (
     <div className="grid gap-4 lg:grid-cols-3">
-      <Card>
+      <Card className="rounded-2xl">
         <CardHeader className="pb-2">
           <CardDescription>New leads waiting</CardDescription>
           <CardTitle className="text-2xl">{newCount}</CardTitle>
@@ -35,7 +35,7 @@ export function MarketingLeadsPanel({ orgId }: { orgId: string }) {
         </CardContent>
       </Card>
 
-      <Card className="lg:col-span-2">
+      <Card className="rounded-2xl lg:col-span-2">
         <CardHeader className="pb-2">
           <CardTitle className="text-base">Latest enquiries</CardTitle>
           <CardDescription>

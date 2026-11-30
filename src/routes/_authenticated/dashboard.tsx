@@ -1,9 +1,27 @@
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import {
+  BookUser,
+  CalendarCheck,
+  FileClock,
+  FilePen,
+  HandCoins,
+  Hourglass,
+  Landmark,
+  Package,
+  PiggyBank,
+  PlaneTakeoff,
+  ReceiptText,
+  Stamp,
+  Ticket,
+  TrendingUp,
+  Truck,
+} from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { DashboardCharts } from "@/components/dashboard-charts";
+import { ChangePill, HeroStat, SectionLabel, StatCard } from "@/components/dashboard-stats";
+import { Button } from "@/components/ui/button";
 import { MarketingLeadsPanel } from "@/components/marketing-leads-panel";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -31,20 +49,6 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
   component: Dashboard,
 });
 
-function Change({ value }: { value: number | null }) {
-  if (value === null) {
-    return <p className="text-xs text-muted-foreground">No figures for last month</p>;
-  }
-  const up = value >= 0;
-  const Icon = up ? ArrowUpRight : ArrowDownRight;
-  return (
-    <p className={`flex items-center gap-1 text-xs ${up ? "text-primary" : "text-destructive"}`}>
-      <Icon className="h-3 w-3" aria-hidden="true" />
-      {Math.abs(value).toFixed(1)}% vs last month
-    </p>
-  );
-}
-
 function Dashboard() {
   const navigate = useNavigate();
   const { data: membership, isLoading } = useQuery(membershipQuery);
@@ -68,16 +72,12 @@ function Dashboard() {
           ))}
         </div>
       ) : (
-        <div className="space-y-6">
-          <div>
-            <h2 className="text-xl font-semibold tracking-tight">
-              Welcome to {membership?.organization.name}
-            </h2>
-            <p className="text-sm text-muted-foreground">
-              Signed in as {membership?.role.name} with {membership?.permissions.length ?? 0}{" "}
-              permissions.
-            </p>
-          </div>
+        <div className="space-y-8">
+          <WelcomeBanner
+            name={membership?.organization.name ?? ""}
+            role={membership?.role.name ?? ""}
+            permissions={membership?.permissions.length ?? 0}
+          />
 
           {!canReport ? (
             <Card>
@@ -89,9 +89,9 @@ function Dashboard() {
               </CardHeader>
             </Card>
           ) : kpis.isLoading ? (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
               {[0, 1, 2, 3].map((i) => (
-                <Skeleton key={i} className="h-28 w-full" />
+                <Skeleton key={i} className="h-36 w-full rounded-2xl" />
               ))}
             </div>
           ) : kpis.error ? (
@@ -100,174 +100,152 @@ function Dashboard() {
             </p>
           ) : k ? (
             <>
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <Card>
-                  <CardHeader className="pb-2">
-                    <CardDescription>Sales this month</CardDescription>
-                    <CardTitle className="text-2xl">{money(k.sales, currency)}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-1">
-                    <Change value={percentChange(k.sales, k.sales_prev)} />
-                    <p className="text-xs text-muted-foreground">
+              <section className="space-y-3">
+                <SectionLabel>This month</SectionLabel>
+                <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                  <HeroStat
+                    tone="blue"
+                    icon={TrendingUp}
+                    label="Sales this month"
+                    value={money(k.sales, currency)}
+                  >
+                    <ChangePill value={percentChange(k.sales, k.sales_prev)} />
+                    <p>
                       Tickets {money(k.ticket_sales, currency)} · visa{" "}
                       {money(k.visa_sales, currency)} · packages {money(k.package_sales, currency)}
                     </p>
-                  </CardContent>
-                </Card>
+                  </HeroStat>
 
-                {k.show_profit && (
-                  <Card>
-                    <CardHeader className="pb-2">
-                      <CardDescription>Profit this month</CardDescription>
-                      <CardTitle className="text-2xl">{money(k.profit ?? 0, currency)}</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <Change value={percentChange(k.profit ?? 0, k.profit_prev ?? 0)} />
-                    </CardContent>
-                  </Card>
-                )}
+                  {k.show_profit && (
+                    <HeroStat
+                      tone="cyan"
+                      icon={PiggyBank}
+                      label="Profit this month"
+                      value={money(k.profit ?? 0, currency)}
+                    >
+                      <ChangePill value={percentChange(k.profit ?? 0, k.profit_prev ?? 0)} />
+                    </HeroStat>
+                  )}
 
-                <Card>
-                  <CardHeader className="pb-2">
-                    <CardDescription>Client dues</CardDescription>
-                    <CardTitle className="text-2xl">
-                      {money(k.client_receivable, currency)}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-xs text-muted-foreground">
+                  <HeroStat
+                    tone="purple"
+                    icon={HandCoins}
+                    label="Client dues"
+                    value={money(k.client_receivable, currency)}
+                  >
+                    <p>
                       Outstanding from posted entries ·{" "}
-                      <Link to="/clients/ledger" className="underline">
-                        Client ledger
-                      </Link>
+                      <Link to="/clients/ledger">Client ledger</Link>
                     </p>
-                  </CardContent>
-                </Card>
+                  </HeroStat>
 
-                <Card>
-                  <CardHeader className="pb-2">
-                    <CardDescription>Supplier payable</CardDescription>
-                    <CardTitle className="text-2xl">
-                      {money(k.supplier_payable, currency)}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-xs text-muted-foreground">
+                  <HeroStat
+                    tone="orange"
+                    icon={Truck}
+                    label="Supplier payable"
+                    value={money(k.supplier_payable, currency)}
+                  >
+                    <p>
                       Unpaid posted supplier bills ·{" "}
-                      <Link to="/suppliers/ledger" className="underline">
-                        Supplier ledger
-                      </Link>
+                      <Link to="/suppliers/ledger">Supplier ledger</Link>
                     </p>
-                  </CardContent>
-                </Card>
+                  </HeroStat>
+                </div>
+              </section>
 
-                <Card>
-                  <CardHeader className="pb-2">
-                    <CardDescription>Cash, bank &amp; mobile</CardDescription>
-                    <CardTitle className="text-2xl">{money(k.cash_and_bank, currency)}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-xs text-muted-foreground">Balance from posted entries</p>
-                  </CardContent>
-                </Card>
-              </div>
+              <section className="space-y-3">
+                <SectionLabel>Money</SectionLabel>
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+                  <StatCard
+                    tone="blue"
+                    icon={Landmark}
+                    label="Cash, bank & mobile"
+                    value={money(k.cash_and_bank, currency)}
+                  >
+                    Balance from posted entries
+                  </StatCard>
+                  <StatCard
+                    tone="orange"
+                    icon={ReceiptText}
+                    label="Unpaid invoices"
+                    value={money(k.invoices_outstanding, currency)}
+                  >
+                    {money(k.invoices_overdue, currency)} past its due date
+                  </StatCard>
+                  <StatCard
+                    tone="purple"
+                    icon={FilePen}
+                    label="Draft invoices"
+                    value={k.invoices_draft}
+                  >
+                    Waiting to be posted
+                  </StatCard>
+                  <StatCard
+                    tone="cyan"
+                    icon={FileClock}
+                    label="Sales not yet invoiced"
+                    value={k.uninvoiced_sales}
+                  >
+                    Tickets, visas and packages
+                  </StatCard>
+                  <StatCard
+                    tone="blue"
+                    icon={Package}
+                    label="Live package bookings"
+                    value={k.packages_live}
+                  >
+                    Draft, confirmed or travelling
+                  </StatCard>
+                </div>
+              </section>
 
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <Card>
-                  <CardHeader className="pb-2">
-                    <CardDescription>Unpaid invoices</CardDescription>
-                    <CardTitle className="text-2xl">
-                      {money(k.invoices_outstanding, currency)}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-xs text-muted-foreground">
-                      {money(k.invoices_overdue, currency)} past its due date
-                    </p>
-                  </CardContent>
-                </Card>
-                <Card>
-                  <CardHeader className="pb-2">
-                    <CardDescription>Draft invoices</CardDescription>
-                    <CardTitle className="text-2xl">{k.invoices_draft}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-xs text-muted-foreground">Waiting to be posted</p>
-                  </CardContent>
-                </Card>
-                <Card>
-                  <CardHeader className="pb-2">
-                    <CardDescription>Sales not yet invoiced</CardDescription>
-                    <CardTitle className="text-2xl">{k.uninvoiced_sales}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-xs text-muted-foreground">Tickets, visas and packages</p>
-                  </CardContent>
-                </Card>
-                <Card>
-                  <CardHeader className="pb-2">
-                    <CardDescription>Live package bookings</CardDescription>
-                    <CardTitle className="text-2xl">{k.packages_live}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-xs text-muted-foreground">Draft, confirmed or travelling</p>
-                  </CardContent>
-                </Card>
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-5">
-                <Card>
-                  <CardHeader className="pb-2">
-                    <CardDescription>Open bookings</CardDescription>
-                    <CardTitle className="text-2xl">{k.bookings_open}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-xs text-muted-foreground">
-                      <Link to="/bookings" className="hover:underline">
-                        {money(k.bookings_value, currency)} quoted
-                      </Link>
-                    </p>
-                  </CardContent>
-                </Card>
-                <Card>
-                  <CardHeader className="pb-2">
-                    <CardDescription>Holds expiring soon</CardDescription>
-                    <CardTitle className="text-2xl">{k.bookings_expiring}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-xs text-muted-foreground">Within the next three days</p>
-                  </CardContent>
-                </Card>
-                <Card>
-                  <CardHeader className="pb-2">
-                    <CardDescription>Visa applications in progress</CardDescription>
-                    <CardTitle className="text-2xl">{k.visa_pipeline}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-xs text-muted-foreground">
-                      Draft, submitted or awaiting a decision
-                    </p>
-                  </CardContent>
-                </Card>
-                <Card>
-                  <CardHeader className="pb-2">
-                    <CardDescription>Passports expiring soon</CardDescription>
-                    <CardTitle className="text-2xl">{k.passports_expiring}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-xs text-muted-foreground">Within the next six months</p>
-                  </CardContent>
-                </Card>
-                <Card>
-                  <CardHeader className="pb-2">
-                    <CardDescription>Travelling in 14 days</CardDescription>
-                    <CardTitle className="text-2xl">{k.upcoming_travel}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-xs text-muted-foreground">Live tickets with a travel date</p>
-                  </CardContent>
-                </Card>
-              </div>
+              <section className="space-y-3">
+                <SectionLabel>Operations</SectionLabel>
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+                  <StatCard
+                    tone="blue"
+                    icon={CalendarCheck}
+                    label="Open bookings"
+                    value={k.bookings_open}
+                  >
+                    <Link to="/bookings" className="hover:text-foreground hover:underline">
+                      {money(k.bookings_value, currency)} quoted
+                    </Link>
+                  </StatCard>
+                  <StatCard
+                    tone="orange"
+                    icon={Hourglass}
+                    label="Holds expiring soon"
+                    value={k.bookings_expiring}
+                  >
+                    Within the next three days
+                  </StatCard>
+                  <StatCard
+                    tone="purple"
+                    icon={Stamp}
+                    label="Visa applications in progress"
+                    value={k.visa_pipeline}
+                  >
+                    Draft, submitted or awaiting a decision
+                  </StatCard>
+                  <StatCard
+                    tone="orange"
+                    icon={BookUser}
+                    label="Passports expiring soon"
+                    value={k.passports_expiring}
+                  >
+                    Within the next six months
+                  </StatCard>
+                  <StatCard
+                    tone="cyan"
+                    icon={PlaneTakeoff}
+                    label="Travelling in 14 days"
+                    value={k.upcoming_travel}
+                  >
+                    Live tickets with a travel date
+                  </StatCard>
+                </div>
+              </section>
 
               {orgId && <MarketingLeadsPanel orgId={orgId} />}
 
@@ -277,5 +255,70 @@ function Dashboard() {
         </div>
       )}
     </AppShell>
+  );
+}
+
+function greeting(hour: number) {
+  if (hour < 12) return "Good morning";
+  if (hour < 17) return "Good afternoon";
+  return "Good evening";
+}
+
+function WelcomeBanner({
+  name,
+  role,
+  permissions,
+}: {
+  name: string;
+  role: string;
+  permissions: number;
+}) {
+  const now = new Date();
+  const today = now.toLocaleDateString("en-GB", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+  return (
+    <div className="dashboard-banner relative overflow-hidden rounded-2xl border p-5 shadow-sm sm:p-6">
+      <div
+        aria-hidden
+        className="absolute -top-20 -right-16 size-64 rounded-full border-[28px] border-primary/5"
+      />
+      <div className="relative flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div>
+          <p className="text-sm font-medium text-primary">
+            {greeting(now.getHours())} · {today}
+          </p>
+          <h2 className="mt-1 text-2xl font-semibold tracking-tight text-balance">
+            Welcome to {name}
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Signed in as {role} with {permissions} permissions.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Button asChild size="sm">
+            <Link to="/bookings">
+              <CalendarCheck />
+              Bookings
+            </Link>
+          </Button>
+          <Button asChild size="sm" variant="outline" className="bg-card/70 backdrop-blur">
+            <Link to="/tickets">
+              <Ticket />
+              Tickets
+            </Link>
+          </Button>
+          <Button asChild size="sm" variant="outline" className="bg-card/70 backdrop-blur">
+            <Link to="/invoices">
+              <ReceiptText />
+              Invoices
+            </Link>
+          </Button>
+        </div>
+      </div>
+    </div>
   );
 }
