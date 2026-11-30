@@ -142,7 +142,7 @@ function TicketDetailPage() {
               <div>
                 <p className="text-xs uppercase tracking-wide text-muted-foreground">Booking</p>
                 {t.bookings ? (
-                  <p className="flex flex-wrap items-center gap-2 text-sm">
+                  <div className="flex flex-wrap items-center gap-2 text-sm">
                     <Link
                       to="/bookings/$bookingId"
                       params={{ bookingId: t.bookings.id }}
@@ -153,7 +153,7 @@ function TicketDetailPage() {
                     <Badge variant={bookingStatusVariant(t.bookings.status)}>
                       {BOOKING_STATUS_LABELS[t.bookings.status]}
                     </Badge>
-                  </p>
+                  </div>
                 ) : (
                   <p className="text-sm text-muted-foreground">Sold without a booking</p>
                 )}

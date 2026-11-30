@@ -59,7 +59,8 @@ function JournalEntryPage() {
   const totalDebit = lines.reduce((sum, l) => sum + Number(l.debit), 0);
   const totalCredit = lines.reduce((sum, l) => sum + Number(l.credit), 0);
 
-  const isManual = !data?.source_type || data.source_type === "manual";
+  const isManual =
+    !data?.source_type || data.source_type === "manual" || data.source_type === "expense";
   const canReverse =
     !!orgId &&
     can(membership, "accounting.post") &&

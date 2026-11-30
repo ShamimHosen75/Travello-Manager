@@ -28,7 +28,7 @@ export const Route = createFileRoute("/_authenticated/marketing/whatsapp")({
 function WhatsAppPage() {
   const { data: membership } = useQuery(membershipQuery);
   const orgId = membership?.organization_id;
-  const canManage = can(membership, "client.manage");
+  const canManage = can(membership, "client.update");
   const leads = useQuery(leadsListQuery(orgId, { source: "whatsapp" }));
   const integrations = useQuery(integrationsQuery(orgId));
 

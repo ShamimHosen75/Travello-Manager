@@ -4194,6 +4194,20 @@ export type Database = {
         Args: { _key: string }
         Returns: Database["public"]["Enums"]["account_type"]
       }
+      list_expenses: {
+        Args: { _from?: string; _org: string; _to?: string }
+        Returns: {
+          amount: number
+          entry_date: string
+          entry_id: string
+          entry_no: string
+          expense_account: string
+          expense_account_id: string
+          memo: string
+          paid_from: string
+          status: Database["public"]["Enums"]["journal_status"]
+        }[]
+      }
       next_document_number: {
         Args: { _doc_type: string; _org: string; _period?: string }
         Returns: number
@@ -4230,6 +4244,17 @@ export type Database = {
       }
       post_supplier_bill: {
         Args: { _bill_id: string; _org: string }
+        Returns: string
+      }
+      record_expense: {
+        Args: {
+          _amount: number
+          _expense_account_id: string
+          _expense_date?: string
+          _financial_account_id: string
+          _memo?: string
+          _org: string
+        }
         Returns: string
       }
       recompute_bill_payment_status: {
