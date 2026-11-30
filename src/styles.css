@@ -199,3 +199,73 @@
     background-color: oklch(0.85 0 0 / 35%);
   }
 }
+
+/* ------------------------------------------------------------------
+ * Landing page ("/") animations. Utilities are used with motion-safe:,
+ * so visitors who prefer reduced motion never see them.
+ * ------------------------------------------------------------------ */
+@theme {
+  --animate-landing-blob: landing-blob 18s ease-in-out infinite;
+  --animate-landing-blob-slow: landing-blob 26s ease-in-out infinite reverse;
+  --animate-landing-float: landing-float 6s ease-in-out infinite;
+  --animate-landing-float-delayed: landing-float 6s ease-in-out 3s infinite;
+  --animate-landing-shine: landing-shine 6s linear infinite;
+  --animate-landing-bar: landing-bar 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-landing-marquee: landing-marquee 60s linear infinite;
+  --animate-landing-marquee-reverse: landing-marquee 60s linear infinite reverse;
+
+  @keyframes landing-blob {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(5%, 30px) scale(1.08); }
+  }
+  @keyframes landing-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes landing-shine {
+    to { background-position: 200% center; }
+  }
+  @keyframes landing-bar {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+  }
+  @keyframes landing-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-100%); }
+  }
+}
+
+@layer components {
+  .landing-grid {
+    background-image:
+      linear-gradient(to right, var(--color-border) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
+  }
+  .landing-grid-dark {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.08) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+  }
+  .landing-marquee-mask {
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
