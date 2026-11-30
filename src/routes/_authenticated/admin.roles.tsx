@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
@@ -212,8 +212,8 @@ function PermissionMatrix({
           </TableHeader>
           <TableBody>
             {grouped.map(([category, items]) => (
-              <>
-                <TableRow key={category} className="bg-muted/40">
+              <Fragment key={category}>
+                <TableRow className="bg-muted/40">
                   <TableCell colSpan={roles.length + 1} className="text-xs font-semibold uppercase">
                     {PERMISSION_CATEGORY_LABELS[category] ?? category}
                   </TableCell>
@@ -241,7 +241,7 @@ function PermissionMatrix({
                     })}
                   </TableRow>
                 ))}
-              </>
+              </Fragment>
             ))}
           </TableBody>
         </Table>
