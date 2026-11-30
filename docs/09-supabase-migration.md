@@ -69,16 +69,16 @@ anything flagged.
 
 ## 9.4 Step 3: remove Lovable-only code
 
-| Lovable piece                                                                | Replace with                                                                                                                                                      |
-| ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@lovable.dev/cloud-auth-js` (`src/integrations/lovable`) for Google sign-in | `supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo } })` in `auth.tsx`                                                                    |
-| `previewAuthStorage.ts` (session broker for the Lovable editor iframe)       | Remove; use default `localStorage` storage in `client.ts`                                                                                                         |
-| `@lovable.dev/webhooks-js` in the WhatsApp webhook                           | Direct WhatsApp Cloud API webhook: `GET` verify-token handshake + `X-Hub-Signature-256` HMAC check (same as the Meta leads handler)                               |
-| `lovable-error-reporting.ts`                                                 | Sentry (`@sentry/react` + server SDK)                                                                                                                             |
-| `@lovable.dev/vite-tanstack-config`                                          | Can stay (public npm package). To drop it, write a plain `vite.config.ts` with `tanstackStart()`, `viteReact()`, `tailwindcss()`, `tsconfigPaths()` and `nitro()` |
-| "Connect Supabase in Lovable Cloud" error messages                           | Generic "missing environment variable" messages                                                                                                                   |
-| `LOVABLE_DB_MIGRATION_URL` in `drizzle.config.ts`                            | Removed with drizzle                                                                                                                                              |
-| `AGENTS.md` Lovable block, `.lovable/`                                       | Remove once the repo is disconnected from Lovable                                                                                                                 |
+| Lovable piece                                                                | Replace with                                                                                                                                                              |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@lovable.dev/cloud-auth-js` (`src/integrations/lovable`) for Google sign-in | **Done:** `auth.tsx` uses `supabase.auth.signInWithOAuth` automatically when `VITE_SUPABASE_URL` is not a Lovable Cloud URL                                               |
+| `previewAuthStorage.ts` (session broker for the Lovable editor iframe)       | Remove; use default `localStorage` storage in `client.ts`                                                                                                                 |
+| `@lovable.dev/webhooks-js` in the WhatsApp webhook                           | **Done:** the webhook also accepts direct Meta deliveries (`GET` verify handshake + `X-Hub-Signature-256`) when `WHATSAPP_APP_SECRET` and `WHATSAPP_VERIFY_TOKEN` are set |
+| `lovable-error-reporting.ts`                                                 | Sentry (`@sentry/react` + server SDK)                                                                                                                                     |
+| `@lovable.dev/vite-tanstack-config`                                          | Can stay (public npm package). To drop it, write a plain `vite.config.ts` with `tanstackStart()`, `viteReact()`, `tailwindcss()`, `tsconfigPaths()` and `nitro()`         |
+| "Connect Supabase in Lovable Cloud" error messages                           | Generic "missing environment variable" messages                                                                                                                           |
+| `LOVABLE_DB_MIGRATION_URL` in `drizzle.config.ts`                            | Removed with drizzle                                                                                                                                                      |
+| `AGENTS.md` Lovable block, `.lovable/`                                       | Remove once the repo is disconnected from Lovable                                                                                                                         |
 
 Do this on a branch. If you want to keep using the Lovable editor during the transition, keep
 the default branch Lovable-compatible until cutover.
@@ -99,10 +99,11 @@ npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY   # repeat for each server sec
 
 Add the custom domain in Cloudflare and connect GitHub for automatic deploys.
 
-**Option B: Vercel**
+**Option B: Vercel (chosen)**
 
-Set the Nitro preset to `vercel` (via the Nitro options in `vite.config.ts` or the
-`NITRO_PRESET=vercel` build env var), import the repo in Vercel, set the environment variables
+No config change is needed: Nitro detects the Vercel build environment and emits
+`.vercel/output` (verified with `VERCEL=1 bun run build`). Import the repo in Vercel (framework
+preset "Other", build command `bun run build`, install `bun install --frozen-lockfile`), set the environment variables
 from [02-setup.md](02-setup.md#environment-variables), and add the custom domain.
 
 Either way, set these per environment: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`,

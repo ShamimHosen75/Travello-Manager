@@ -9,6 +9,12 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Plane } from "lucide-react";
 
+/** True while the app runs against the Lovable Cloud managed Supabase project. */
+function usesLovableCloud(): boolean {
+  const url = String(import.meta.env["VITE_SUPABASE_URL"] ?? "");
+  return url.includes(".lovable.cloud");
+}
+
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
@@ -79,6 +85,21 @@ function AuthPage() {
 
   async function handleGoogle() {
     setBusy(true);
+
+    // On our own Supabase project, use Supabase's built-in Google provider.
+    // On Lovable Cloud, Google sign-in goes through Lovable's OAuth broker.
+    if (!usesLovableCloud()) {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: `${window.location.origin}/dashboard` },
+      });
+      if (error) {
+        setBusy(false);
+        toast.error("Google sign-in failed. Please try again.");
+      }
+      return; // the browser is redirected to Google
+    }
+
     const result = await lovable.auth.signInWithOAuth("google", {
       redirect_uri: window.location.origin,
     });
