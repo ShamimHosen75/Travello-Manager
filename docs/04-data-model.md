@@ -248,10 +248,10 @@ flowchart LR
 
 ## 4.5 Migrations
 
-| Folder                | Files | Notes                                                                                                            |
-| --------------------- | ----- | ---------------------------------------------------------------------------------------------------------------- |
-| `supabase/migrations` | 21    | Sep 2026, original schema. Timestamped names                                                                     |
-| `drizzle/migrations`  | 3     | Nov 2026 onwards. `0000` booking hotel fields, `0001` permission catalog read scope, `0002` write-path hardening |
+| Folder                | Files | Notes                                                                                                                                            |
+| --------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `supabase/migrations` | 21    | Sep 2026, original schema. Timestamped names                                                                                                     |
+| `drizzle/migrations`  | 4     | Nov 2026 onwards. `0000` booking hotel fields, `0001` permission catalog read scope, `0002` write-path hardening, `0003` API key search_path fix |
 
 Apply `supabase/` first, then `drizzle/` in numeric order. When moving to your own Supabase
 project, consolidate both into the Supabase CLI layout (see

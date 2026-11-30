@@ -57,6 +57,7 @@ npx supabase init                    # keeps existing supabase/migrations
 cp drizzle/migrations/0000_booking_hotel_confirmation_details.sql supabase/migrations/20261105000000_booking_hotel_confirmation_details.sql
 cp drizzle/migrations/0001_scope_permissions_catalog_read_access.sql supabase/migrations/20261130000000_scope_permissions_catalog_read_access.sql
 cp drizzle/migrations/0002_restrict_direct_financial_writes.sql supabase/migrations/20261130000100_restrict_direct_financial_writes.sql
+cp drizzle/migrations/0003_fix_create_api_key_search_path.sql supabase/migrations/20261130000200_fix_create_api_key_search_path.sql
 npx supabase link --project-ref <staging-ref>
 npx supabase db push                 # applies all migrations
 npx supabase gen types typescript --linked > src/integrations/supabase/types.ts

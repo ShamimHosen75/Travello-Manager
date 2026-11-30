@@ -48,3 +48,5 @@ with u as (update public.tickets set selling_price = 1 where id=(select v::uuid 
 select 'direct update tickets rows = ' || count(*) from u;
 insert into public.ticket_transactions(organization_id,ticket_id,txn_type,to_status) values ((select v::uuid from public._t where k='orgA'),(select v::uuid from public._t where k='ticketA'),'refund','refunded');
 select 'forged ticket txn rows = ' || count(*) from public.ticket_transactions where txn_type='refund';
+-- 9. API key creation works with Supabase's extension layout (pgcrypto in "extensions")
+select 'rpc create_api_key ok = ' || (public.create_api_key((select v::uuid from public._t where k='orgA'), 'probe', 'live') is not null);

@@ -8,3 +8,4 @@ rpc create_client ok = true
 rpc create_ticket_quick ok = true
 direct update tickets rows = 0
 forged ticket txn rows = 0
+rpc create_api_key ok = true

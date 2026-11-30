@@ -9,24 +9,25 @@ The live database and the Lovable-hosted app were **not** touched.
 
 ## Summary
 
-| #   | Finding                                                                                              | Severity      | Status                     |
-| --- | ---------------------------------------------------------------------------------------------------- | ------------- | -------------------------- |
-| 1   | Direct table writes bypass accounting RPCs (price/status tampering, forged lifecycle and audit rows) | High          | **Fixed** (migration 0002) |
-| 2   | Members could probe other users' permissions via `has_permission`                                    | Low           | **Fixed** (migration 0002) |
-| 3   | CI always red: 4,080 Prettier lint errors                                                            | Medium        | **Fixed**                  |
-| 4   | `bun.lock` resolved 10 packages from Lovable's private npm cache; install fails outside Lovable      | Medium        | **Fixed**                  |
-| 5   | Journal and search dates used the UTC date (yesterday in Dhaka before 06:00)                         | Medium        | **Fixed**                  |
-| 6   | Only the dashboard redirected users without an agency to onboarding                                  | Low           | **Fixed**                  |
-| 7   | No unit tests, no type check or DB checks in CI                                                      | Medium        | **Fixed** (started)        |
-| 8   | Webhook leads always go to the first organization that connected the provider                        | High for SaaS | Open, design needed        |
-| 9   | No staff invite flow: new staff who sign up create their own agency                                  | High          | Open, design needed        |
-| 10  | No password reset / forgot password                                                                  | Medium        | Open                       |
-| 11  | API keys are issued and webhooks saved, but nothing uses them                                        | Medium        | Open (hide or build)       |
-| 12  | Ticket/visa RPCs check the client but not the passenger belongs to the org                           | Low           | Open                       |
-| 13  | Membership picks one org with `limit(1)`; no org switcher                                            | Low           | Open                       |
-| 14  | No error tracking, rate limiting or security headers                                                 | Medium        | Open                       |
-| 15  | Two migration systems (`supabase/` and `drizzle/`)                                                   | Low           | Documented                 |
-| 16  | `react-refresh/only-export-components` warnings (7, shadcn files)                                    | Info          | Accepted                   |
+| #   | Finding                                                                                                                                                               | Severity      | Status                     |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- | -------------------------- |
+| 1   | Direct table writes bypass accounting RPCs (price/status tampering, forged lifecycle and audit rows)                                                                  | High          | **Fixed** (migration 0002) |
+| 2   | Members could probe other users' permissions via `has_permission`                                                                                                     | Low           | **Fixed** (migration 0002) |
+| 3   | CI always red: 4,080 Prettier lint errors                                                                                                                             | Medium        | **Fixed**                  |
+| 4   | `bun.lock` resolved 10 packages from Lovable's private npm cache; install fails outside Lovable                                                                       | Medium        | **Fixed**                  |
+| 5   | Journal and search dates used the UTC date (yesterday in Dhaka before 06:00)                                                                                          | Medium        | **Fixed**                  |
+| 6   | Only the dashboard redirected users without an agency to onboarding                                                                                                   | Low           | **Fixed**                  |
+| 7   | No unit tests, no type check or DB checks in CI                                                                                                                       | Medium        | **Fixed** (started)        |
+| 8   | Webhook leads always go to the first organization that connected the provider                                                                                         | High for SaaS | Open, design needed        |
+| 9   | No staff invite flow: new staff who sign up create their own agency                                                                                                   | High          | Open, design needed        |
+| 10  | No password reset / forgot password                                                                                                                                   | Medium        | Open                       |
+| 11  | API keys are issued and webhooks saved, but nothing uses them                                                                                                         | Medium        | Open (hide or build)       |
+| 12  | Ticket/visa RPCs check the client but not the passenger belongs to the org                                                                                            | Low           | Open                       |
+| 13  | Membership picks one org with `limit(1)`; no org switcher                                                                                                             | Low           | Open                       |
+| 14  | No error tracking, rate limiting or security headers                                                                                                                  | Medium        | Open                       |
+| 15  | Two migration systems (`supabase/` and `drizzle/`)                                                                                                                    | Low           | Documented                 |
+| 16  | `react-refresh/only-export-components` warnings (7, shadcn files)                                                                                                     | Info          | Accepted                   |
+| 17  | "Create API key" always failed: `gen_random_bytes` not found (pgcrypto lives in the `extensions` schema on Supabase); found while setting up the new Supabase project | Medium        | **Fixed** (migration 0003) |
 
 ## Details
 

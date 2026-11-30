@@ -22,6 +22,13 @@
       "when": 1796018553576,
       "tag": "0002_restrict_direct_financial_writes",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796020479304,
+      "tag": "0003_fix_create_api_key_search_path",
+      "breakpoints": true
     }
   ]
 }
