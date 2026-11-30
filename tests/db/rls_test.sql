@@ -50,3 +50,23 @@ insert into public.ticket_transactions(organization_id,ticket_id,txn_type,to_sta
 select 'forged ticket txn rows = ' || count(*) from public.ticket_transactions where txn_type='refund';
 -- 9. API key creation works with Supabase's extension layout (pgcrypto in "extensions")
 select 'rpc create_api_key ok = ' || (public.create_api_key((select v::uuid from public._t where k='orgA'), 'probe', 'live') is not null);
+-- 10. Enum casts inside RPCs (fixed in migration 0004). These failed at run time with
+--     "column ... is of type <enum> but expression is of type text".
+select 'rpc create_package ok = ' || (public.create_package((select v::uuid from public._t where k='orgA'), (select v::uuid from public._t where k='clientA'), 'Tour', _selling_price => 500, _hotel_cost => 300) is not null);
+insert into public._t values ('invA', public.create_invoice_from_sales((select v::uuid from public._t where k='orgA'), (select v::uuid from public._t where k='clientA'), array[(select v::uuid from public._t where k='ticketA')]));
+select 'rpc post_invoice ok = ' || (public.post_invoice((select v::uuid from public._t where k='orgA'), (select v::uuid from public._t where k='invA')) is not null);
+select 'rpc receipt applied to invoice ok = ' || (public.create_client_payment((select v::uuid from public._t where k='orgA'), (select v::uuid from public._t where k='clientA'), 120,
+  (select id from public.financial_accounts where organization_id=(select v::uuid from public._t where k='orgA') limit 1),
+  jsonb_build_array(jsonb_build_object('invoice_id', (select v from public._t where k='invA'), 'amount', 120))) is not null);
+select 'invoice payment_status = ' || payment_status from public.invoices where id=(select v::uuid from public._t where k='invA');
+-- 11. Expenses (migration 0004)
+select 'rpc record_expense ok = ' || (public.record_expense((select v::uuid from public._t where k='orgA'),
+  (select id from public.accounts where organization_id=(select v::uuid from public._t where k='orgA') and type='expense' limit 1),
+  (select id from public.financial_accounts where organization_id=(select v::uuid from public._t where k='orgA') limit 1), 50) is not null);
+select 'list_expenses rows = ' || count(*) from public.list_expenses((select v::uuid from public._t where k='orgA'));
+-- 12. Lead status can be changed by people with client.update (policy used a non-existent permission)
+reset role;
+insert into public.marketing_leads (organization_id, source, full_name) values ((select v::uuid from public._t where k='orgA'), 'manual', 'Lead');
+set role authenticated;
+with u as (update public.marketing_leads set status='contacted' where organization_id=(select v::uuid from public._t where k='orgA') returning 1)
+select 'lead status update rows = ' || count(*) from u;

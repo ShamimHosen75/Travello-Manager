@@ -29,6 +29,13 @@
       "when": 1796020479304,
       "tag": "0003_fix_create_api_key_search_path",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796037165996,
+      "tag": "0004_fix_enum_casts_lead_permission_add_expenses",
+      "breakpoints": true
     }
   ]
 }

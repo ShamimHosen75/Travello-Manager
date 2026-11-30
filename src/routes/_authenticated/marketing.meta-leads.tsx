@@ -31,7 +31,7 @@ export const Route = createFileRoute("/_authenticated/marketing/meta-leads")({
 function MetaLeadsPage() {
   const { data: membership } = useQuery(membershipQuery);
   const orgId = membership?.organization_id;
-  const canManage = can(membership, "client.manage");
+  const canManage = can(membership, "client.update");
   const leads = useQuery(leadsListQuery(orgId, { source: "meta_leads" }));
   const integrations = useQuery(integrationsQuery(orgId));
 

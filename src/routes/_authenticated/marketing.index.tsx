@@ -38,7 +38,7 @@ const SOURCE_LINKS: Partial<
 function SocialOverviewPage() {
   const { data: membership } = useQuery(membershipQuery);
   const orgId = membership?.organization_id;
-  const canManage = can(membership, "client.manage");
+  const canManage = can(membership, "client.update");
   const leads = useQuery(leadsListQuery(orgId));
 
   const rows = leads.data ?? [];
