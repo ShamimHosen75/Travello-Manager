@@ -2,7 +2,10 @@ import { useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { AppShell } from "@/components/app-shell";
+import { Receipt } from "lucide-react";
 import { NewPackageDialog } from "@/components/new-package-dialog";
+import { PackageBillDialog } from "@/components/package-bill-dialog";
+import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -55,6 +58,7 @@ function PackagesPage() {
   const currency = membership?.organization.base_currency ?? "BDT";
   const showProfit = can(membership, "report.view_profit");
   const packages = useQuery(packageListQuery(orgId, { search, status }));
+  const [billing, setBilling] = useState(false);
 
   return (
     <AppShell title="Tour packages">
@@ -79,11 +83,16 @@ function PackagesPage() {
               ))}
             </SelectContent>
           </Select>
-          {orgId && can(membership, "package.create") && (
-            <div className="ml-auto">
+          <div className="ml-auto flex flex-wrap gap-2">
+            {orgId && can(membership, "supplier.manage") && (
+              <Button variant="outline" onClick={() => setBilling(true)}>
+                <Receipt className="mr-2 h-4 w-4" /> Bill package costs
+              </Button>
+            )}
+            {orgId && can(membership, "package.create") && (
               <NewPackageDialog orgId={orgId} currency={currency} />
-            </div>
-          )}
+            )}
+          </div>
         </div>
 
         {packages.isLoading ? (
@@ -161,6 +170,14 @@ function PackagesPage() {
           </Card>
         )}
       </div>
+      {orgId && (
+        <PackageBillDialog
+          orgId={orgId}
+          currency={currency}
+          open={billing}
+          onClose={() => setBilling(false)}
+        />
+      )}
     </AppShell>
   );
 }
