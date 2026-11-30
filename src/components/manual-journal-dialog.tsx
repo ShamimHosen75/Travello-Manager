@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/select";
 import { money } from "@/lib/clients";
 import { accountsQuery, createManualJournal } from "@/lib/journal";
+import { localDateISO } from "@/lib/utils";
 
 type Draft = { account_id: string; debit: string; credit: string; memo: string };
 
@@ -30,7 +31,7 @@ const emptyLine: Draft = { account_id: "", debit: "", credit: "", memo: "" };
 
 export function ManualJournalDialog({ orgId, currency }: { orgId: string; currency: string }) {
   const [open, setOpen] = useState(false);
-  const [entryDate, setEntryDate] = useState(new Date().toISOString().slice(0, 10));
+  const [entryDate, setEntryDate] = useState(() => localDateISO());
   const [memo, setMemo] = useState("");
   const [lines, setLines] = useState<Draft[]>([{ ...emptyLine }, { ...emptyLine }]);
   const queryClient = useQueryClient();

@@ -25,6 +25,7 @@ import {
 } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
+import { localDateISO } from "@/lib/utils";
 import {
   gdsFeedStatus,
   searchGdsFlights,
@@ -54,9 +55,8 @@ export const Route = createFileRoute("/_authenticated/gds/")({
   component: GdsFeedPage,
 });
 
-const today = () => new Date().toISOString().slice(0, 10);
-const inDays = (days: number) =>
-  new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
+const today = () => localDateISO();
+const inDays = (days: number) => localDateISO(days);
 
 function money(amount: number, currency: string) {
   return `${currency} ${amount.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
