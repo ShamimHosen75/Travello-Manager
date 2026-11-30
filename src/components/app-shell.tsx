@@ -51,6 +51,8 @@ import {
   SidebarTrigger,
   useSidebar,
 } from "@/components/ui/sidebar";
+import { BrandLogo } from "@/components/brand";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { membershipQuery } from "@/lib/org";
@@ -197,7 +199,7 @@ export function AppShell({ title, children }: { title: string; children: ReactNo
       <Sidebar collapsible="icon">
         <SidebarHeader>
           <div className="flex items-center gap-2 px-2 py-1.5">
-            <Plane className="h-5 w-5 shrink-0 text-primary" />
+            <BrandLogo className="size-7" />
             <div className="min-w-0 group-data-[collapsible=icon]:hidden">
               <p className="truncate text-sm font-semibold leading-tight">
                 {membership?.organization.name ?? "Travello-Manager"}
@@ -226,7 +228,7 @@ export function AppShell({ title, children }: { title: string; children: ReactNo
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
-        <header className="grid h-14 grid-cols-[auto_auto_minmax(0,1fr)_auto] items-center gap-2 border-b px-3 sm:gap-3 sm:px-4">
+        <header className="grid h-14 grid-cols-[auto_auto_minmax(0,1fr)_auto_auto] items-center gap-2 border-b px-3 sm:gap-3 sm:px-4">
           <SidebarTrigger className="size-9 shrink-0" />
           <Separator orientation="vertical" className="h-5 shrink-0" />
           <h1 className="min-w-0 truncate text-sm font-semibold">{title}</h1>
@@ -236,6 +238,7 @@ export function AppShell({ title, children }: { title: string; children: ReactNo
               {membership.organization.base_currency}
             </Badge>
           )}
+          <ThemeToggle className="col-start-5" />
         </header>
         <div className="min-w-0 flex-1 overflow-x-hidden p-3 sm:p-4 md:p-6">{children}</div>
       </SidebarInset>

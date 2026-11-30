@@ -33,6 +33,7 @@ import {
   testimonials,
   type Feature,
 } from "./content";
+import { BrandLogo } from "@/components/brand";
 import { onAnchorClick } from "./landing-header";
 import { CountUp, prefersReducedMotion, Reveal } from "./motion";
 
@@ -47,9 +48,7 @@ function SectionHeading({
 }) {
   return (
     <Reveal className="mx-auto max-w-2xl text-center">
-      <p className="text-sm font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400">
-        {eyebrow}
-      </p>
+      <p className="text-sm font-semibold uppercase tracking-wider text-primary">{eyebrow}</p>
       <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
         {title}
       </h2>
@@ -65,8 +64,8 @@ export function Hero() {
     <section id="top" className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="landing-grid absolute inset-0 opacity-60" />
-        <div className="motion-safe:animate-landing-blob absolute -top-24 left-1/2 size-[36rem] -translate-x-1/2 rounded-full bg-sky-400/25 blur-3xl dark:bg-sky-500/15" />
-        <div className="motion-safe:animate-landing-blob-slow absolute top-40 -right-24 size-[24rem] rounded-full bg-indigo-400/20 blur-3xl dark:bg-indigo-500/15" />
+        <div className="motion-safe:animate-landing-blob absolute -top-24 left-1/2 size-[36rem] -translate-x-1/2 rounded-full bg-primary/20 blur-3xl dark:bg-primary/15" />
+        <div className="motion-safe:animate-landing-blob-slow absolute top-40 -right-24 size-[24rem] rounded-full bg-brand-cyan/20 blur-3xl dark:bg-brand-cyan/10" />
       </div>
 
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2">
@@ -76,14 +75,14 @@ export function Hero() {
               variant="outline"
               className="gap-1.5 rounded-full bg-background/60 px-3 py-1 backdrop-blur"
             >
-              <Sparkles className="size-3.5 text-sky-500" />
+              <Sparkles className="size-3.5 text-brand-orange" />
               Built for travel agencies in Bangladesh
             </Badge>
           </Reveal>
           <Reveal delay={80}>
             <h1 className="mt-6 text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
               Run your whole travel agency from{" "}
-              <span className="bg-gradient-to-r from-sky-500 via-indigo-500 to-sky-500 bg-[length:200%_auto] bg-clip-text text-transparent motion-safe:animate-landing-shine">
+              <span className="bg-gradient-to-r from-primary via-brand-cyan to-primary bg-[length:200%_auto] bg-clip-text text-transparent motion-safe:animate-landing-shine">
                 one dashboard
               </span>
             </h1>
@@ -135,7 +134,7 @@ const bars = [42, 58, 50, 72, 64, 86, 78];
 function DashboardMock() {
   return (
     <div className="relative mx-auto w-full max-w-xl" aria-hidden>
-      <div className="rounded-2xl border bg-card/90 p-4 shadow-2xl shadow-sky-500/10 backdrop-blur sm:p-5">
+      <div className="rounded-2xl border bg-card/90 p-4 shadow-2xl shadow-primary/10 backdrop-blur sm:p-5">
         <div className="flex items-center gap-1.5">
           <span className="size-2.5 rounded-full bg-red-400" />
           <span className="size-2.5 rounded-full bg-amber-400" />
@@ -149,7 +148,7 @@ function DashboardMock() {
             { label: "Visa files", value: "12", icon: Stamp },
           ].map((s) => (
             <div key={s.label} className="rounded-xl border bg-background p-3">
-              <s.icon className="size-4 text-sky-500" />
+              <s.icon className="size-4 text-primary" />
               <p className="mt-2 text-[11px] text-muted-foreground">{s.label}</p>
               <p className="text-sm font-semibold tabular-nums sm:text-base">{s.value}</p>
             </div>
@@ -166,7 +165,7 @@ function DashboardMock() {
             {bars.map((h, i) => (
               <div
                 key={i}
-                className="flex-1 origin-bottom rounded-t-md bg-gradient-to-t from-sky-500 to-indigo-400 motion-safe:animate-landing-bar"
+                className="flex-1 origin-bottom rounded-t-md bg-gradient-to-t from-primary to-brand-cyan motion-safe:animate-landing-bar"
                 style={{ height: `${h}%`, animationDelay: `${600 + i * 90}ms` }}
               />
             ))}
@@ -184,7 +183,7 @@ function DashboardMock() {
               "In review",
               "bg-amber-500/15 text-amber-700 dark:text-amber-400",
             ],
-            ["Umrah package · 4 pax", "Paid", "bg-sky-500/15 text-sky-700 dark:text-sky-400"],
+            ["Umrah package · 4 pax", "Paid", "bg-primary/15 text-primary"],
           ].map(([title, status, tone]) => (
             <div
               key={title}
@@ -206,7 +205,7 @@ function DashboardMock() {
       </div>
       <div className="absolute -right-3 -bottom-5 hidden rounded-xl border bg-card px-3 py-2 shadow-lg motion-safe:animate-landing-float-delayed sm:block">
         <p className="flex items-center gap-2 text-xs font-medium">
-          <Clock className="size-4 text-sky-500" /> Month closed in 1 afternoon
+          <Clock className="size-4 text-brand-cyan" /> Month closed in 1 afternoon
         </p>
       </div>
     </div>
@@ -220,9 +219,7 @@ export function About() {
     <section id="about" className="border-y bg-muted/40 py-20 sm:py-28">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:items-center">
         <Reveal from="left">
-          <p className="text-sm font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400">
-            About
-          </p>
+          <p className="text-sm font-semibold uppercase tracking-wider text-primary">About</p>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
             Made for the way agencies in Bangladesh actually work
           </h2>
@@ -299,11 +296,11 @@ function FeatureCard({ feature }: { feature: Feature }) {
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
           background:
-            "radial-gradient(320px circle at var(--x, 50%) var(--y, 0%), rgb(14 165 233 / 0.12), transparent 70%)",
+            "radial-gradient(320px circle at var(--x, 50%) var(--y, 0%), color-mix(in oklch, var(--primary) 14%, transparent), transparent 70%)",
         }}
       />
       <div className="relative">
-        <span className="flex size-11 items-center justify-center rounded-xl bg-sky-500/10 text-sky-600 transition-transform duration-300 group-hover:scale-110 dark:text-sky-400">
+        <span className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-110 ">
           <feature.icon className="size-5" />
         </span>
         <h3 className="mt-5 font-semibold">{feature.title}</h3>
@@ -369,7 +366,7 @@ export function HowItWorks() {
           {/* Track: vertical on mobile, horizontal on large screens. */}
           <div aria-hidden className="absolute top-0 bottom-0 left-6 w-0.5 bg-border lg:hidden">
             <div
-              className="h-full w-full origin-top bg-gradient-to-b from-sky-500 to-indigo-500"
+              className="h-full w-full origin-top bg-gradient-to-b from-primary via-brand-cyan to-brand-purple"
               style={{ transform: `scaleY(${progress})` }}
             />
           </div>
@@ -378,7 +375,7 @@ export function HowItWorks() {
             className="absolute top-6 right-[12.5%] left-[12.5%] hidden h-0.5 bg-border lg:block"
           >
             <div
-              className="h-full w-full origin-left bg-gradient-to-r from-sky-500 to-indigo-500"
+              className="h-full w-full origin-left bg-gradient-to-r from-primary via-brand-cyan to-brand-purple"
               style={{ transform: `scaleX(${progress})` }}
             />
           </div>
@@ -391,9 +388,7 @@ export function HowItWorks() {
                   <span
                     className={cn(
                       "absolute top-0 left-0 flex size-12 items-center justify-center rounded-full border-2 bg-background transition-colors duration-500 lg:relative lg:mx-auto",
-                      active
-                        ? "border-sky-500 text-sky-600 dark:text-sky-400"
-                        : "text-muted-foreground",
+                      active ? "border-primary text-primary" : "text-muted-foreground",
                     )}
                   >
                     <s.icon className="size-5" />
@@ -452,12 +447,12 @@ export function Testimonials() {
                     className="w-[20rem] shrink-0 rounded-2xl border bg-card p-6 shadow-sm sm:w-[24rem]"
                   >
                     <figure>
-                      <Quote className="size-5 text-sky-500" />
+                      <Quote className="size-5 text-brand-orange" />
                       <blockquote className="mt-3 text-sm leading-relaxed text-pretty">
                         "{t.quote}"
                       </blockquote>
                       <figcaption className="mt-5 flex items-center gap-3">
-                        <span className="flex size-10 items-center justify-center rounded-full bg-gradient-to-br from-sky-500 to-indigo-500 text-sm font-semibold text-white">
+                        <span className="flex size-10 items-center justify-center rounded-full bg-gradient-to-br from-primary to-brand-purple text-sm font-semibold text-white">
                           {t.name
                             .split(" ")
                             .map((n) => n[0])
@@ -514,11 +509,11 @@ export function Pricing() {
               <div
                 className={cn(
                   "relative flex h-full flex-col rounded-2xl border bg-card p-7 shadow-sm transition-[transform,box-shadow] duration-300 hover:shadow-xl motion-safe:hover:-translate-y-1",
-                  p.highlighted && "border-sky-500 shadow-lg shadow-sky-500/10 ring-1 ring-sky-500",
+                  p.highlighted && "border-primary shadow-lg shadow-primary/10 ring-1 ring-primary",
                 )}
               >
                 {p.highlighted && (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-sky-500 px-3 py-1 text-xs font-semibold text-white">
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-brand-orange px-3 py-1 text-xs font-semibold text-slate-950">
                     Most popular
                   </span>
                 )}
@@ -597,24 +592,24 @@ export function FinalCta() {
   return (
     <section className="px-4 pb-20 sm:px-6 sm:pb-28">
       <Reveal from="scale">
-        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 px-6 py-16 text-center text-white shadow-2xl sm:px-12 sm:py-20">
+        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-gradient-to-br from-[oklch(0.22_0.08_265)] via-[oklch(0.3_0.16_262)] to-[oklch(0.3_0.15_290)] px-6 py-16 text-center text-white shadow-2xl sm:px-12 sm:py-20">
           <div aria-hidden className="landing-grid-dark absolute inset-0 opacity-40" />
           <div
             aria-hidden
-            className="motion-safe:animate-landing-blob absolute -top-32 left-1/2 size-[28rem] -translate-x-1/2 rounded-full bg-sky-500/30 blur-3xl"
+            className="motion-safe:animate-landing-blob absolute -top-32 left-1/2 size-[28rem] -translate-x-1/2 rounded-full bg-brand-cyan/30 blur-3xl"
           />
           <div className="relative">
             <h2 className="mx-auto max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
               Ready to run a calmer, more profitable agency?
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-lg text-pretty text-slate-300">
+            <p className="mx-auto mt-4 max-w-xl text-lg text-pretty text-blue-100/80">
               Set up your workspace in minutes. Your first 14 days are free.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Button
                 asChild
                 size="lg"
-                className="group w-full bg-white text-slate-900 hover:bg-white/90 sm:w-auto"
+                className="group w-full bg-white text-[oklch(0.3_0.16_262)] hover:bg-white/90 sm:w-auto"
               >
                 <Link to="/auth">
                   Start free trial
@@ -646,7 +641,7 @@ export function LandingFooter() {
     <footer className="border-t">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:px-6">
         <div className="flex items-center gap-2">
-          <Plane className="size-4 text-foreground" />
+          <BrandLogo className="size-6" />
           <span className="font-medium text-foreground">Travello-Manager</span>
           <span>© {new Date().getFullYear()}</span>
         </div>

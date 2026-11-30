@@ -1,6 +1,8 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import { Menu, Plane } from "lucide-react";
+import { Menu } from "lucide-react";
+import { BrandLogo } from "@/components/brand";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { supabase } from "@/integrations/supabase/client";
@@ -74,9 +76,7 @@ export function LandingHeader() {
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
         <a href="#top" onClick={(e) => onAnchorClick(e)} className="flex items-center gap-2">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Plane className="size-4" />
-          </span>
+          <BrandLogo className="size-9" />
           <span className="font-semibold tracking-tight">Travello-Manager</span>
         </a>
 
@@ -93,33 +93,36 @@ export function LandingHeader() {
           ))}
         </nav>
 
-        <div className="hidden lg:block">
-          <AuthButtons />
-        </div>
+        <div className="flex items-center gap-1">
+          <ThemeToggle />
+          <div className="hidden lg:block">
+            <AuthButtons />
+          </div>
 
-        <Sheet open={open} onOpenChange={setOpen}>
-          <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu">
-              <Menu />
-            </Button>
-          </SheetTrigger>
-          <SheetContent side="right" className="w-72">
-            <SheetTitle className="text-left">Menu</SheetTitle>
-            <nav className="mt-6 flex flex-col gap-1" aria-label="Mobile">
-              {navLinks.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  onClick={(e) => onAnchorClick(e, () => setOpen(false))}
-                  className="rounded-md px-3 py-2.5 text-sm font-medium hover:bg-accent"
-                >
-                  {l.label}
-                </a>
-              ))}
-            </nav>
-            <AuthButtons className="mt-6 flex-col items-stretch [&>a]:w-full" />
-          </SheetContent>
-        </Sheet>
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu">
+                <Menu />
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-72">
+              <SheetTitle className="text-left">Menu</SheetTitle>
+              <nav className="mt-6 flex flex-col gap-1" aria-label="Mobile">
+                {navLinks.map((l) => (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    onClick={(e) => onAnchorClick(e, () => setOpen(false))}
+                    className="rounded-md px-3 py-2.5 text-sm font-medium hover:bg-accent"
+                  >
+                    {l.label}
+                  </a>
+                ))}
+              </nav>
+              <AuthButtons className="mt-6 flex-col items-stretch [&>a]:w-full" />
+            </SheetContent>
+          </Sheet>
+        </div>
       </div>
     </header>
   );
