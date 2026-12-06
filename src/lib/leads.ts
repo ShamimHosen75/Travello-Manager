@@ -60,7 +60,12 @@ export type LeadFilters = { source?: LeadSource | "all"; search?: string };
 
 export function leadsListQuery(orgId: string | undefined, filters: LeadFilters = {}) {
   return {
-    queryKey: ["marketing-leads-list", orgId, filters.source ?? "all", filters.search ?? ""] as const,
+    queryKey: [
+      "marketing-leads-list",
+      orgId,
+      filters.source ?? "all",
+      filters.search ?? "",
+    ] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<LeadRow[]> => {
       let q = supabase
@@ -98,8 +103,13 @@ export function groupLeads(rows: LeadRow[], key: "campaign_name" | "ad_name"): L
   const map = new Map<string, LeadGroup>();
   for (const row of rows) {
     const name = row[key] ?? "Not attributed";
-    const group =
-      map.get(name) ?? { name, total: 0, newCount: 0, converted: 0, lastAt: row.received_at };
+    const group = map.get(name) ?? {
+      name,
+      total: 0,
+      newCount: 0,
+      converted: 0,
+      lastAt: row.received_at,
+    };
     group.total += 1;
     if (row.status === "new") group.newCount += 1;
     if (row.status === "converted") group.converted += 1;

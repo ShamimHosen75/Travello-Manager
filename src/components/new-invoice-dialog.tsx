@@ -197,7 +197,9 @@ export function NewInvoiceDialog({
                       </TableCell>
                       <TableCell>{INVOICE_ITEM_LABELS[s.kind]}</TableCell>
                       <TableCell className="font-medium">{s.reference}</TableCell>
-                      <TableCell className="text-muted-foreground">{s.description || "—"}</TableCell>
+                      <TableCell className="text-muted-foreground">
+                        {s.description || "—"}
+                      </TableCell>
                       <TableCell>{s.date}</TableCell>
                       <TableCell className="text-right">{money(s.amount, currency)}</TableCell>
                     </TableRow>

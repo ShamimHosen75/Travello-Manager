@@ -5,7 +5,11 @@ import { cn } from "@/lib/utils";
 const Table = React.forwardRef<HTMLTableElement, React.HTMLAttributes<HTMLTableElement>>(
   ({ className, ...props }, ref) => (
     <div className="responsive-table relative w-full max-w-full overflow-x-auto overscroll-x-contain">
-      <table ref={ref} className={cn("w-full min-w-max caption-bottom text-sm", className)} {...props} />
+      <table
+        ref={ref}
+        className={cn("w-full min-w-max caption-bottom text-sm", className)}
+        {...props}
+      />
     </div>
   ),
 );

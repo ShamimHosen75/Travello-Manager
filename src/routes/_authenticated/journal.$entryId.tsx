@@ -17,7 +17,12 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { money } from "@/lib/clients";
-import { JOURNAL_STATUS_LABELS, journalEntryQuery, reverseJournal, sourceLabel } from "@/lib/journal";
+import {
+  JOURNAL_STATUS_LABELS,
+  journalEntryQuery,
+  reverseJournal,
+  sourceLabel,
+} from "@/lib/journal";
 import { can, membershipQuery } from "@/lib/org";
 
 export const Route = createFileRoute("/_authenticated/journal/$entryId")({
@@ -133,9 +138,7 @@ function JournalEntryPage() {
                 <TableBody>
                   {lines.map((l) => (
                     <TableRow key={l.id}>
-                      <TableCell className="font-mono text-xs">
-                        {l.accounts?.code ?? "—"}
-                      </TableCell>
+                      <TableCell className="font-mono text-xs">{l.accounts?.code ?? "—"}</TableCell>
                       <TableCell>{l.accounts?.name ?? "—"}</TableCell>
                       <TableCell className="text-sm text-muted-foreground">
                         {l.memo ?? "—"}

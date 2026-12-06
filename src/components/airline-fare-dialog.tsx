@@ -12,7 +12,13 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { upsertAirlineFare } from "@/lib/airlines";
 import { CABIN_LABELS, TRIP_LABELS, type CabinClass, type TripType } from "@/lib/tickets";
 
@@ -64,10 +70,12 @@ export function AirlineFareDialog({
       onClose();
       void queryClient.invalidateQueries({ queryKey: ["airline-fares"] });
     },
-    onError: (error: Error) => toast.error("Could not save the fare", { description: error.message }),
+    onError: (error: Error) =>
+      toast.error("Could not save the fare", { description: error.message }),
   });
 
-  const set = (key: keyof typeof empty) => (value: string) => setForm((f) => ({ ...f, [key]: value }));
+  const set = (key: keyof typeof empty) => (value: string) =>
+    setForm((f) => ({ ...f, [key]: value }));
 
   return (
     <Dialog open={open} onOpenChange={(v) => !v && onClose()}>
@@ -75,8 +83,8 @@ export function AirlineFareDialog({
         <DialogHeader>
           <DialogTitle>Standard fare — {airlineName}</DialogTitle>
           <DialogDescription>
-            Saving a route and its usual prices fills them in automatically the next time someone books it.
-            Saving the same route again updates the figures.
+            Saving a route and its usual prices fills them in automatically the next time someone
+            books it. Saving the same route again updates the figures.
           </DialogDescription>
         </DialogHeader>
         <form

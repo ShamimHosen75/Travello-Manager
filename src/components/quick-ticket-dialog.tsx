@@ -14,7 +14,13 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { createTicketQuick, money, passengersQuery, type TicketRow } from "@/lib/clients";
 
@@ -85,10 +91,12 @@ export function QuickTicketDialog({
       setOpen(false);
       void queryClient.invalidateQueries({ queryKey: ["tickets"] });
     },
-    onError: (error: Error) => toast.error("Could not save the ticket", { description: error.message }),
+    onError: (error: Error) =>
+      toast.error("Could not save the ticket", { description: error.message }),
   });
 
-  const set = (key: keyof typeof empty) => (value: string) => setForm((f) => ({ ...f, [key]: value }));
+  const set = (key: keyof typeof empty) => (value: string) =>
+    setForm((f) => ({ ...f, [key]: value }));
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -255,8 +263,7 @@ export function QuickTicketDialog({
           </div>
 
           <p className="rounded-md bg-muted px-3 py-2 text-sm sm:col-span-2">
-            Expected profit:{" "}
-            <span className="font-semibold">{money(previewProfit, currency)}</span>{" "}
+            Expected profit: <span className="font-semibold">{money(previewProfit, currency)}</span>{" "}
             <span className="text-xs text-muted-foreground">
               (the server recalculates and stores its own figure)
             </span>

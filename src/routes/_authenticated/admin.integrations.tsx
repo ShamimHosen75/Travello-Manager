@@ -14,7 +14,10 @@ export const Route = createFileRoute("/_authenticated/admin/integrations")({
       { title: "Integrations — Travello-Manager" },
       { name: "description", content: "Outside services your agency workspace can talk to." },
       { property: "og:title", content: "Integrations — Travello-Manager" },
-      { property: "og:description", content: "Connect messaging, payments, storage and GDS services." },
+      {
+        property: "og:description",
+        content: "Connect messaging, payments, storage and GDS services.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -36,7 +39,8 @@ function IntegrationsPage() {
       void queryClient.invalidateQueries({ queryKey: ["admin-integrations"] });
       toast.success("Integration updated");
     },
-    onError: (e: Error) => toast.error("Could not update the integration", { description: e.message }),
+    onError: (e: Error) =>
+      toast.error("Could not update the integration", { description: e.message }),
   });
 
   return (
@@ -45,8 +49,8 @@ function IntegrationsPage() {
         <div>
           <h2 className="text-lg font-semibold">Integrations</h2>
           <p className="text-sm text-muted-foreground">
-            Services this workspace can talk to. Marking one as connected records it for your team; the credentials
-            themselves are added when you set the service up.
+            Services this workspace can talk to. Marking one as connected records it for your team;
+            the credentials themselves are added when you set the service up.
           </p>
         </div>
 
@@ -71,7 +75,9 @@ function IntegrationsPage() {
                     className="w-full"
                     variant={connected ? "outline" : "default"}
                     disabled={!canManage || mutation.isPending}
-                    onClick={() => mutation.mutate({ provider: def.provider, connected: !connected })}
+                    onClick={() =>
+                      mutation.mutate({ provider: def.provider, connected: !connected })
+                    }
                   >
                     {connected ? "Disconnect" : "Connect"}
                   </Button>
@@ -87,7 +93,9 @@ function IntegrationsPage() {
         </div>
 
         {!canManage && (
-          <p className="text-xs text-muted-foreground">Changing integrations needs the settings permission.</p>
+          <p className="text-xs text-muted-foreground">
+            Changing integrations needs the settings permission.
+          </p>
         )}
       </div>
     </AppShell>

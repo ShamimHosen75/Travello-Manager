@@ -10,7 +10,14 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { money } from "@/lib/clients";
 import { can, membershipQuery } from "@/lib/org";
 import {
@@ -33,7 +40,8 @@ export const Route = createFileRoute("/_authenticated/suppliers/$supplierId")({
       { title: "Supplier — Travello-Manager" },
       {
         name: "description",
-        content: "Supplier profile with bills, payments, allocations and outstanding payable balance.",
+        content:
+          "Supplier profile with bills, payments, allocations and outstanding payable balance.",
       },
       { property: "og:title", content: "Supplier — Travello-Manager" },
       {
@@ -90,7 +98,8 @@ function SupplierDetailPage() {
       toast.success("Bill posted to the books");
       invalidate();
     },
-    onError: (error: Error) => toast.error("Could not post the bill", { description: error.message }),
+    onError: (error: Error) =>
+      toast.error("Could not post the bill", { description: error.message }),
   });
 
   const voidBill = useMutation({
@@ -99,7 +108,8 @@ function SupplierDetailPage() {
       toast.success("Bill voided", { description: "A reversing entry keeps the history intact." });
       invalidate();
     },
-    onError: (error: Error) => toast.error("Could not void the bill", { description: error.message }),
+    onError: (error: Error) =>
+      toast.error("Could not void the bill", { description: error.message }),
   });
 
   const s = supplier.data;
@@ -143,7 +153,9 @@ function SupplierDetailPage() {
           <Card>
             <CardHeader>
               <CardTitle>Payable</CardTitle>
-              <CardDescription>Outstanding on posted bills, worked out from your books.</CardDescription>
+              <CardDescription>
+                Outstanding on posted bills, worked out from your books.
+              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
               <p className="font-mono text-2xl">{money(payables.data?.[s.id] ?? 0, currency)}</p>
@@ -166,8 +178,8 @@ function SupplierDetailPage() {
             <CardHeader>
               <CardTitle>Bills</CardTitle>
               <CardDescription>
-                Draft bills can be posted or voided. Posted bills stay in the books forever — voiding adds a
-                reversing entry instead of deleting anything.
+                Draft bills can be posted or voided. Posted bills stay in the books forever —
+                voiding adds a reversing entry instead of deleting anything.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -195,8 +207,12 @@ function SupplierDetailPage() {
                       {bills.data!.map((b) => (
                         <TableRow key={b.id}>
                           <TableCell className="font-mono text-xs">{b.bill_no}</TableCell>
-                          <TableCell className="hidden md:table-cell text-sm">{b.bill_date}</TableCell>
-                          <TableCell className="hidden md:table-cell text-sm">{b.due_date ?? "—"}</TableCell>
+                          <TableCell className="hidden md:table-cell text-sm">
+                            {b.bill_date}
+                          </TableCell>
+                          <TableCell className="hidden md:table-cell text-sm">
+                            {b.due_date ?? "—"}
+                          </TableCell>
                           <TableCell className="text-right font-mono text-xs">
                             {money(b.grand_total, currency)}
                           </TableCell>

@@ -3,7 +3,14 @@ import { useQuery } from "@tanstack/react-query";
 import { AppShell } from "@/components/app-shell";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { supabase } from "@/integrations/supabase/client";
 import { membershipQuery } from "@/lib/org";
 
@@ -11,9 +18,15 @@ export const Route = createFileRoute("/_authenticated/accounting")({
   head: () => ({
     meta: [
       { title: "Accounting — Travello-Manager" },
-      { name: "description", content: "Chart of accounts and trial balance for your travel agency." },
+      {
+        name: "description",
+        content: "Chart of accounts and trial balance for your travel agency.",
+      },
       { property: "og:title", content: "Accounting — Travello-Manager" },
-      { property: "og:description", content: "Double-entry chart of accounts and live trial balance." },
+      {
+        property: "og:description",
+        content: "Double-entry chart of accounts and live trial balance.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -92,7 +105,9 @@ function AccountingPage() {
         <Card>
           <CardHeader>
             <CardTitle>Trial balance</CardTitle>
-            <CardDescription>Derived from posted journals only — never from stored balances.</CardDescription>
+            <CardDescription>
+              Derived from posted journals only — never from stored balances.
+            </CardDescription>
           </CardHeader>
           <CardContent>
             {trial.isLoading ? (
@@ -110,16 +125,20 @@ function AccountingPage() {
                   {trial.data.map((row) => (
                     <TableRow key={row.code}>
                       <TableCell>{row.name}</TableCell>
-                      <TableCell className="text-right font-mono text-xs">{row.total_debit}</TableCell>
-                      <TableCell className="text-right font-mono text-xs">{row.total_credit}</TableCell>
+                      <TableCell className="text-right font-mono text-xs">
+                        {row.total_debit}
+                      </TableCell>
+                      <TableCell className="text-right font-mono text-xs">
+                        {row.total_credit}
+                      </TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
               </Table>
             ) : (
               <p className="text-sm text-muted-foreground">
-                No journal entries yet. Entries appear here as soon as invoices, payments and expenses are
-                posted.
+                No journal entries yet. Entries appear here as soon as invoices, payments and
+                expenses are posted.
               </p>
             )}
           </CardContent>

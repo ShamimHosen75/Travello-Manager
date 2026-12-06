@@ -80,7 +80,8 @@ export function ClientPaymentDialog({
       if (!client) throw new Error("Choose the client paying you.");
       if (num(amount) <= 0) throw new Error("Enter the amount received.");
       if (!accountId) throw new Error("Choose where the money went.");
-      if (allocated > num(amount)) throw new Error("The amounts applied exceed the money received.");
+      if (allocated > num(amount))
+        throw new Error("The amounts applied exceed the money received.");
       return createClientPayment({
         orgId,
         clientId: client,

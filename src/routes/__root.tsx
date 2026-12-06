@@ -92,9 +92,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Travello-Manager" },
-      { name: "description", content: "Travel agency management ERP for ticketing, visa and tours." },
+      {
+        name: "description",
+        content: "Travel agency management ERP for ticketing, visa and tours.",
+      },
       { property: "og:title", content: "Travello-Manager" },
-      { property: "og:description", content: "Travel agency management ERP for ticketing, visa and tours." },
+      {
+        property: "og:description",
+        content: "Travel agency management ERP for ticketing, visa and tours.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },

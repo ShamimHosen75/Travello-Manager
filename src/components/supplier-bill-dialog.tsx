@@ -14,7 +14,14 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { money } from "@/lib/clients";
 import { createBillFromTickets, unbilledTicketsQuery } from "@/lib/suppliers";
 
@@ -68,7 +75,8 @@ export function SupplierBillDialog({
       void queryClient.invalidateQueries({ queryKey: ["unbilled-tickets"] });
       void queryClient.invalidateQueries({ queryKey: ["tickets"] });
     },
-    onError: (error: Error) => toast.error("Could not create the bill", { description: error.message }),
+    onError: (error: Error) =>
+      toast.error("Could not create the bill", { description: error.message }),
   });
 
   return (
@@ -77,19 +85,29 @@ export function SupplierBillDialog({
         <DialogHeader>
           <DialogTitle>Bill tickets to {supplierName}</DialogTitle>
           <DialogDescription>
-            Pick the tickets you bought from this supplier. Each ticket&apos;s cost becomes a line on the
-            bill, and a ticket can only be billed once.
+            Pick the tickets you bought from this supplier. Each ticket&apos;s cost becomes a line
+            on the bill, and a ticket can only be billed once.
           </DialogDescription>
         </DialogHeader>
 
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="grid gap-2">
             <Label htmlFor="b-date">Bill date</Label>
-            <Input id="b-date" type="date" value={billDate} onChange={(e) => setBillDate(e.target.value)} />
+            <Input
+              id="b-date"
+              type="date"
+              value={billDate}
+              onChange={(e) => setBillDate(e.target.value)}
+            />
           </div>
           <div className="grid gap-2">
             <Label htmlFor="b-due">Due date</Label>
-            <Input id="b-due" type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
+            <Input
+              id="b-due"
+              type="date"
+              value={dueDate}
+              onChange={(e) => setDueDate(e.target.value)}
+            />
           </div>
           <div className="grid gap-2">
             <Label htmlFor="b-ref">Supplier reference</Label>
@@ -128,7 +146,9 @@ export function SupplierBillDialog({
                     <TableCell className="text-sm">
                       <span className="font-mono text-xs">{t.ticket_no}</span>
                       {t.airline_name && (
-                        <span className="block text-xs text-muted-foreground">{t.airline_name}</span>
+                        <span className="block text-xs text-muted-foreground">
+                          {t.airline_name}
+                        </span>
                       )}
                     </TableCell>
                     <TableCell className="hidden sm:table-cell text-sm">

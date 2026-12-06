@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   app-checks:
-    name: Lint and build
+    name: Lint, type check, test and build
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -24,5 +24,37 @@ jobs:
       - name: Run lint
         run: bun run lint
 
+      - name: Type check
+        run: bun run typecheck
+
+      - name: Unit tests
+        run: bun run test
+
       - name: Build application
         run: bun run build
+
+  database-checks:
+    name: Migrations and RLS security checks
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Apply migrations and run RLS checks
+        run: tests/db/run.sh

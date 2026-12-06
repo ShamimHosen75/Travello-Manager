@@ -5,13 +5,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { AppShell } from "@/components/app-shell";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -31,6 +25,7 @@ import {
 } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
+import { localDateISO } from "@/lib/utils";
 import {
   gdsFeedStatus,
   searchGdsFlights,
@@ -60,9 +55,8 @@ export const Route = createFileRoute("/_authenticated/gds/")({
   component: GdsFeedPage,
 });
 
-const today = () => new Date().toISOString().slice(0, 10);
-const inDays = (days: number) =>
-  new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
+const today = () => localDateISO();
+const inDays = (days: number) => localDateISO(days);
 
 function money(amount: number, currency: string) {
   return `${currency} ${amount.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
@@ -342,7 +336,9 @@ function GdsFeedPage() {
                             <TableCell className="capitalize">
                               {(o.cabin ?? "").toLowerCase().replace("_", " ") || "—"}
                             </TableCell>
-                            <TableCell className="text-right">{money(o.base, o.currency)}</TableCell>
+                            <TableCell className="text-right">
+                              {money(o.base, o.currency)}
+                            </TableCell>
                             <TableCell className="text-right">
                               {money(o.taxes, o.currency)}
                             </TableCell>
@@ -351,7 +347,9 @@ function GdsFeedPage() {
                             </TableCell>
                             <TableCell>
                               {o.seatsAvailable != null ? (
-                                <Badge variant={o.seatsAvailable <= 3 ? "destructive" : "secondary"}>
+                                <Badge
+                                  variant={o.seatsAvailable <= 3 ? "destructive" : "secondary"}
+                                >
                                   {o.seatsAvailable} left
                                 </Badge>
                               ) : (
@@ -419,7 +417,9 @@ function GdsFeedPage() {
                       type="date"
                       min={hotelForm.checkInDate}
                       value={hotelForm.checkOutDate}
-                      onChange={(e) => setHotelForm((f) => ({ ...f, checkOutDate: e.target.value }))}
+                      onChange={(e) =>
+                        setHotelForm((f) => ({ ...f, checkOutDate: e.target.value }))
+                      }
                     />
                   </div>
                   <div className="space-y-1">

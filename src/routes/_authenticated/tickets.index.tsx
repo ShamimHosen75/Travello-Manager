@@ -7,9 +7,22 @@ import { NewTicketDialog } from "@/components/new-ticket-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { money } from "@/lib/clients";
 import { can, membershipQuery } from "@/lib/org";
 import {
@@ -59,8 +72,8 @@ function TicketsPage() {
           <div>
             <CardTitle>Air tickets</CardTitle>
             <CardDescription>
-              Every ticket keeps its full history — reissues, voids, cancellations and refunds are added,
-              never overwritten.
+              Every ticket keeps its full history — reissues, voids, cancellations and refunds are
+              added, never overwritten.
             </CardDescription>
           </div>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
@@ -136,7 +149,9 @@ function TicketsPage() {
                         >
                           {t.ticket_no}
                         </Link>
-                        {t.pnr && <span className="block text-xs text-muted-foreground">{t.pnr}</span>}
+                        {t.pnr && (
+                          <span className="block text-xs text-muted-foreground">{t.pnr}</span>
+                        )}
                       </TableCell>
                       <TableCell className="text-sm">
                         <Link

@@ -22,11 +22,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import {
-  BOOKING_STATUS_LABELS,
-  bookingListQuery,
-  bookingStatusVariant,
-} from "@/lib/bookings";
+import { BOOKING_STATUS_LABELS, bookingListQuery, bookingStatusVariant } from "@/lib/bookings";
 import { money } from "@/lib/clients";
 import { can, membershipQuery } from "@/lib/org";
 
@@ -132,9 +128,7 @@ function BookingsPage() {
                         >
                           {b.booking_no}
                         </Link>
-                        {b.pnr ? (
-                          <span className="text-muted-foreground"> · {b.pnr}</span>
-                        ) : null}
+                        {b.pnr ? <span className="text-muted-foreground"> · {b.pnr}</span> : null}
                       </TableCell>
                       <TableCell>{b.clients?.name ?? "—"}</TableCell>
                       <TableCell>
@@ -143,9 +137,7 @@ function BookingsPage() {
                       </TableCell>
                       <TableCell>{b.departure_date ?? "—"}</TableCell>
                       <TableCell>
-                        {b.hold_deadline
-                          ? new Date(b.hold_deadline).toLocaleString()
-                          : "—"}
+                        {b.hold_deadline ? new Date(b.hold_deadline).toLocaleString() : "—"}
                       </TableCell>
                       <TableCell className="text-right">{b.pax}</TableCell>
                       <TableCell className="text-right">

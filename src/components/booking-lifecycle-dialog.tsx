@@ -13,11 +13,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  BOOKING_ACTION_LABELS,
-  bookingLifecycleAction,
-  type BookingAction,
-} from "@/lib/bookings";
+import { BOOKING_ACTION_LABELS, bookingLifecycleAction, type BookingAction } from "@/lib/bookings";
 
 type Props = {
   orgId: string;
@@ -36,13 +32,7 @@ const DESCRIPTIONS: Record<BookingAction, string> = {
   cancel: "Drop the booking. It stays on record with its full history.",
 };
 
-export function BookingLifecycleDialog({
-  orgId,
-  bookingId,
-  bookingNo,
-  action,
-  onClose,
-}: Props) {
+export function BookingLifecycleDialog({ orgId, bookingId, bookingNo, action, onClose }: Props) {
   const [form, setForm] = useState(empty);
   const queryClient = useQueryClient();
 

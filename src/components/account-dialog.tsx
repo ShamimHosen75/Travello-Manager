@@ -14,7 +14,13 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import {
   ACCOUNT_TYPE_LABELS,
   chartAccountsQuery,
@@ -158,7 +164,10 @@ export function AccountDialog({
           </div>
           <div className="grid gap-2">
             <Label htmlFor="ac-parent">Sits under</Label>
-            <Select value={parentId || "none"} onValueChange={(v) => setParentId(v === "none" ? "" : v)}>
+            <Select
+              value={parentId || "none"}
+              onValueChange={(v) => setParentId(v === "none" ? "" : v)}
+            >
               <SelectTrigger id="ac-parent">
                 <SelectValue placeholder="Top level" />
               </SelectTrigger>

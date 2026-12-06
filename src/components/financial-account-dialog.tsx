@@ -14,7 +14,13 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import {
   FINANCIAL_KIND_LABELS,
   chartAccountsQuery,
@@ -98,7 +104,8 @@ export function FinancialAccountDialog({
         <DialogHeader>
           <DialogTitle>{editing ? "Edit account" : "New cash, bank or mobile account"}</DialogTitle>
           <DialogDescription>
-            These are the accounts you can pick when receiving money from a client or paying a supplier.
+            These are the accounts you can pick when receiving money from a client or paying a
+            supplier.
           </DialogDescription>
         </DialogHeader>
         <form
@@ -122,7 +129,11 @@ export function FinancialAccountDialog({
           </div>
           <div className="grid gap-2">
             <Label htmlFor="fa-kind">Kind</Label>
-            <Select value={kind} onValueChange={(v) => setKind(v as FinancialAccountKind)} disabled={editing}>
+            <Select
+              value={kind}
+              onValueChange={(v) => setKind(v as FinancialAccountKind)}
+              disabled={editing}
+            >
               <SelectTrigger id="fa-kind">
                 <SelectValue />
               </SelectTrigger>

@@ -12,7 +12,13 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { money } from "@/lib/clients";
 import {
@@ -86,7 +92,8 @@ export function SupplierPaymentDialog({
       void queryClient.invalidateQueries({ queryKey: ["supplier-bills"] });
       void queryClient.invalidateQueries({ queryKey: ["supplier-payables"] });
     },
-    onError: (error: Error) => toast.error("Could not record the payment", { description: error.message }),
+    onError: (error: Error) =>
+      toast.error("Could not record the payment", { description: error.message }),
   });
 
   const invalid = !accountId || paying <= 0 || allocated > paying;
@@ -97,8 +104,8 @@ export function SupplierPaymentDialog({
         <DialogHeader>
           <DialogTitle>Pay {supplierName}</DialogTitle>
           <DialogDescription>
-            Settle one or more posted bills. Anything you pay beyond the bills is kept as an advance with the
-            supplier.
+            Settle one or more posted bills. Anything you pay beyond the bills is kept as an advance
+            with the supplier.
           </DialogDescription>
         </DialogHeader>
 
@@ -157,7 +164,12 @@ export function SupplierPaymentDialog({
           </div>
           <div className="grid gap-2">
             <Label htmlFor="p-date">Payment date</Label>
-            <Input id="p-date" type="date" value={paidAt} onChange={(e) => setPaidAt(e.target.value)} />
+            <Input
+              id="p-date"
+              type="date"
+              value={paidAt}
+              onChange={(e) => setPaidAt(e.target.value)}
+            />
           </div>
           <div className="grid gap-2 sm:col-span-2">
             <Label htmlFor="p-ref">Reference</Label>
@@ -209,7 +221,12 @@ export function SupplierPaymentDialog({
 
           <div className="grid gap-2 sm:col-span-2">
             <Label htmlFor="p-notes">Notes</Label>
-            <Textarea id="p-notes" rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} />
+            <Textarea
+              id="p-notes"
+              rows={2}
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+            />
           </div>
 
           <DialogFooter className="sm:col-span-2">

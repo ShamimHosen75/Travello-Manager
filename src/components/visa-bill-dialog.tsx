@@ -140,11 +140,7 @@ export function VisaBillDialog({
             </div>
             <div className="grid gap-2">
               <Label htmlFor="vb-ref">Supplier reference</Label>
-              <Input
-                id="vb-ref"
-                value={reference}
-                onChange={(e) => setReference(e.target.value)}
-              />
+              <Input id="vb-ref" value={reference} onChange={(e) => setReference(e.target.value)} />
             </div>
           </div>
 

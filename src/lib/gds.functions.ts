@@ -37,7 +37,11 @@ export type GdsHotelResult =
   | { ok: true; offers: GdsHotelOffer[] }
   | { ok: false; reason: "not_configured" | "failed"; message: string };
 
-function toFailure(error: unknown): { ok: false; reason: "not_configured" | "failed"; message: string } {
+function toFailure(error: unknown): {
+  ok: false;
+  reason: "not_configured" | "failed";
+  message: string;
+} {
   const raw = error instanceof Error ? error.message : String(error);
   if (raw === "GDS_NOT_CONFIGURED") {
     return {
@@ -55,7 +59,11 @@ function toFailure(error: unknown): { ok: false; reason: "not_configured" | "fai
   }
   if (raw.startsWith("GDS_REQUEST_FAILED")) {
     const detail = raw.split(":").slice(2).join(":").trim();
-    return { ok: false, reason: "failed", message: detail || "The rate provider returned an error." };
+    return {
+      ok: false,
+      reason: "failed",
+      message: detail || "The rate provider returned an error.",
+    };
   }
   return { ok: false, reason: "failed", message: "Could not reach the rate provider." };
 }
@@ -66,7 +74,7 @@ export const gdsFeedStatus = createServerFn({ method: "GET" })
     const { gdsCredentialsPresent } = await import("./gds.server");
     return {
       configured: gdsCredentialsPresent(),
-      environment: process.env['AMADEUS_ENV'] === "production" ? "production" : "test",
+      environment: process.env["AMADEUS_ENV"] === "production" ? "production" : "test",
     };
   });
 

@@ -7,7 +7,14 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { money } from "@/lib/clients";
 import { sourceLabel } from "@/lib/journal";
 import { membershipQuery } from "@/lib/org";
@@ -130,7 +137,8 @@ function SupplierLedgerPage() {
             <CardHeader>
               <CardTitle>Balances</CardTitle>
               <CardDescription>
-                Worked out from posted entries only. Pick a row to see that supplier&apos;s statement.
+                Worked out from posted entries only. Pick a row to see that supplier&apos;s
+                statement.
               </CardDescription>
             </CardHeader>
             <CardContent className="p-0">
@@ -174,7 +182,9 @@ function SupplierLedgerPage() {
                         </TableCell>
                         <TableCell className="text-right font-mono text-xs">
                           {money(r.paid, currency)}
-                          <span className="block text-muted-foreground">{r.payment_count} payments</span>
+                          <span className="block text-muted-foreground">
+                            {r.payment_count} payments
+                          </span>
                         </TableCell>
                         <TableCell className="text-right font-mono text-xs">
                           {money(r.credit, currency)}

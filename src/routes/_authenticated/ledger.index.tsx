@@ -88,7 +88,8 @@ function LedgerPage() {
             <div>
               <CardTitle>Pick an account</CardTitle>
               <CardDescription>
-                Balances come from the journal only. A reversed entry stays visible next to its reversal.
+                Balances come from the journal only. A reversed entry stays visible next to its
+                reversal.
               </CardDescription>
             </div>
             <div className="grid gap-3 sm:grid-cols-3">

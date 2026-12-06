@@ -14,12 +14,25 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { createAirline } from "@/lib/airlines";
 import { suppliersQuery } from "@/lib/suppliers";
 
-const empty = { name: "", iataCode: "", icaoCode: "", country: "", defaultSupplierId: "", notes: "" };
+const empty = {
+  name: "",
+  iataCode: "",
+  icaoCode: "",
+  country: "",
+  defaultSupplierId: "",
+  notes: "",
+};
 
 export function NewAirlineDialog({ orgId }: { orgId: string }) {
   const [open, setOpen] = useState(false);
@@ -44,10 +57,12 @@ export function NewAirlineDialog({ orgId }: { orgId: string }) {
       setOpen(false);
       void queryClient.invalidateQueries({ queryKey: ["airlines"] });
     },
-    onError: (error: Error) => toast.error("Could not add the airline", { description: error.message }),
+    onError: (error: Error) =>
+      toast.error("Could not add the airline", { description: error.message }),
   });
 
-  const set = (key: keyof typeof empty) => (value: string) => setForm((f) => ({ ...f, [key]: value }));
+  const set = (key: keyof typeof empty) => (value: string) =>
+    setForm((f) => ({ ...f, [key]: value }));
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -60,8 +75,8 @@ export function NewAirlineDialog({ orgId }: { orgId: string }) {
         <DialogHeader>
           <DialogTitle>New airline</DialogTitle>
           <DialogDescription>
-            Airlines you add here can be picked on a ticket, so the name and code are always spelled the same
-            way.
+            Airlines you add here can be picked on a ticket, so the name and code are always spelled
+            the same way.
           </DialogDescription>
         </DialogHeader>
         <form
@@ -105,7 +120,11 @@ export function NewAirlineDialog({ orgId }: { orgId: string }) {
           </div>
           <div className="grid gap-2">
             <Label htmlFor="a-country">Country</Label>
-            <Input id="a-country" value={form.country} onChange={(e) => set("country")(e.target.value)} />
+            <Input
+              id="a-country"
+              value={form.country}
+              onChange={(e) => set("country")(e.target.value)}
+            />
           </div>
           <div className="grid gap-2">
             <Label htmlFor="a-supplier">Usually bought from</Label>
@@ -127,7 +146,12 @@ export function NewAirlineDialog({ orgId }: { orgId: string }) {
           </div>
           <div className="grid gap-2 sm:col-span-2">
             <Label htmlFor="a-notes">Notes</Label>
-            <Textarea id="a-notes" rows={2} value={form.notes} onChange={(e) => set("notes")(e.target.value)} />
+            <Textarea
+              id="a-notes"
+              rows={2}
+              value={form.notes}
+              onChange={(e) => set("notes")(e.target.value)}
+            />
           </div>
           <DialogFooter className="sm:col-span-2">
             <Button type="button" variant="ghost" onClick={() => setOpen(false)}>

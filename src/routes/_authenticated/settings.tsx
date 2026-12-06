@@ -14,9 +14,15 @@ export const Route = createFileRoute("/_authenticated/settings")({
   head: () => ({
     meta: [
       { title: "Settings — Travello-Manager" },
-      { name: "description", content: "Company details, branches, roles and permissions for your agency." },
+      {
+        name: "description",
+        content: "Company details, branches, roles and permissions for your agency.",
+      },
       { property: "og:title", content: "Settings — Travello-Manager" },
-      { property: "og:description", content: "Manage company profile, branches, roles and permissions." },
+      {
+        property: "og:description",
+        content: "Manage company profile, branches, roles and permissions.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -69,9 +75,27 @@ function SettingsPage() {
           </CardHeader>
           <CardContent>
             <div className="grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label="Theme">
-              <ThemeOption value="light" label="Light" icon={Sun} selected={theme === "light"} onSelect={setTheme} />
-              <ThemeOption value="dark" label="Dark" icon={Moon} selected={theme === "dark"} onSelect={setTheme} />
-              <ThemeOption value="system" label="System" icon={Laptop} selected={theme === "system"} onSelect={setTheme} />
+              <ThemeOption
+                value="light"
+                label="Light"
+                icon={Sun}
+                selected={theme === "light"}
+                onSelect={setTheme}
+              />
+              <ThemeOption
+                value="dark"
+                label="Dark"
+                icon={Moon}
+                selected={theme === "dark"}
+                onSelect={setTheme}
+              />
+              <ThemeOption
+                value="system"
+                label="System"
+                icon={Laptop}
+                selected={theme === "system"}
+                onSelect={setTheme}
+              />
             </div>
           </CardContent>
         </Card>
@@ -100,7 +124,10 @@ function SettingsPage() {
               <Skeleton className="h-20 w-full" />
             ) : (
               branches.data?.map((b) => (
-                <div key={b.id} className="flex items-center justify-between rounded-md border px-3 py-2">
+                <div
+                  key={b.id}
+                  className="flex items-center justify-between rounded-md border px-3 py-2"
+                >
                   <span>{b.name}</span>
                   <Badge variant="outline">{b.code ?? "—"}</Badge>
                 </div>
@@ -112,11 +139,15 @@ function SettingsPage() {
         <Card className="lg:col-span-2">
           <CardHeader>
             <CardTitle>Roles &amp; permissions</CardTitle>
-            <CardDescription>Eight standard roles, enforced by the database not just the screen.</CardDescription>
+            <CardDescription>
+              Eight standard roles, enforced by the database not just the screen.
+            </CardDescription>
           </CardHeader>
           <CardContent className="grid gap-3 sm:grid-cols-2">
             {roles.isLoading
-              ? Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-16 w-full" />)
+              ? Array.from({ length: 4 }).map((_, i) => (
+                  <Skeleton key={i} className="h-16 w-full" />
+                ))
               : roles.data?.map((r) => (
                   <div key={r.id} className="rounded-md border p-3">
                     <div className="flex items-center justify-between">
