@@ -1,19 +1,12 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
-import { lovable } from "@/integrations/lovable/index";
+import { db } from "@/integrations/neon/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { BrandLogo } from "@/components/brand";
-
-/** True while the app runs against the Lovable Cloud managed Supabase project. */
-function usesLovableCloud(): boolean {
-  const url = String(import.meta.env["VITE_SUPABASE_URL"] ?? "");
-  return url.includes(".lovable.cloud");
-}
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -46,7 +39,7 @@ function AuthPage() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
+    db.auth.getSession().then(({ data }) => {
       if (data.session) navigate({ to: "/dashboard", replace: true });
     });
   }, [navigate]);
@@ -56,23 +49,25 @@ function AuthPage() {
     setBusy(true);
     try {
       if (mode === "signup") {
-        const { data, error } = await supabase.auth.signUp({
+        const { data, error } = await db.auth.signUp({
           email,
           password,
           options: {
-            emailRedirectTo: window.location.origin,
-            data: { full_name: fullName },
+            emailRedirectTo: `${window.location.origin}/auth`,
+            // Neon Auth stores this as the user's name (user_metadata.displayName).
+            data: { displayName: fullName },
           },
         });
-        if (error) throw error;
-        if (!data.session) {
+        // With email verification on, sign-up succeeds but there is no session yet.
+        if (error?.code === "session_not_found" || (!error && !data.session)) {
           toast.success("Check your inbox to confirm your email, then sign in.");
           setMode("signin");
           return;
         }
+        if (error) throw error;
         navigate({ to: "/onboarding", replace: true });
       } else {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        const { error } = await db.auth.signInWithPassword({ email, password });
         if (error) throw error;
         navigate({ to: "/dashboard", replace: true });
       }
@@ -83,33 +78,36 @@ function AuthPage() {
     }
   }
 
-  async function handleGoogle() {
-    setBusy(true);
-
-    // On our own Supabase project, use Supabase's built-in Google provider.
-    // On Lovable Cloud, Google sign-in goes through Lovable's OAuth broker.
-    if (!usesLovableCloud()) {
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: { redirectTo: `${window.location.origin}/dashboard` },
-      });
-      if (error) {
-        setBusy(false);
-        toast.error("Google sign-in failed. Please try again.");
-      }
-      return; // the browser is redirected to Google
-    }
-
-    const result = await lovable.auth.signInWithOAuth("google", {
-      redirect_uri: window.location.origin,
-    });
-    if (result.error) {
-      setBusy(false);
-      toast.error("Google sign-in failed. Please try again.");
+  async function handleForgotPassword() {
+    if (!email) {
+      toast.error('Enter your email first, then choose "Forgot password".');
       return;
     }
-    if (result.redirected) return;
-    navigate({ to: "/dashboard", replace: true });
+    setBusy(true);
+    const { error } = await db.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/reset-password`,
+    });
+    setBusy(false);
+    // Same message whether or not the account exists, so the form can't be
+    // used to find out which emails are registered.
+    if (error && error.status !== undefined && error.status >= 500) {
+      toast.error("Could not send the email. Please try again.");
+      return;
+    }
+    toast.success("If an account exists for this email, a reset link is on its way.");
+  }
+
+  async function handleGoogle() {
+    setBusy(true);
+    const { error } = await db.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: `${window.location.origin}/dashboard` },
+    });
+    if (error) {
+      setBusy(false);
+      toast.error("Google sign-in failed. Please try again.");
+    }
+    // On success the browser is redirected to Google.
   }
 
   return (
@@ -168,6 +166,16 @@ function AuthPage() {
               <Button type="submit" className="w-full" disabled={busy}>
                 {mode === "signin" ? "Sign in" : "Create account"}
               </Button>
+              {mode === "signin" && (
+                <button
+                  type="button"
+                  className="block w-full text-center text-sm text-muted-foreground underline-offset-4 hover:underline"
+                  onClick={handleForgotPassword}
+                  disabled={busy}
+                >
+                  Forgot password?
+                </button>
+              )}
             </form>
 
             <div className="relative py-1 text-center text-xs text-muted-foreground">

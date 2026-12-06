@@ -1,4 +1,4 @@
-import { supabase } from "@/integrations/supabase/client";
+import { db } from "@/integrations/neon/client";
 import type { DocStatus, PaymentMethod, SettlementStatus } from "@/lib/suppliers";
 
 export type InvoiceItemType = "ticket" | "visa" | "package" | "other";
@@ -110,7 +110,7 @@ export function invoiceListQuery(
     queryKey: ["invoices", orgId, filters.search, filters.status] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<InvoiceRow[]> => {
-      let q = supabase
+      let q = db
         .from("invoices")
         .select(`${INVOICE_COLUMNS}, clients!inner(name, client_code)`)
         .eq("organization_id", orgId!)
@@ -134,7 +134,7 @@ export function invoiceQuery(orgId: string | undefined, invoiceId: string) {
     queryKey: ["invoice", orgId, invoiceId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<InvoiceRow | null> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("invoices")
         .select(`${INVOICE_COLUMNS}, clients!inner(name, client_code)`)
         .eq("organization_id", orgId!)
@@ -151,7 +151,7 @@ export function invoiceItemsQuery(orgId: string | undefined, invoiceId: string) 
     queryKey: ["invoice-items", orgId, invoiceId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<InvoiceItemRow[]> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("invoice_items")
         .select("id, item_type, ref_table, ref_id, description, qty, unit_price, total")
         .eq("organization_id", orgId!)
@@ -168,7 +168,7 @@ export function invoiceBalancesQuery(orgId: string | undefined, clientId?: strin
     queryKey: ["invoice-balances", orgId, clientId ?? "all"] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<InvoiceBalanceRow[]> => {
-      let q = supabase
+      let q = db
         .from("v_invoice_balances")
         .select(
           "invoice_id, invoice_no, client_id, invoice_date, due_date, grand_total, paid, balance, status, payment_status",
@@ -188,7 +188,7 @@ export function receivablesQuery(orgId: string | undefined) {
     queryKey: ["client-receivables", orgId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<Record<string, number>> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("v_client_receivables")
         .select("client_id, receivable")
         .eq("organization_id", orgId!);
@@ -207,7 +207,7 @@ export function clientPaymentsQuery(orgId: string | undefined, clientId?: string
     queryKey: ["client-payments", orgId, clientId ?? "all"] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<ClientPaymentRow[]> => {
-      let q = supabase
+      let q = db
         .from("client_payments")
         .select(
           "id, payment_no, client_id, amount, received_at, method, reference, notes, status, financial_accounts(name), clients!inner(name, client_code)",
@@ -230,7 +230,7 @@ export function uninvoicedSalesQuery(orgId: string | undefined, clientId: string
     enabled: !!orgId && !!clientId,
     queryFn: async (): Promise<UninvoicedSale[]> => {
       const [tickets, visas, packages] = await Promise.all([
-        supabase
+        db
           .from("tickets")
           .select("id, ticket_no, pnr, origin, destination, issue_date, selling_price")
           .eq("organization_id", orgId!)
@@ -239,7 +239,7 @@ export function uninvoicedSalesQuery(orgId: string | undefined, clientId: string
           .not("status", "in", "(void,cancelled)")
           .order("issue_date", { ascending: false })
           .limit(100),
-        supabase
+        db
           .from("visa_applications")
           .select("id, application_no, country, visa_type, applied_date, selling_price")
           .eq("organization_id", orgId!)
@@ -248,7 +248,7 @@ export function uninvoicedSalesQuery(orgId: string | undefined, clientId: string
           .neq("status", "cancelled")
           .order("applied_date", { ascending: false })
           .limit(100),
-        supabase
+        db
           .from("packages")
           .select("id, booking_no, title, destination, booking_date, selling_price")
           .eq("organization_id", orgId!)
@@ -310,7 +310,7 @@ export async function createInvoiceFromSales(input: {
   dueDate?: string;
   reference?: string;
 }) {
-  const { data, error } = await supabase.rpc("create_invoice_from_sales", {
+  const { data, error } = await db.rpc("create_invoice_from_sales", {
     _org: input.orgId,
     _client_id: input.clientId,
     _ticket_ids: input.ticketIds,
@@ -335,7 +335,7 @@ export async function createInvoice(input: {
   tax?: number;
   notes?: string;
 }) {
-  const { data, error } = await supabase.rpc("create_invoice", {
+  const { data, error } = await db.rpc("create_invoice", {
     _org: input.orgId,
     _client_id: input.clientId,
     _items: input.items.map((i) => ({
@@ -356,7 +356,7 @@ export async function createInvoice(input: {
 }
 
 export async function postInvoice(orgId: string, invoiceId: string) {
-  const { data, error } = await supabase.rpc("post_invoice", {
+  const { data, error } = await db.rpc("post_invoice", {
     _org: orgId,
     _invoice_id: invoiceId,
   });
@@ -365,7 +365,7 @@ export async function postInvoice(orgId: string, invoiceId: string) {
 }
 
 export async function voidInvoice(orgId: string, invoiceId: string, reason?: string) {
-  const { data, error } = await supabase.rpc("void_invoice", {
+  const { data, error } = await db.rpc("void_invoice", {
     _org: orgId,
     _invoice_id: invoiceId,
     ...(reason ? { _reason: reason } : {}),
@@ -385,7 +385,7 @@ export async function createClientPayment(input: {
   reference?: string;
   notes?: string;
 }) {
-  const { data, error } = await supabase.rpc("create_client_payment", {
+  const { data, error } = await db.rpc("create_client_payment", {
     _org: input.orgId,
     _client_id: input.clientId,
     _amount: input.amount,

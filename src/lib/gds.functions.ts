@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireNeonAuth } from "@/integrations/neon/auth-middleware";
 import type { GdsFlightOffer, GdsHotelOffer } from "./gds.server";
 
 const iata = z
@@ -69,7 +69,7 @@ function toFailure(error: unknown): {
 }
 
 export const gdsFeedStatus = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireNeonAuth])
   .handler(async () => {
     const { gdsCredentialsPresent } = await import("./gds.server");
     return {
@@ -79,7 +79,7 @@ export const gdsFeedStatus = createServerFn({ method: "GET" })
   });
 
 export const searchGdsFlights = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireNeonAuth])
   .inputValidator((data: unknown) => flightSchema.parse(data))
   .handler(async ({ data }): Promise<GdsFlightResult> => {
     try {
@@ -91,7 +91,7 @@ export const searchGdsFlights = createServerFn({ method: "POST" })
   });
 
 export const searchGdsHotels = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireNeonAuth])
   .inputValidator((data: unknown) => hotelSchema.parse(data))
   .handler(async ({ data }): Promise<GdsHotelResult> => {
     try {

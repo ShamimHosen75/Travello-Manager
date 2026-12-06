@@ -1,11 +1,11 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
-import { supabase } from "@/integrations/supabase/client";
+import { db } from "@/integrations/neon/client";
 import { membershipQuery } from "@/lib/org";
 
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
   beforeLoad: async ({ context, location }) => {
-    const { data, error } = await supabase.auth.getUser();
+    const { data, error } = await db.auth.getUser();
     if (error || !data.user) throw redirect({ to: "/auth" });
 
     // A signed-in user without an active workspace membership can only reach

@@ -1,4 +1,4 @@
-import { supabase } from "@/integrations/supabase/client";
+import { db } from "@/integrations/neon/client";
 
 export type LeadSource = "whatsapp" | "meta_ads" | "meta_leads" | "manual";
 export type LeadStatus = "new" | "contacted" | "qualified" | "converted" | "lost";
@@ -37,7 +37,7 @@ export function leadsQuery(orgId: string | undefined) {
     queryKey: ["marketing-leads", orgId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<LeadRow[]> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("marketing_leads")
         .select(
           "id, source, full_name, phone, email, campaign_name, ad_name, form_name, message, status, received_at",
@@ -52,7 +52,7 @@ export function leadsQuery(orgId: string | undefined) {
 }
 
 export async function setLeadStatus(leadId: string, status: LeadStatus) {
-  const { error } = await supabase.from("marketing_leads").update({ status }).eq("id", leadId);
+  const { error } = await db.from("marketing_leads").update({ status }).eq("id", leadId);
   if (error) throw error;
 }
 
@@ -68,7 +68,7 @@ export function leadsListQuery(orgId: string | undefined, filters: LeadFilters =
     ] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<LeadRow[]> => {
-      let q = supabase
+      let q = db
         .from("marketing_leads")
         .select(
           "id, source, full_name, phone, email, campaign_name, ad_name, form_name, message, status, received_at",

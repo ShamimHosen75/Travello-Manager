@@ -1,4 +1,4 @@
-import { supabase } from "@/integrations/supabase/client";
+import { db } from "@/integrations/neon/client";
 
 export type VisaStatus =
   | "draft"
@@ -142,7 +142,7 @@ export function visaListQuery(
     queryKey: ["visas", orgId, filters.search, filters.status] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<VisaApplication[]> => {
-      let q = supabase
+      let q = db
         .from("visa_applications")
         .select(`${VISA_COLUMNS}, clients!inner(name, client_code)`)
         .eq("organization_id", orgId!)
@@ -168,7 +168,7 @@ export function visaQuery(orgId: string | undefined, applicationId: string) {
     queryKey: ["visa", orgId, applicationId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<VisaApplication | null> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("visa_applications")
         .select(
           `${VISA_COLUMNS}, clients!inner(name, client_code), passengers(full_name, passport_no), suppliers(name, supplier_code)`,
@@ -187,7 +187,7 @@ export function visaHistoryQuery(orgId: string | undefined, applicationId: strin
     queryKey: ["visa-history", orgId, applicationId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<VisaTransaction[]> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("visa_transactions")
         .select(
           "id, txn_type, txn_date, from_status, to_status, penalty, supplier_fee, agency_service_charge, customer_charge, refundable_amount, supplier_cost_delta, profit_delta, notes, created_at",
@@ -222,7 +222,7 @@ export async function createVisaApplication(input: {
   status: "draft" | "submitted";
   remarks?: string;
 }) {
-  const { data, error } = await supabase.rpc("create_visa_application", {
+  const { data, error } = await db.rpc("create_visa_application", {
     _org: input.orgId,
     _client_id: input.clientId,
     _country: input.country,
@@ -262,7 +262,7 @@ export async function visaLifecycleAction(input: {
   visaExpiryDate?: string;
   notes?: string;
 }) {
-  const { data, error } = await supabase.rpc("visa_lifecycle_action", {
+  const { data, error } = await db.rpc("visa_lifecycle_action", {
     _org: input.orgId,
     _application_id: input.applicationId,
     _action: input.action,
@@ -315,7 +315,7 @@ export function dashboardKpisQuery(orgId: string | undefined) {
     queryKey: ["dashboard-kpis", orgId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<DashboardKpis> => {
-      const { data, error } = await supabase.rpc("dashboard_kpis", { _org: orgId! });
+      const { data, error } = await db.rpc("dashboard_kpis", { _org: orgId! });
       if (error) throw error;
       return data as unknown as DashboardKpis;
     },
@@ -364,7 +364,7 @@ export function visaLedgerQuery(orgId: string | undefined, search: string) {
     queryKey: ["visa-ledger", orgId, search] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<VisaLedgerRow[]> => {
-      let q = supabase
+      let q = db
         .from("v_visa_ledger")
         .select(
           "application_id, application_no, applied_date, client_id, client_name, supplier_id, supplier_name, country, status, selling_price, supplier_cost, service_charge, discount, direct_expense, profit, supplier_bill_id, supplier_bill_no, supplier_bill_status, supplier_payment_status, invoice_id, invoice_no, invoice_status, client_payment_status, client_paid, client_due",
@@ -391,7 +391,7 @@ export function unbilledVisasQuery(orgId: string | undefined) {
     queryKey: ["unbilled-visas", orgId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<VisaApplication[]> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("visa_applications")
         .select(VISA_COLUMNS)
         .eq("organization_id", orgId!)
@@ -414,7 +414,7 @@ export async function createSupplierBillFromVisas(input: {
   dueDate?: string;
   reference?: string;
 }) {
-  const { data, error } = await supabase.rpc("create_supplier_bill_from_visas", {
+  const { data, error } = await db.rpc("create_supplier_bill_from_visas", {
     _org: input.orgId,
     _supplier_id: input.supplierId,
     _visa_ids: input.visaIds,

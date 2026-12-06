@@ -11,7 +11,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { supabase } from "@/integrations/supabase/client";
+import { db } from "@/integrations/neon/client";
 import { membershipQuery } from "@/lib/org";
 
 export const Route = createFileRoute("/_authenticated/accounting")({
@@ -42,7 +42,7 @@ function AccountingPage() {
     queryKey: ["accounts", orgId],
     enabled: !!orgId,
     queryFn: async () => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("accounts")
         .select("id, code, name, type")
         .eq("organization_id", orgId!)
@@ -56,7 +56,7 @@ function AccountingPage() {
     queryKey: ["trial-balance", orgId],
     enabled: !!orgId,
     queryFn: async () => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("v_trial_balance")
         .select("code, name, total_debit, total_credit")
         .eq("organization_id", orgId!)

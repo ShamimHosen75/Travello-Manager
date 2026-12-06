@@ -1,4 +1,4 @@
-import { supabase } from "@/integrations/supabase/client";
+import { db } from "@/integrations/neon/client";
 import type { JournalStatus } from "@/lib/journal";
 
 export type ExpenseRow = {
@@ -18,7 +18,7 @@ export function expensesQuery(orgId: string | undefined, range: { from?: string;
     queryKey: ["expenses", orgId, range.from ?? "", range.to ?? ""] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<ExpenseRow[]> => {
-      const { data, error } = await supabase.rpc("list_expenses", {
+      const { data, error } = await db.rpc("list_expenses", {
         _org: orgId!,
         ...(range.from ? { _from: range.from } : {}),
         ...(range.to ? { _to: range.to } : {}),
@@ -37,7 +37,7 @@ export async function recordExpense(input: {
   expenseDate?: string;
   memo?: string;
 }) {
-  const { data, error } = await supabase.rpc("record_expense", {
+  const { data, error } = await db.rpc("record_expense", {
     _org: input.orgId,
     _expense_account_id: input.expenseAccountId,
     _financial_account_id: input.financialAccountId,

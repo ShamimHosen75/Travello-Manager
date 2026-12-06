@@ -1,4 +1,4 @@
-import { supabase } from "@/integrations/supabase/client";
+import { db } from "@/integrations/neon/client";
 
 export type Membership = {
   id: string;
@@ -16,11 +16,11 @@ export type Membership = {
 };
 
 export async function fetchMembership(): Promise<Membership | null> {
-  const { data: auth } = await supabase.auth.getUser();
+  const { data: auth } = await db.auth.getUser();
   const user = auth.user;
   if (!user) return null;
 
-  const { data, error } = await supabase
+  const { data, error } = await db
     .from("org_members")
     .select(
       "id, organization_id, organizations(id, name, base_currency, country, status, invoice_prefix), roles(name, slug, role_permissions(permission_code))",
@@ -59,7 +59,7 @@ export function can(membership: Membership | null | undefined, code: string) {
 }
 
 export async function createOrganization(name: string, fullName: string) {
-  const { data, error } = await supabase.rpc("create_organization", {
+  const { data, error } = await db.rpc("create_organization", {
     _name: name,
     _full_name: fullName,
   });

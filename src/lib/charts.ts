@@ -1,4 +1,4 @@
-import { supabase } from "@/integrations/supabase/client";
+import { db } from "@/integrations/neon/client";
 
 export type MonthPoint = {
   month: string;
@@ -29,7 +29,7 @@ export function dashboardChartsQuery(orgId: string | undefined, months = 6) {
     queryKey: ["dashboard-charts", orgId, months] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<DashboardCharts> => {
-      const { data, error } = await supabase.rpc("dashboard_charts", {
+      const { data, error } = await db.rpc("dashboard_charts", {
         _org: orgId!,
         _months: months,
       });

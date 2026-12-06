@@ -1,4 +1,4 @@
-import { supabase } from "@/integrations/supabase/client";
+import { db } from "@/integrations/neon/client";
 import type { CabinClass, TripType } from "@/lib/tickets";
 
 export type BookingStatus = "inquiry" | "held" | "confirmed" | "ticketed" | "expired" | "cancelled";
@@ -109,7 +109,7 @@ export function bookingListQuery(
     queryKey: ["bookings", orgId, filters.search, filters.status] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<BookingRow[]> => {
-      let q = supabase
+      let q = db
         .from("bookings")
         .select(`${BOOKING_COLUMNS}, clients!inner(name, client_code)`)
         .eq("organization_id", orgId!)
@@ -135,7 +135,7 @@ export function bookingQuery(orgId: string | undefined, bookingId: string) {
     queryKey: ["booking", orgId, bookingId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<BookingRow | null> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("bookings")
         .select(
           `${BOOKING_COLUMNS}, clients!inner(name, client_code), passengers(full_name, passport_no)`,
@@ -154,7 +154,7 @@ export function bookingHistoryQuery(orgId: string | undefined, bookingId: string
     queryKey: ["booking-history", orgId, bookingId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<BookingTransaction[]> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("booking_transactions")
         .select("id, txn_type, txn_date, from_status, to_status, notes, created_at")
         .eq("organization_id", orgId!)
@@ -171,7 +171,7 @@ export function bookingTicketQuery(orgId: string | undefined, bookingId: string)
     queryKey: ["booking-ticket", orgId, bookingId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<{ id: string; ticket_no: string } | null> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("tickets")
         .select("id, ticket_no")
         .eq("organization_id", orgId!)
@@ -207,7 +207,7 @@ export async function createBooking(input: {
   hotelCheckIn?: string;
   hotelCheckOut?: string;
 }) {
-  const { data, error } = await supabase.rpc("create_booking_with_hotel", {
+  const { data, error } = await db.rpc("create_booking_with_hotel", {
     _org: input.orgId,
     _client_id: input.clientId,
     _cabin_class: input.cabinClass,
@@ -243,7 +243,7 @@ export async function bookingLifecycleAction(input: {
   holdDeadline?: string;
   notes?: string;
 }) {
-  const { data, error } = await supabase.rpc("booking_lifecycle_action", {
+  const { data, error } = await db.rpc("booking_lifecycle_action", {
     _org: input.orgId,
     _booking_id: input.bookingId,
     _action: input.action,
@@ -268,7 +268,7 @@ export async function issueTicketFromBooking(input: {
   issueDate?: string;
   remarks?: string;
 }) {
-  const { data, error } = await supabase.rpc("issue_ticket_from_booking", {
+  const { data, error } = await db.rpc("issue_ticket_from_booking", {
     _org: input.orgId,
     _booking_id: input.bookingId,
     _supplier_base_fare: input.supplierBaseFare,

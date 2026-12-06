@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { createOrganization, membershipQuery } from "@/lib/org";
-import { supabase } from "@/integrations/supabase/client";
+import { db } from "@/integrations/neon/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -38,9 +38,11 @@ function Onboarding() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => {
-      const meta = data.user?.user_metadata as { full_name?: string } | undefined;
-      if (meta?.full_name) setFullName(meta.full_name);
+    db.auth.getUser().then(({ data }) => {
+      const meta = data.user?.user_metadata as
+        { displayName?: string; full_name?: string } | undefined;
+      const name = meta?.displayName ?? meta?.full_name;
+      if (name) setFullName(name);
     });
   }, []);
 

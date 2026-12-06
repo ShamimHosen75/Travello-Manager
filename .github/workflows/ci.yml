@@ -56,5 +56,8 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Apply migrations and run RLS checks
+      - name: Apply Supabase migrations and run RLS checks
         run: tests/db/run.sh
+
+      - name: Apply Neon migrations and run tenant, branch and accounting checks
+        run: tests/neon-db/run.sh

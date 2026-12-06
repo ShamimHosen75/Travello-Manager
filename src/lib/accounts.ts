@@ -1,4 +1,4 @@
-import { supabase } from "@/integrations/supabase/client";
+import { db } from "@/integrations/neon/client";
 
 export type AccountType =
   "asset" | "liability" | "equity" | "revenue" | "cost_of_sales" | "expense";
@@ -184,7 +184,7 @@ export function chartAccountsQuery(orgId: string | undefined) {
     queryKey: ["chart-accounts", orgId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<ChartAccountRow[]> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("accounts")
         .select("id, code, name, type, parent_id, is_system, is_active")
         .eq("organization_id", orgId!)
@@ -200,7 +200,7 @@ export function accountMappingsQuery(orgId: string | undefined) {
     queryKey: ["account-mappings", orgId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<MappingRow[]> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("account_mappings")
         .select("mapping_key, account_id")
         .eq("organization_id", orgId!);
@@ -215,7 +215,7 @@ export function orgFinancialAccountsQuery(orgId: string | undefined) {
     queryKey: ["org-financial-accounts", orgId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<FinancialAccountRow[]> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("financial_accounts")
         .select(
           "id, name, kind, account_id, bank_name, account_no, is_active, accounts(code, name)",
@@ -235,7 +235,7 @@ export async function createAccount(input: {
   type: AccountType;
   parentId?: string;
 }) {
-  const { data, error } = await supabase.rpc("create_account", {
+  const { data, error } = await db.rpc("create_account", {
     _org: input.orgId,
     _code: input.code,
     _name: input.name,
@@ -254,7 +254,7 @@ export async function updateAccount(input: {
   parentId?: string;
   isActive?: boolean;
 }) {
-  const { data, error } = await supabase.rpc("update_account", {
+  const { data, error } = await db.rpc("update_account", {
     _org: input.orgId,
     _account_id: input.accountId,
     ...(input.name !== undefined ? { _name: input.name } : {}),
@@ -271,7 +271,7 @@ export async function setAccountMapping(input: {
   key: MappingKey;
   accountId: string;
 }) {
-  const { data, error } = await supabase.rpc("set_account_mapping", {
+  const { data, error } = await db.rpc("set_account_mapping", {
     _org: input.orgId,
     _key: input.key,
     _account_id: input.accountId,
@@ -288,7 +288,7 @@ export async function createFinancialAccount(input: {
   bankName?: string;
   accountNo?: string;
 }) {
-  const { data, error } = await supabase.rpc("create_financial_account", {
+  const { data, error } = await db.rpc("create_financial_account", {
     _org: input.orgId,
     _name: input.name,
     _kind: input.kind,
@@ -309,7 +309,7 @@ export async function updateFinancialAccount(input: {
   accountNo?: string;
   isActive?: boolean;
 }) {
-  const { data, error } = await supabase.rpc("update_financial_account", {
+  const { data, error } = await db.rpc("update_financial_account", {
     _org: input.orgId,
     _financial_account_id: input.financialAccountId,
     ...(input.name !== undefined ? { _name: input.name } : {}),

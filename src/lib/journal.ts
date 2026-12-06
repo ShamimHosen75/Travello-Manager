@@ -1,5 +1,5 @@
-import { supabase } from "@/integrations/supabase/client";
-import type { Json } from "@/integrations/supabase/types";
+import { db } from "@/integrations/neon/client";
+import type { Json } from "@/integrations/neon/types";
 
 export type JournalStatus = "draft" | "posted" | "reversed";
 
@@ -78,7 +78,7 @@ export function accountsQuery(orgId: string | undefined) {
     queryKey: ["accounts", orgId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<AccountRow[]> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("accounts")
         .select("id, code, name, type")
         .eq("organization_id", orgId!)
@@ -104,7 +104,7 @@ export function journalEntriesQuery(
     ] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<JournalEntryRow[]> => {
-      let query = supabase
+      let query = db
         .from("journal_entries")
         .select(
           "id, entry_no, entry_date, memo, source_type, source_id, status, reversed_by_entry_id, journal_entry_lines(debit, credit)",
@@ -128,7 +128,7 @@ export function journalEntryQuery(orgId: string | undefined, entryId: string) {
     queryKey: ["journal-entry", orgId, entryId] as const,
     enabled: !!orgId,
     queryFn: async () => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("journal_entries")
         .select(
           "id, entry_no, entry_date, memo, source_type, source_id, status, reversed_by_entry_id, posted_at, journal_entry_lines(id, debit, credit, memo, party_type, party_id, accounts(id, code, name, type))",
@@ -170,7 +170,7 @@ export function ledgerQuery(
     queryKey: ["ledger", orgId, accountId, filters.from ?? "", filters.to ?? ""] as const,
     enabled: !!orgId && !!accountId,
     queryFn: async (): Promise<JournalLineRow[]> => {
-      let query = supabase
+      let query = db
         .from("v_journal_lines")
         .select(
           "line_id, entry_id, entry_no, entry_date, memo, source_type, status, account_id, account_code, account_name, account_type, debit, credit, line_memo",
@@ -202,7 +202,7 @@ export async function createManualJournal(input: {
   memo?: string;
   lines: ManualLineInput[];
 }) {
-  const { data, error } = await supabase.rpc("create_manual_journal", {
+  const { data, error } = await db.rpc("create_manual_journal", {
     _org: input.orgId,
     _entry_date: input.entryDate,
     _lines: input.lines as unknown as Json,
@@ -213,7 +213,7 @@ export async function createManualJournal(input: {
 }
 
 export async function reverseJournal(input: { orgId: string; entryId: string; reason?: string }) {
-  const { data, error } = await supabase.rpc("reverse_journal", {
+  const { data, error } = await db.rpc("reverse_journal", {
     _org: input.orgId,
     _entry_id: input.entryId,
     ...(input.reason ? { _reason: input.reason } : {}),

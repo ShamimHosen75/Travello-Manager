@@ -1,4 +1,4 @@
-import { supabase } from "@/integrations/supabase/client";
+import { db } from "@/integrations/neon/client";
 
 export type ClientRow = {
   id: string;
@@ -62,7 +62,7 @@ export function clientsQuery(orgId: string | undefined, search: string) {
     queryKey: ["clients", orgId, search] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<ClientRow[]> => {
-      let q = supabase
+      let q = db
         .from("clients")
         .select(
           "id, client_code, type, name, company, phone, email, country, opening_balance, credit_limit, status, created_at",
@@ -88,7 +88,7 @@ export function clientQuery(orgId: string | undefined, clientId: string) {
     queryKey: ["client", orgId, clientId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<ClientRow | null> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("clients")
         .select(
           "id, client_code, type, name, company, phone, email, country, opening_balance, credit_limit, status, created_at",
@@ -107,7 +107,7 @@ export function passengersQuery(orgId: string | undefined, clientId: string) {
     queryKey: ["passengers", orgId, clientId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<PassengerRow[]> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("passengers")
         .select(
           "id, client_id, title, full_name, dob, gender, nationality, passport_no, passport_issue, passport_expiry, is_active",
@@ -126,7 +126,7 @@ export function ticketsQuery(orgId: string | undefined, clientId?: string) {
     queryKey: ["tickets", orgId, clientId ?? "all"] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<TicketRow[]> => {
-      let q = supabase
+      let q = db
         .from("tickets")
         .select(
           "id, ticket_no, pnr, client_id, passenger_id, airline_name, origin, destination, trip_type, issue_date, departure_date, supplier_cost, service_charge, discount, selling_price, profit, currency, status",
@@ -155,7 +155,7 @@ export async function createClient(input: {
   creditLimit?: number;
   notes?: string;
 }) {
-  const { data, error } = await supabase.rpc("create_client", {
+  const { data, error } = await db.rpc("create_client", {
     _org: input.orgId,
     _name: input.name,
     _type: input.type,
@@ -184,7 +184,7 @@ export async function createPassenger(input: {
   passportIssue?: string;
   passportExpiry?: string;
 }) {
-  const { data, error } = await supabase
+  const { data, error } = await db
     .from("passengers")
     .insert({
       organization_id: input.orgId,
@@ -220,7 +220,7 @@ export async function createTicketQuick(input: {
   sellingPrice: number;
   remarks?: string;
 }) {
-  const { data, error } = await supabase.rpc("create_ticket_quick", {
+  const { data, error } = await db.rpc("create_ticket_quick", {
     _org: input.orgId,
     _client_id: input.clientId,
     _trip_type: input.tripType,
@@ -283,7 +283,7 @@ export function clientLedgerQuery(orgId: string | undefined, search: string) {
     queryKey: ["client-ledger", orgId, search] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<ClientLedgerRow[]> => {
-      let q = supabase
+      let q = db
         .from("v_client_ledger")
         .select(
           "client_id, client_code, name, type, status, credit_limit, invoiced, invoice_count, received, payment_count, credit, due, balance",
@@ -305,7 +305,7 @@ export function clientStatementQuery(orgId: string | undefined, clientId: string
     queryKey: ["client-statement", orgId, clientId] as const,
     enabled: !!orgId && !!clientId,
     queryFn: async (): Promise<PartyStatementRow[]> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("v_client_statement")
         .select(STATEMENT_COLUMNS)
         .eq("organization_id", orgId!)
