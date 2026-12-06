@@ -23,11 +23,29 @@ const check = (name, ok) => {
   if (!ok) process.exitCode = 1;
 };
 
-const browser = await chromium.launch();
+// E2E_PROXY: optional HTTPS proxy for the browser (for sandboxes that only
+// allow outbound traffic through one). Localhost is never proxied.
+const proxy = process.env.E2E_PROXY
+  ? { server: process.env.E2E_PROXY, bypass: "localhost,127.0.0.1" }
+  : undefined;
+const browser = await chromium.launch({ proxy });
 const page = await browser.newPage();
+// Every failed call to Neon Auth or the Data API counts against the run.
+const apiFailures = [];
+page.on("response", (res) => {
+  const url = res.url();
+  if (!/neon(auth)?\.|apirest\./.test(url) || res.status() < 400) return;
+  // The wrong-password attempt is expected to fail.
+  if (res.status() === 401 && url.includes("/sign-in/email")) return;
+  apiFailures.push(`${res.status()} ${res.request().method()} ${url.replace(/\?.*/, "")}`);
+});
+page.on("pageerror", (error) => apiFailures.push(`page error: ${error.message}`));
 try {
   // Account creation
   await page.goto(`${base}/auth`);
+  // Wait for hydration: a click on the server-rendered button before React
+  // attaches does nothing.
+  await page.waitForLoadState("networkidle");
   await page.getByRole("button", { name: "Create a workspace" }).click();
   await page.getByLabel("Your name").fill("E2E Owner");
   await page.getByLabel("Email").fill(email);
@@ -44,6 +62,7 @@ try {
 
   // Sign out, then protected pages redirect to sign-in
   await page.getByText("Sign out").click();
+  await page.waitForURL(/\/auth/, { timeout: 20000 });
   await page.goto(`${base}/dashboard`);
   await page.waitForURL(/\/auth/, { timeout: 20000 });
   check("signed-out user is sent to /auth", page.url().includes("/auth"));
@@ -61,21 +80,59 @@ try {
   await page.waitForURL(/\/dashboard/, { timeout: 20000 });
   check("sign-in reaches the dashboard", page.url().includes("/dashboard"));
 
+  // Data loading: list pages read through the Data API without errors
+  for (const path of [
+    "/clients",
+    "/suppliers",
+    "/tickets",
+    "/bookings",
+    "/packages",
+    "/visa",
+    "/invoices",
+    "/payments",
+    "/expenses",
+    "/journal",
+    "/ledger",
+    "/accounts",
+    "/accounting",
+    "/admin/users",
+    "/admin/roles",
+    "/admin/audit",
+    "/settings",
+  ]) {
+    const before = apiFailures.length;
+    await page.goto(`${base}${path}`);
+    await page.waitForLoadState("networkidle", { timeout: 20000 }).catch(() => {});
+    check(
+      `${path} loads without API errors`,
+      page.url().includes(path) && apiFailures.length === before,
+    );
+  }
+  await page.goto(`${base}/dashboard`);
+  await page.waitForLoadState("networkidle", { timeout: 20000 }).catch(() => {});
+
   // Password reset request shows the neutral confirmation
   await page.getByText("Sign out").click();
+  await page.waitForURL(/\/auth/, { timeout: 20000 });
   await page.goto(`${base}/auth`);
+  await page.waitForLoadState("networkidle");
   await page.getByLabel("Email").fill(email);
   await page.getByRole("button", { name: "Forgot password?" }).click();
   check(
     "password reset request is confirmed",
     await page
       .getByText("If an account exists for this email")
-      .isVisible({ timeout: 10000 })
+      .waitFor({ state: "visible", timeout: 15000 })
+      .then(() => true)
       .catch(() => false),
   );
 } catch (error) {
   check(`unexpected error: ${error instanceof Error ? error.message : String(error)}`, false);
 } finally {
   await browser.close();
+  check(
+    `no unexpected Neon API errors${apiFailures.length ? `: ${apiFailures.join("; ")}` : ""}`,
+    apiFailures.length === 0,
+  );
   console.log(results.join("\n"));
 }

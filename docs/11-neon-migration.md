@@ -33,7 +33,9 @@ done
 
 Enable the Data API on the branch first, so that the `authenticated` and
 `anonymous` roles and `pg_session_jwt` (`auth.uid()`, `auth.session()`) exist.
-After applying, click **Refresh schema cache** on the Data API page.
+After applying, click **Refresh schema cache** on the Data API page (a
+`NOTIFY pgrst` does not reload it on Neon). New functions return `PGRST202`
+until the cache is refreshed.
 
 | File | What it does |
 |---|---|
@@ -41,6 +43,7 @@ After applying, click **Refresh schema cache** on the Data API page.
 | `0001_branch_isolation.sql` | Branch isolation in RLS and in a write trigger that also covers the RPCs; new permission `branch.all_access` (owner and admin); report RPCs run as SECURITY INVOKER |
 | `0002_least_privilege_grants.sql` | `anonymous` gets nothing; `authenticated` gets SELECT everywhere and writes only where a policy allows; financial tables stay RPC-only; internal helpers are not executable |
 | `0003_webhook_role.sql` | `app_webhook` role and the three webhook functions |
+| `0004_invoker_auth_uid.sql` | `public.current_uid()`, used by the SECURITY INVOKER report functions (`dashboard_kpis`, `dashboard_charts`, `list_expenses`) instead of `auth.uid()`. On Neon the `auth` schema belongs to `cloud_admin` and `authenticated` has no USAGE on it, so those functions failed with "permission denied for schema auth". Policies and SECURITY DEFINER functions are not affected |
 
 ### Branch rule
 
@@ -74,15 +77,34 @@ assigned to branches.
 | `bun run lint`, `bun run typecheck`, `bun run build` | App checks |
 | `bun run test` | Unit tests, including `verify-token.test.ts` (forged, expired, wrong issuer or audience, HS256 confusion, edited payload, bad subject or role) |
 | `tests/neon-db/run.sh` | Applies `neon/migrations` to plain Postgres 16 with a Neon stub, then runs `tenant_isolation`, `branch_isolation` and `accounting` |
+| `tests/neon-db/run-neon.sh` | The same three checks against a real Neon branch that already has the migrations. Each check runs in a transaction that is rolled back, so the branch keeps no test data. Uses the standard `PG*` variables; dev branch only |
 | `tests/db/run.sh` | The original Supabase migration checks (unchanged) |
-| `E2E_BASE_URL=... node tests/e2e/auth-flow.mjs` | Sign-up, onboarding, sign-out, sign-in, wrong password and reset request against an app on a Neon dev branch |
+| `E2E_BASE_URL=... node tests/e2e/auth-flow.mjs` | Sign-up, onboarding, sign-out, sign-in, wrong password, 17 list pages loading through the Data API, and the reset request, against an app on a Neon dev branch. Fails on any 4xx/5xx from Neon Auth or the Data API. `E2E_PROXY` sets an HTTPS proxy for the browser if needed |
 
-## Still to verify on a real Neon dev branch (Stage 1 spike)
+The stub in `tests/neon-db/00_neon_stub.sql` now mirrors Neon's permissions on
+the `auth` schema, so CI catches a SECURITY INVOKER function that calls
+`auth.uid()` directly.
 
-- `auth.uid()` inside SECURITY DEFINER RPCs called through the Data API.
-- `auth.session() ->> 'email'` in `create_organization`.
-- `onAuthStateChange` events, Google OAuth, and the session cookie on Safari.
-- One query of each shape the app uses (`!inner` embeds, `.filter()`, views).
+## Verified on the Neon dev branch (2026-12-06)
+
+- Migrations 0000 to 0004 apply cleanly on Postgres 18 with pg_session_jwt 0.5.0.
+- `tenant_isolation`, `branch_isolation` and `accounting` pass on real Neon
+  (`tests/neon-db/run-neon.sh`).
+- Through the Data API with a real Neon Auth JWT: `auth.uid()` in policies and
+  in SECURITY DEFINER RPCs, `create_organization` (email from the JWT),
+  `create_client`, `!inner` embeds, `dashboard_kpis`; direct writes to
+  financial tables are refused (42501); requests without a token are refused.
+- In the app: sign-up, onboarding, sign-out, wrong password, sign-in, password
+  reset request, and 17 list pages with no failed Neon calls.
+- pg_session_jwt reads `request.jwt.claims`. In a plain psql session, call
+  `auth.session()` once at the top level before any SECURITY DEFINER function:
+  if the extension first loads inside one, it cannot define its settings there
+  and that call sees no user. The Data API is not affected.
+
+## Still to verify
+
+- Google OAuth (Neon's shared dev credentials) and the session cookie on Safari.
+- The lead webhooks with a real login role in `app_webhook`.
 
 ## Remaining cutover steps (need separate approval)
 
