@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { supabase } from "@/integrations/supabase/client";
+import { db } from "@/integrations/neon/client";
 import { membershipQuery } from "@/lib/org";
 
 export const Route = createFileRoute("/_authenticated/settings")({
@@ -40,7 +40,7 @@ function SettingsPage() {
     enabled: !!orgId,
     queryFn: async () => {
       if (!orgId) return [];
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("roles")
         .select("id, name, slug, is_system, role_permissions(permission_code)")
         .eq("organization_id", orgId)
@@ -55,7 +55,7 @@ function SettingsPage() {
     enabled: !!orgId,
     queryFn: async () => {
       if (!orgId) return [];
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("branches")
         .select("id, name, code, is_active")
         .eq("organization_id", orgId)

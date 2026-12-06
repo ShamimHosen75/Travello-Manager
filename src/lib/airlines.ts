@@ -1,4 +1,4 @@
-import { supabase } from "@/integrations/supabase/client";
+import { db } from "@/integrations/neon/client";
 import type { CabinClass, TripType } from "@/lib/tickets";
 
 export type AirlineRow = {
@@ -39,7 +39,7 @@ export function airlinesQuery(orgId: string | undefined, search = "") {
     queryKey: ["airlines", orgId, search] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<AirlineRow[]> => {
-      let q = supabase
+      let q = db
         .from("airlines")
         .select(`${AIRLINE_COLUMNS}, suppliers:default_supplier_id(name)`)
         .eq("organization_id", orgId!)
@@ -59,7 +59,7 @@ export function airlineQuery(orgId: string | undefined, airlineId: string) {
     queryKey: ["airline", orgId, airlineId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<AirlineRow | null> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("airlines")
         .select(`${AIRLINE_COLUMNS}, suppliers:default_supplier_id(name)`)
         .eq("organization_id", orgId!)
@@ -76,7 +76,7 @@ export function airlineFaresQuery(orgId: string | undefined, airlineId?: string)
     queryKey: ["airline-fares", orgId, airlineId ?? "all"] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<AirlineFareRow[]> => {
-      let q = supabase
+      let q = db
         .from("airline_fares")
         .select(FARE_COLUMNS)
         .eq("organization_id", orgId!)
@@ -101,7 +101,7 @@ export async function createAirline(input: {
   defaultSupplierId?: string;
   notes?: string;
 }) {
-  const { data, error } = await supabase.rpc("create_airline", {
+  const { data, error } = await db.rpc("create_airline", {
     _org: input.orgId,
     _name: input.name,
     ...(input.iataCode ? { _iata_code: input.iataCode } : {}),
@@ -126,7 +126,7 @@ export async function upsertAirlineFare(input: {
   supplierFee: number;
   sellingPrice: number;
 }) {
-  const { data, error } = await supabase.rpc("upsert_airline_fare", {
+  const { data, error } = await db.rpc("upsert_airline_fare", {
     _org: input.orgId,
     _airline_id: input.airlineId,
     _origin: input.origin,

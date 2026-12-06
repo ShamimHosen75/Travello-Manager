@@ -1,4 +1,4 @@
-import { supabase } from "@/integrations/supabase/client";
+import { db } from "@/integrations/neon/client";
 import type { PartyStatementRow } from "@/lib/clients";
 
 export type SupplierType =
@@ -136,7 +136,7 @@ export function suppliersQuery(orgId: string | undefined, search: string) {
     queryKey: ["suppliers", orgId, search] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<SupplierRow[]> => {
-      let q = supabase
+      let q = db
         .from("suppliers")
         .select(SUPPLIER_COLUMNS)
         .eq("organization_id", orgId!)
@@ -160,7 +160,7 @@ export function payablesQuery(orgId: string | undefined) {
     queryKey: ["supplier-payables", orgId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<Record<string, number>> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("v_supplier_payables")
         .select("supplier_id, payable")
         .eq("organization_id", orgId!);
@@ -179,7 +179,7 @@ export function supplierQuery(orgId: string | undefined, supplierId: string) {
     queryKey: ["supplier", orgId, supplierId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<SupplierRow | null> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("suppliers")
         .select(SUPPLIER_COLUMNS)
         .eq("organization_id", orgId!)
@@ -196,7 +196,7 @@ export function supplierBillsQuery(orgId: string | undefined, supplierId?: strin
     queryKey: ["supplier-bills", orgId, supplierId ?? "all"] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<SupplierBillRow[]> => {
-      let q = supabase
+      let q = db
         .from("supplier_bills")
         .select(`${BILL_COLUMNS}, suppliers!inner(name, supplier_code)`)
         .eq("organization_id", orgId!)
@@ -216,7 +216,7 @@ export function billBalancesQuery(orgId: string | undefined, supplierId?: string
     queryKey: ["bill-balances", orgId, supplierId ?? "all"] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<BillBalanceRow[]> => {
-      let q = supabase
+      let q = db
         .from("v_supplier_bill_balances")
         .select(
           "bill_id, bill_no, bill_date, due_date, grand_total, paid, balance, status, payment_status",
@@ -236,7 +236,7 @@ export function billItemsQuery(orgId: string | undefined, billId: string) {
     queryKey: ["bill-items", orgId, billId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<SupplierBillItemRow[]> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("supplier_bill_items")
         .select("id, item_type, ref_table, ref_id, description, qty, unit_cost, total")
         .eq("organization_id", orgId!)
@@ -253,7 +253,7 @@ export function supplierPaymentsQuery(orgId: string | undefined, supplierId?: st
     queryKey: ["supplier-payments", orgId, supplierId ?? "all"] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<SupplierPaymentRow[]> => {
-      let q = supabase
+      let q = db
         .from("supplier_payments")
         .select(
           "id, payment_no, supplier_id, amount, paid_at, method, reference, notes, status, financial_accounts(name)",
@@ -274,7 +274,7 @@ export function unbilledTicketsQuery(orgId: string | undefined) {
     queryKey: ["unbilled-tickets", orgId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<UnbilledTicketRow[]> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("tickets")
         .select(
           "id, ticket_no, pnr, airline_name, origin, destination, issue_date, supplier_cost, status",
@@ -295,7 +295,7 @@ export function financialAccountsQuery(orgId: string | undefined) {
     queryKey: ["financial-accounts", orgId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<FinancialAccountRow[]> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("financial_accounts")
         .select("id, name, kind")
         .eq("organization_id", orgId!)
@@ -320,7 +320,7 @@ export async function createSupplier(input: {
   creditLimit?: number;
   notes?: string;
 }) {
-  const { data, error } = await supabase.rpc("create_supplier", {
+  const { data, error } = await db.rpc("create_supplier", {
     _org: input.orgId,
     _name: input.name,
     _type: input.type,
@@ -345,7 +345,7 @@ export async function createBillFromTickets(input: {
   dueDate?: string;
   reference?: string;
 }) {
-  const { data, error } = await supabase.rpc("create_supplier_bill_from_tickets", {
+  const { data, error } = await db.rpc("create_supplier_bill_from_tickets", {
     _org: input.orgId,
     _supplier_id: input.supplierId,
     _ticket_ids: input.ticketIds,
@@ -368,7 +368,7 @@ export async function createSupplierBill(input: {
   tax?: number;
   notes?: string;
 }) {
-  const { data, error } = await supabase.rpc("create_supplier_bill", {
+  const { data, error } = await db.rpc("create_supplier_bill", {
     _org: input.orgId,
     _supplier_id: input.supplierId,
     _items: input.items,
@@ -384,7 +384,7 @@ export async function createSupplierBill(input: {
 }
 
 export async function postSupplierBill(orgId: string, billId: string) {
-  const { data, error } = await supabase.rpc("post_supplier_bill", {
+  const { data, error } = await db.rpc("post_supplier_bill", {
     _org: orgId,
     _bill_id: billId,
   });
@@ -393,7 +393,7 @@ export async function postSupplierBill(orgId: string, billId: string) {
 }
 
 export async function voidSupplierBill(orgId: string, billId: string, reason?: string) {
-  const { data, error } = await supabase.rpc("void_supplier_bill", {
+  const { data, error } = await db.rpc("void_supplier_bill", {
     _org: orgId,
     _bill_id: billId,
     ...(reason ? { _reason: reason } : {}),
@@ -413,7 +413,7 @@ export async function createSupplierPayment(input: {
   reference?: string;
   notes?: string;
 }) {
-  const { data, error } = await supabase.rpc("create_supplier_payment", {
+  const { data, error } = await db.rpc("create_supplier_payment", {
     _org: input.orgId,
     _supplier_id: input.supplierId,
     _amount: input.amount,
@@ -449,7 +449,7 @@ export function supplierLedgerQuery(orgId: string | undefined, search: string) {
     queryKey: ["supplier-ledger", orgId, search] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<SupplierLedgerRow[]> => {
-      let q = supabase
+      let q = db
         .from("v_supplier_ledger")
         .select(
           "supplier_id, supplier_code, name, type, status, credit_limit, billed, bill_count, paid, payment_count, credit, due, balance",
@@ -471,7 +471,7 @@ export function supplierStatementQuery(orgId: string | undefined, supplierId: st
     queryKey: ["supplier-statement", orgId, supplierId] as const,
     enabled: !!orgId && !!supplierId,
     queryFn: async (): Promise<PartyStatementRow[]> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("v_supplier_statement")
         .select(
           "entry_id, entry_no, entry_date, memo, source_type, status, account_code, account_name, debit, credit, amount",

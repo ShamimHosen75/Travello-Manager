@@ -56,7 +56,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { membershipQuery } from "@/lib/org";
-import { supabase } from "@/integrations/supabase/client";
+import { db } from "@/integrations/neon/client";
 
 type NavItem = {
   label: string;
@@ -191,7 +191,7 @@ export function AppShell({ title, children }: { title: string; children: ReactNo
   async function handleSignOut() {
     await queryClient.cancelQueries();
     queryClient.clear();
-    await supabase.auth.signOut();
+    await db.auth.signOut();
     navigate({ to: "/auth", replace: true });
   }
 

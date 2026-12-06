@@ -5,7 +5,7 @@ import { BrandLogo } from "@/components/brand";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { supabase } from "@/integrations/supabase/client";
+import { db } from "@/integrations/neon/client";
 import { cn } from "@/lib/utils";
 import { navLinks } from "./content";
 import { scrollToHash } from "./smooth-scroll";
@@ -14,7 +14,7 @@ import { scrollToHash } from "./smooth-scroll";
 function useSignedIn() {
   const [signedIn, setSignedIn] = useState(false);
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => setSignedIn(Boolean(data.session)));
+    db.auth.getSession().then(({ data }) => setSignedIn(Boolean(data.session)));
   }, []);
   return signedIn;
 }

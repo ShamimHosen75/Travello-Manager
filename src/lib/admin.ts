@@ -1,4 +1,4 @@
-import { supabase } from "@/integrations/supabase/client";
+import { db } from "@/integrations/neon/client";
 
 /* ---------------- members ---------------- */
 
@@ -24,7 +24,7 @@ export function membersQuery(orgId: string | undefined) {
     queryKey: ["admin-members", orgId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<MemberRow[]> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("org_members")
         .select(
           "id, user_id, role_id, branch_id, is_active, created_at, roles(id, name, slug, is_system), branches(id, name)",
@@ -35,7 +35,7 @@ export function membersQuery(orgId: string | undefined) {
       const rows = (data ?? []) as unknown as Omit<MemberRow, "profiles">[];
       if (rows.length === 0) return [];
 
-      const { data: profiles, error: profileError } = await supabase
+      const { data: profiles, error: profileError } = await db
         .from("profiles")
         .select("id, full_name, email, phone")
         .in(
@@ -51,7 +51,7 @@ export function membersQuery(orgId: string | undefined) {
 }
 
 export async function setMemberRole(orgId: string, memberId: string, roleId: string) {
-  const { error } = await supabase.rpc("set_member_role", {
+  const { error } = await db.rpc("set_member_role", {
     _org: orgId,
     _member: memberId,
     _role: roleId,
@@ -60,7 +60,7 @@ export async function setMemberRole(orgId: string, memberId: string, roleId: str
 }
 
 export async function setMemberActive(orgId: string, memberId: string, active: boolean) {
-  const { error } = await supabase.rpc("set_member_active", {
+  const { error } = await db.rpc("set_member_active", {
     _org: orgId,
     _member: memberId,
     _active: active,
@@ -69,7 +69,7 @@ export async function setMemberActive(orgId: string, memberId: string, active: b
 }
 
 export async function setMemberBranch(orgId: string, memberId: string, branchId: string | null) {
-  const { error } = await supabase.rpc("set_member_branch", {
+  const { error } = await db.rpc("set_member_branch", {
     _org: orgId,
     _member: memberId,
     _branch: branchId as unknown as string,
@@ -94,7 +94,7 @@ export function permissionsQuery() {
   return {
     queryKey: ["permissions"] as const,
     queryFn: async (): Promise<PermissionRow[]> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("permissions")
         .select("code, category, description")
         .order("category")
@@ -111,7 +111,7 @@ export function rolesQuery(orgId: string | undefined) {
     queryKey: ["admin-roles", orgId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<RoleRow[]> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("roles")
         .select("id, name, slug, description, is_system, role_permissions(permission_code)")
         .eq("organization_id", orgId!)
@@ -129,7 +129,7 @@ export async function createRole(input: {
   description?: string;
   copyFrom?: string;
 }) {
-  const { data, error } = await supabase.rpc("create_role", {
+  const { data, error } = await db.rpc("create_role", {
     _org: input.orgId,
     _name: input.name,
     ...(input.description ? { _description: input.description } : {}),
@@ -140,7 +140,7 @@ export async function createRole(input: {
 }
 
 export async function setRolePermissions(orgId: string, roleId: string, codes: string[]) {
-  const { error } = await supabase.rpc("set_role_permissions", {
+  const { error } = await db.rpc("set_role_permissions", {
     _org: orgId,
     _role: roleId,
     _codes: codes,
@@ -181,7 +181,7 @@ export function teamsQuery(orgId: string | undefined) {
     queryKey: ["admin-teams", orgId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<TeamRow[]> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("teams")
         .select(
           "id, name, description, lead_user_id, branch_id, is_active, created_at, team_members(user_id)",
@@ -201,7 +201,7 @@ export async function createTeam(input: {
   leadUserId: string | null;
   memberIds: string[];
 }) {
-  const { data, error } = await supabase
+  const { data, error } = await db
     .from("teams")
     .insert({
       organization_id: input.orgId,
@@ -224,7 +224,7 @@ export async function updateTeam(input: {
   isActive: boolean;
   memberIds: string[];
 }) {
-  const { error } = await supabase
+  const { error } = await db
     .from("teams")
     .update({
       name: input.name,
@@ -239,17 +239,17 @@ export async function updateTeam(input: {
 }
 
 export async function setTeamMembers(teamId: string, userIds: string[]) {
-  const { error: delError } = await supabase.from("team_members").delete().eq("team_id", teamId);
+  const { error: delError } = await db.from("team_members").delete().eq("team_id", teamId);
   if (delError) throw delError;
   if (userIds.length === 0) return;
-  const { error } = await supabase
+  const { error } = await db
     .from("team_members")
     .insert(userIds.map((user_id) => ({ team_id: teamId, user_id })));
   if (error) throw error;
 }
 
 export async function deleteTeam(teamId: string) {
-  const { error } = await supabase.from("teams").delete().eq("id", teamId);
+  const { error } = await db.from("teams").delete().eq("id", teamId);
   if (error) throw error;
 }
 
@@ -338,7 +338,7 @@ export function integrationsQuery(orgId: string | undefined) {
     queryKey: ["admin-integrations", orgId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<IntegrationRow[]> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("integrations")
         .select("id, provider, is_connected, connected_at, config")
         .eq("organization_id", orgId!);
@@ -349,7 +349,7 @@ export function integrationsQuery(orgId: string | undefined) {
 }
 
 export async function setIntegrationConnected(orgId: string, provider: string, connected: boolean) {
-  const { data: existing } = await supabase
+  const { data: existing } = await db
     .from("integrations")
     .select("id")
     .eq("organization_id", orgId)
@@ -357,7 +357,7 @@ export async function setIntegrationConnected(orgId: string, provider: string, c
     .maybeSingle();
 
   if (existing) {
-    const { error } = await supabase
+    const { error } = await db
       .from("integrations")
       .update({
         is_connected: connected,
@@ -369,7 +369,7 @@ export async function setIntegrationConnected(orgId: string, provider: string, c
     return;
   }
 
-  const { error } = await supabase.from("integrations").insert({
+  const { error } = await db.from("integrations").insert({
     organization_id: orgId,
     provider,
     is_connected: connected,
@@ -395,7 +395,7 @@ export function apiKeysQuery(orgId: string | undefined) {
     queryKey: ["admin-api-keys", orgId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<ApiKeyRow[]> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("api_keys")
         .select("id, name, environment, key_prefix, last_used_at, revoked_at, created_at")
         .eq("organization_id", orgId!)
@@ -407,7 +407,7 @@ export function apiKeysQuery(orgId: string | undefined) {
 }
 
 export async function createApiKey(orgId: string, name: string, environment: "live" | "test") {
-  const { data, error } = await supabase.rpc("create_api_key", {
+  const { data, error } = await db.rpc("create_api_key", {
     _org: orgId,
     _name: name,
     _environment: environment,
@@ -417,7 +417,7 @@ export async function createApiKey(orgId: string, name: string, environment: "li
 }
 
 export async function revokeApiKey(orgId: string, keyId: string) {
-  const { error } = await supabase.rpc("revoke_api_key", { _org: orgId, _key_id: keyId });
+  const { error } = await db.rpc("revoke_api_key", { _org: orgId, _key_id: keyId });
   if (error) throw error;
 }
 
@@ -448,7 +448,7 @@ export function webhooksQuery(orgId: string | undefined) {
     queryKey: ["admin-webhooks", orgId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<WebhookRow[]> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("webhooks")
         .select("id, name, target_url, events, secret, is_active, last_delivery_at, created_at")
         .eq("organization_id", orgId!)
@@ -465,7 +465,7 @@ export async function createWebhook(input: {
   targetUrl: string;
   events: string[];
 }) {
-  const { error } = await supabase.from("webhooks").insert({
+  const { error } = await db.from("webhooks").insert({
     organization_id: input.orgId,
     name: input.name,
     target_url: input.targetUrl,
@@ -475,7 +475,7 @@ export async function createWebhook(input: {
 }
 
 export async function setWebhookActive(id: string, active: boolean) {
-  const { error } = await supabase
+  const { error } = await db
     .from("webhooks")
     .update({ is_active: active, updated_at: new Date().toISOString() })
     .eq("id", id);
@@ -483,7 +483,7 @@ export async function setWebhookActive(id: string, active: boolean) {
 }
 
 export async function deleteWebhook(id: string) {
-  const { error } = await supabase.from("webhooks").delete().eq("id", id);
+  const { error } = await db.from("webhooks").delete().eq("id", id);
   if (error) throw error;
 }
 
@@ -513,7 +513,7 @@ export function auditLogsQuery(
     ] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<AuditLogRow[]> => {
-      let q = supabase
+      let q = db
         .from("audit_logs")
         .select("id, user_id, action, entity_type, entity_id, new_data, created_at")
         .eq("organization_id", orgId!)
@@ -535,7 +535,7 @@ export function branchesQuery(orgId: string | undefined) {
     queryKey: ["admin-branches", orgId] as const,
     enabled: !!orgId,
     queryFn: async () => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("branches")
         .select("id, name, code, is_active")
         .eq("organization_id", orgId!)

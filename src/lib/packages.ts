@@ -1,4 +1,4 @@
-import { supabase } from "@/integrations/supabase/client";
+import { db } from "@/integrations/neon/client";
 
 export type PackageStatus =
   "draft" | "confirmed" | "in_progress" | "completed" | "cancelled" | "refunded";
@@ -129,7 +129,7 @@ export function packageListQuery(
     queryKey: ["packages", orgId, filters.search, filters.status] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<PackageRow[]> => {
-      let q = supabase
+      let q = db
         .from("packages")
         .select(`${PACKAGE_COLUMNS}, clients!inner(name, client_code)`)
         .eq("organization_id", orgId!)
@@ -155,7 +155,7 @@ export function packageQuery(orgId: string | undefined, packageId: string) {
     queryKey: ["package", orgId, packageId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<PackageRow | null> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("packages")
         .select(
           `${PACKAGE_COLUMNS}, clients!inner(name, client_code), passengers(full_name, passport_no), suppliers(name, supplier_code)`,
@@ -174,7 +174,7 @@ export function packageHistoryQuery(orgId: string | undefined, packageId: string
     queryKey: ["package-history", orgId, packageId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<PackageTransaction[]> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("package_transactions")
         .select(
           "id, txn_type, txn_date, from_status, to_status, penalty, supplier_fee, agency_service_charge, customer_charge, refundable_amount, supplier_cost_delta, profit_delta, notes, created_at",
@@ -193,7 +193,7 @@ export function unbilledPackagesQuery(orgId: string | undefined) {
     queryKey: ["unbilled-packages", orgId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<PackageRow[]> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("packages")
         .select(PACKAGE_COLUMNS)
         .eq("organization_id", orgId!)
@@ -231,7 +231,7 @@ export async function createPackage(input: {
   status: "draft" | "confirmed";
   remarks?: string;
 }) {
-  const { data, error } = await supabase.rpc("create_package", {
+  const { data, error } = await db.rpc("create_package", {
     _org: input.orgId,
     _client_id: input.clientId,
     _title: input.title,
@@ -270,7 +270,7 @@ export async function packageLifecycleAction(input: {
   refundableAmount?: number;
   notes?: string;
 }) {
-  const { data, error } = await supabase.rpc("package_lifecycle_action", {
+  const { data, error } = await db.rpc("package_lifecycle_action", {
     _org: input.orgId,
     _package_id: input.packageId,
     _action: input.action,
@@ -294,7 +294,7 @@ export async function createSupplierBillFromPackages(input: {
   dueDate?: string;
   reference?: string;
 }) {
-  const { data, error } = await supabase.rpc("create_supplier_bill_from_packages", {
+  const { data, error } = await db.rpc("create_supplier_bill_from_packages", {
     _org: input.orgId,
     _supplier_id: input.supplierId,
     _package_ids: input.packageIds,

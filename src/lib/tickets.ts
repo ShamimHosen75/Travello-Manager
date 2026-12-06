@@ -1,4 +1,4 @@
-import { supabase } from "@/integrations/supabase/client";
+import { db } from "@/integrations/neon/client";
 import type { BookingStatus } from "@/lib/bookings";
 
 export type CabinClass = "economy" | "premium_economy" | "business" | "first";
@@ -135,7 +135,7 @@ export function ticketListQuery(
     queryKey: ["tickets", orgId, filters.search, filters.status] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<TicketDetail[]> => {
-      let q = supabase
+      let q = db
         .from("tickets")
         .select(`${TICKET_COLUMNS}, clients!inner(name, client_code)`)
         .eq("organization_id", orgId!)
@@ -161,7 +161,7 @@ export function ticketQuery(orgId: string | undefined, ticketId: string) {
     queryKey: ["ticket", orgId, ticketId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<TicketDetail | null> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("tickets")
         .select(
           `${TICKET_COLUMNS}, booking_id, clients!inner(name, client_code), passengers(full_name, passport_no), bookings(id, booking_no, status, booking_date, pnr, gds, quoted_fare, pax)`,
@@ -180,7 +180,7 @@ export function ticketHistoryQuery(orgId: string | undefined, ticketId: string) 
     queryKey: ["ticket-history", orgId, ticketId] as const,
     enabled: !!orgId,
     queryFn: async (): Promise<TicketTransaction[]> => {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("ticket_transactions")
         .select(
           "id, txn_type, txn_date, from_status, to_status, fare_difference, airline_penalty, supplier_fee, agency_service_charge, customer_charge, supplier_cost_delta, profit_delta, refundable_amount, notes, created_at",
@@ -220,7 +220,7 @@ export async function createTicket(input: {
   status: "booked" | "issued";
   remarks?: string;
 }) {
-  const { data, error } = await supabase.rpc("create_ticket", {
+  const { data, error } = await db.rpc("create_ticket", {
     _org: input.orgId,
     _client_id: input.clientId,
     _cabin_class: input.cabinClass,
@@ -263,7 +263,7 @@ export async function ticketLifecycleAction(input: {
   refundableAmount?: number;
   notes?: string;
 }) {
-  const { data, error } = await supabase.rpc("ticket_lifecycle_action", {
+  const { data, error } = await db.rpc("ticket_lifecycle_action", {
     _org: input.orgId,
     _ticket_id: input.ticketId,
     _action: input.action,
