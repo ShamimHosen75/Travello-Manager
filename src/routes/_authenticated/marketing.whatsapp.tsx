@@ -52,7 +52,7 @@ function WhatsAppPage() {
               <CardTitle className="text-base">WhatsApp is not connected yet</CardTitle>
               <CardDescription>
                 Connect your WhatsApp Business number, then mark it as connected on the{" "}
-                <Link to="/admin/integrations" className="underline">
+                <Link to="/settings/integrations" className="underline">
                   Integrations
                 </Link>{" "}
                 page so messages are filed to this agency.

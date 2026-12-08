@@ -28,7 +28,7 @@ export function MarketingLeadsPanel({ orgId }: { orgId: string }) {
           <p className="text-xs text-muted-foreground">{today} arrived today</p>
           <p className="text-xs text-muted-foreground">
             From WhatsApp and Meta ads ·{" "}
-            <Link to="/admin/integrations" className="underline">
+            <Link to="/settings/integrations" className="underline">
               Integrations
             </Link>
           </p>

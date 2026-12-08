@@ -14,9 +14,11 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedAccountingRouteImport } from './routes/_authenticated/accounting'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedDeadlinesRouteImport } from './routes/_authenticated/deadlines'
+import { Route as AuthenticatedDocumentsRouteImport } from './routes/_authenticated/documents'
 import { Route as AuthenticatedExpensesRouteImport } from './routes/_authenticated/expenses'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
-import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
+import { Route as AuthenticatedRefundsRouteImport } from './routes/_authenticated/refunds'
 import { Route as AuthenticatedAccountsIndexRouteImport } from './routes/_authenticated/accounts.index'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminApiRouteImport } from './routes/_authenticated/admin.api'
@@ -40,13 +42,33 @@ import { Route as AuthenticatedJournalIndexRouteImport } from './routes/_authent
 import { Route as AuthenticatedJournalEntryIdRouteImport } from './routes/_authenticated/journal.$entryId'
 import { Route as AuthenticatedLedgerIndexRouteImport } from './routes/_authenticated/ledger.index'
 import { Route as AuthenticatedMarketingIndexRouteImport } from './routes/_authenticated/marketing.index'
+import { Route as AuthenticatedMarketingAutomationsRouteImport } from './routes/_authenticated/marketing.automations'
 import { Route as AuthenticatedMarketingCampaignsRouteImport } from './routes/_authenticated/marketing.campaigns'
 import { Route as AuthenticatedMarketingMetaAdsRouteImport } from './routes/_authenticated/marketing.meta-ads'
 import { Route as AuthenticatedMarketingMetaLeadsRouteImport } from './routes/_authenticated/marketing.meta-leads'
 import { Route as AuthenticatedMarketingWhatsappRouteImport } from './routes/_authenticated/marketing.whatsapp'
 import { Route as AuthenticatedPackagesIndexRouteImport } from './routes/_authenticated/packages.index'
 import { Route as AuthenticatedPackagesPackageIdRouteImport } from './routes/_authenticated/packages.$packageId'
+import { Route as AuthenticatedPassengersIndexRouteImport } from './routes/_authenticated/passengers.index'
 import { Route as AuthenticatedPaymentsIndexRouteImport } from './routes/_authenticated/payments.index'
+import { Route as AuthenticatedQuotationsIndexRouteImport } from './routes/_authenticated/quotations.index'
+import { Route as AuthenticatedQuotationsQuotationIdRouteImport } from './routes/_authenticated/quotations.$quotationId'
+import { Route as AuthenticatedReportsIndexRouteImport } from './routes/_authenticated/reports.index'
+import { Route as AuthenticatedReportsBalanceSheetRouteImport } from './routes/_authenticated/reports.balance-sheet'
+import { Route as AuthenticatedReportsPayablesRouteImport } from './routes/_authenticated/reports.payables'
+import { Route as AuthenticatedReportsProfitLossRouteImport } from './routes/_authenticated/reports.profit-loss'
+import { Route as AuthenticatedReportsReceivablesRouteImport } from './routes/_authenticated/reports.receivables'
+import { Route as AuthenticatedReportsSalesRouteImport } from './routes/_authenticated/reports.sales'
+import { Route as AuthenticatedSettingsIndexRouteImport } from './routes/_authenticated/settings.index'
+import { Route as AuthenticatedSettingsAiRouteImport } from './routes/_authenticated/settings.ai'
+import { Route as AuthenticatedSettingsApiRouteImport } from './routes/_authenticated/settings.api'
+import { Route as AuthenticatedSettingsAppearanceRouteImport } from './routes/_authenticated/settings.appearance'
+import { Route as AuthenticatedSettingsDocumentsRouteImport } from './routes/_authenticated/settings.documents'
+import { Route as AuthenticatedSettingsIntegrationsRouteImport } from './routes/_authenticated/settings.integrations'
+import { Route as AuthenticatedSettingsNotificationsRouteImport } from './routes/_authenticated/settings.notifications'
+import { Route as AuthenticatedSettingsOrganizationRouteImport } from './routes/_authenticated/settings.organization'
+import { Route as AuthenticatedSettingsPaymentsRouteImport } from './routes/_authenticated/settings.payments'
+import { Route as AuthenticatedSettingsSecurityRouteImport } from './routes/_authenticated/settings.security'
 import { Route as AuthenticatedSuppliersIndexRouteImport } from './routes/_authenticated/suppliers.index'
 import { Route as AuthenticatedSuppliersSupplierIdRouteImport } from './routes/_authenticated/suppliers.$supplierId'
 import { Route as AuthenticatedSuppliersLedgerRouteImport } from './routes/_authenticated/suppliers.ledger'
@@ -55,6 +77,7 @@ import { Route as AuthenticatedTicketsTicketIdRouteImport } from './routes/_auth
 import { Route as AuthenticatedVisaIndexRouteImport } from './routes/_authenticated/visa.index'
 import { Route as AuthenticatedVisaApplicationIdRouteImport } from './routes/_authenticated/visa.$applicationId'
 import { Route as AuthenticatedVisaLedgerRouteImport } from './routes/_authenticated/visa.ledger'
+import { Route as AuthenticatedVisaRequirementsRouteImport } from './routes/_authenticated/visa.requirements'
 import { Route as ApiPublicMetaLeadsRouteImport } from './routes/api/public/meta/leads'
 import { Route as ApiPublicWhatsappWebhookRouteImport } from './routes/api/public/whatsapp/webhook'
 
@@ -82,6 +105,16 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedDeadlinesRoute = AuthenticatedDeadlinesRouteImport.update({
+  id: '/deadlines',
+  path: '/deadlines',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedDocumentsRoute = AuthenticatedDocumentsRouteImport.update({
+  id: '/documents',
+  path: '/documents',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedExpensesRoute = AuthenticatedExpensesRouteImport.update({
   id: '/expenses',
   path: '/expenses',
@@ -92,9 +125,9 @@ const AuthenticatedOnboardingRoute = AuthenticatedOnboardingRouteImport.update({
   path: '/onboarding',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
+const AuthenticatedRefundsRoute = AuthenticatedRefundsRouteImport.update({
+  id: '/refunds',
+  path: '/refunds',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedAccountsIndexRoute =
@@ -228,6 +261,12 @@ const AuthenticatedMarketingIndexRoute =
     path: '/marketing/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedMarketingAutomationsRoute =
+  AuthenticatedMarketingAutomationsRouteImport.update({
+    id: '/marketing/automations',
+    path: '/marketing/automations',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedMarketingCampaignsRoute =
   AuthenticatedMarketingCampaignsRouteImport.update({
     id: '/marketing/campaigns',
@@ -264,10 +303,123 @@ const AuthenticatedPackagesPackageIdRoute =
     path: '/packages/$packageId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedPassengersIndexRoute =
+  AuthenticatedPassengersIndexRouteImport.update({
+    id: '/passengers/',
+    path: '/passengers/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedPaymentsIndexRoute =
   AuthenticatedPaymentsIndexRouteImport.update({
     id: '/payments/',
     path: '/payments/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedQuotationsIndexRoute =
+  AuthenticatedQuotationsIndexRouteImport.update({
+    id: '/quotations/',
+    path: '/quotations/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedQuotationsQuotationIdRoute =
+  AuthenticatedQuotationsQuotationIdRouteImport.update({
+    id: '/quotations/$quotationId',
+    path: '/quotations/$quotationId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedReportsIndexRoute =
+  AuthenticatedReportsIndexRouteImport.update({
+    id: '/reports/',
+    path: '/reports/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedReportsBalanceSheetRoute =
+  AuthenticatedReportsBalanceSheetRouteImport.update({
+    id: '/reports/balance-sheet',
+    path: '/reports/balance-sheet',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedReportsPayablesRoute =
+  AuthenticatedReportsPayablesRouteImport.update({
+    id: '/reports/payables',
+    path: '/reports/payables',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedReportsProfitLossRoute =
+  AuthenticatedReportsProfitLossRouteImport.update({
+    id: '/reports/profit-loss',
+    path: '/reports/profit-loss',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedReportsReceivablesRoute =
+  AuthenticatedReportsReceivablesRouteImport.update({
+    id: '/reports/receivables',
+    path: '/reports/receivables',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedReportsSalesRoute =
+  AuthenticatedReportsSalesRouteImport.update({
+    id: '/reports/sales',
+    path: '/reports/sales',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSettingsIndexRoute =
+  AuthenticatedSettingsIndexRouteImport.update({
+    id: '/settings/',
+    path: '/settings/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSettingsAiRoute = AuthenticatedSettingsAiRouteImport.update({
+  id: '/settings/ai',
+  path: '/settings/ai',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedSettingsApiRoute =
+  AuthenticatedSettingsApiRouteImport.update({
+    id: '/settings/api',
+    path: '/settings/api',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSettingsAppearanceRoute =
+  AuthenticatedSettingsAppearanceRouteImport.update({
+    id: '/settings/appearance',
+    path: '/settings/appearance',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSettingsDocumentsRoute =
+  AuthenticatedSettingsDocumentsRouteImport.update({
+    id: '/settings/documents',
+    path: '/settings/documents',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSettingsIntegrationsRoute =
+  AuthenticatedSettingsIntegrationsRouteImport.update({
+    id: '/settings/integrations',
+    path: '/settings/integrations',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSettingsNotificationsRoute =
+  AuthenticatedSettingsNotificationsRouteImport.update({
+    id: '/settings/notifications',
+    path: '/settings/notifications',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSettingsOrganizationRoute =
+  AuthenticatedSettingsOrganizationRouteImport.update({
+    id: '/settings/organization',
+    path: '/settings/organization',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSettingsPaymentsRoute =
+  AuthenticatedSettingsPaymentsRouteImport.update({
+    id: '/settings/payments',
+    path: '/settings/payments',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSettingsSecurityRoute =
+  AuthenticatedSettingsSecurityRouteImport.update({
+    id: '/settings/security',
+    path: '/settings/security',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedSuppliersIndexRoute =
@@ -316,6 +468,12 @@ const AuthenticatedVisaLedgerRoute = AuthenticatedVisaLedgerRouteImport.update({
   path: '/visa/ledger',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedVisaRequirementsRoute =
+  AuthenticatedVisaRequirementsRouteImport.update({
+    id: '/visa/requirements',
+    path: '/visa/requirements',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const ApiPublicMetaLeadsRoute = ApiPublicMetaLeadsRouteImport.update({
   id: '/api/public/meta/leads',
   path: '/api/public/meta/leads',
@@ -333,9 +491,11 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/accounting': typeof AuthenticatedAccountingRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/deadlines': typeof AuthenticatedDeadlinesRoute
+  '/documents': typeof AuthenticatedDocumentsRoute
   '/expenses': typeof AuthenticatedExpensesRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
-  '/settings': typeof AuthenticatedSettingsRoute
+  '/refunds': typeof AuthenticatedRefundsRoute
   '/admin/api': typeof AuthenticatedAdminApiRoute
   '/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/admin/integrations': typeof AuthenticatedAdminIntegrationsRoute
@@ -349,16 +509,33 @@ export interface FileRoutesByFullPath {
   '/clients/ledger': typeof AuthenticatedClientsLedgerRoute
   '/invoices/$invoiceId': typeof AuthenticatedInvoicesInvoiceIdRoute
   '/journal/$entryId': typeof AuthenticatedJournalEntryIdRoute
+  '/marketing/automations': typeof AuthenticatedMarketingAutomationsRoute
   '/marketing/campaigns': typeof AuthenticatedMarketingCampaignsRoute
   '/marketing/meta-ads': typeof AuthenticatedMarketingMetaAdsRoute
   '/marketing/meta-leads': typeof AuthenticatedMarketingMetaLeadsRoute
   '/marketing/whatsapp': typeof AuthenticatedMarketingWhatsappRoute
   '/packages/$packageId': typeof AuthenticatedPackagesPackageIdRoute
+  '/quotations/$quotationId': typeof AuthenticatedQuotationsQuotationIdRoute
+  '/reports/balance-sheet': typeof AuthenticatedReportsBalanceSheetRoute
+  '/reports/payables': typeof AuthenticatedReportsPayablesRoute
+  '/reports/profit-loss': typeof AuthenticatedReportsProfitLossRoute
+  '/reports/receivables': typeof AuthenticatedReportsReceivablesRoute
+  '/reports/sales': typeof AuthenticatedReportsSalesRoute
+  '/settings/ai': typeof AuthenticatedSettingsAiRoute
+  '/settings/api': typeof AuthenticatedSettingsApiRoute
+  '/settings/appearance': typeof AuthenticatedSettingsAppearanceRoute
+  '/settings/documents': typeof AuthenticatedSettingsDocumentsRoute
+  '/settings/integrations': typeof AuthenticatedSettingsIntegrationsRoute
+  '/settings/notifications': typeof AuthenticatedSettingsNotificationsRoute
+  '/settings/organization': typeof AuthenticatedSettingsOrganizationRoute
+  '/settings/payments': typeof AuthenticatedSettingsPaymentsRoute
+  '/settings/security': typeof AuthenticatedSettingsSecurityRoute
   '/suppliers/$supplierId': typeof AuthenticatedSuppliersSupplierIdRoute
   '/suppliers/ledger': typeof AuthenticatedSuppliersLedgerRoute
   '/tickets/$ticketId': typeof AuthenticatedTicketsTicketIdRoute
   '/visa/$applicationId': typeof AuthenticatedVisaApplicationIdRoute
   '/visa/ledger': typeof AuthenticatedVisaLedgerRoute
+  '/visa/requirements': typeof AuthenticatedVisaRequirementsRoute
   '/accounts/': typeof AuthenticatedAccountsIndexRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/airlines/': typeof AuthenticatedAirlinesIndexRoute
@@ -370,7 +547,11 @@ export interface FileRoutesByFullPath {
   '/ledger/': typeof AuthenticatedLedgerIndexRoute
   '/marketing/': typeof AuthenticatedMarketingIndexRoute
   '/packages/': typeof AuthenticatedPackagesIndexRoute
+  '/passengers/': typeof AuthenticatedPassengersIndexRoute
   '/payments/': typeof AuthenticatedPaymentsIndexRoute
+  '/quotations/': typeof AuthenticatedQuotationsIndexRoute
+  '/reports/': typeof AuthenticatedReportsIndexRoute
+  '/settings/': typeof AuthenticatedSettingsIndexRoute
   '/suppliers/': typeof AuthenticatedSuppliersIndexRoute
   '/tickets/': typeof AuthenticatedTicketsIndexRoute
   '/visa/': typeof AuthenticatedVisaIndexRoute
@@ -382,9 +563,11 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/accounting': typeof AuthenticatedAccountingRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/deadlines': typeof AuthenticatedDeadlinesRoute
+  '/documents': typeof AuthenticatedDocumentsRoute
   '/expenses': typeof AuthenticatedExpensesRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
-  '/settings': typeof AuthenticatedSettingsRoute
+  '/refunds': typeof AuthenticatedRefundsRoute
   '/admin/api': typeof AuthenticatedAdminApiRoute
   '/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/admin/integrations': typeof AuthenticatedAdminIntegrationsRoute
@@ -398,16 +581,33 @@ export interface FileRoutesByTo {
   '/clients/ledger': typeof AuthenticatedClientsLedgerRoute
   '/invoices/$invoiceId': typeof AuthenticatedInvoicesInvoiceIdRoute
   '/journal/$entryId': typeof AuthenticatedJournalEntryIdRoute
+  '/marketing/automations': typeof AuthenticatedMarketingAutomationsRoute
   '/marketing/campaigns': typeof AuthenticatedMarketingCampaignsRoute
   '/marketing/meta-ads': typeof AuthenticatedMarketingMetaAdsRoute
   '/marketing/meta-leads': typeof AuthenticatedMarketingMetaLeadsRoute
   '/marketing/whatsapp': typeof AuthenticatedMarketingWhatsappRoute
   '/packages/$packageId': typeof AuthenticatedPackagesPackageIdRoute
+  '/quotations/$quotationId': typeof AuthenticatedQuotationsQuotationIdRoute
+  '/reports/balance-sheet': typeof AuthenticatedReportsBalanceSheetRoute
+  '/reports/payables': typeof AuthenticatedReportsPayablesRoute
+  '/reports/profit-loss': typeof AuthenticatedReportsProfitLossRoute
+  '/reports/receivables': typeof AuthenticatedReportsReceivablesRoute
+  '/reports/sales': typeof AuthenticatedReportsSalesRoute
+  '/settings/ai': typeof AuthenticatedSettingsAiRoute
+  '/settings/api': typeof AuthenticatedSettingsApiRoute
+  '/settings/appearance': typeof AuthenticatedSettingsAppearanceRoute
+  '/settings/documents': typeof AuthenticatedSettingsDocumentsRoute
+  '/settings/integrations': typeof AuthenticatedSettingsIntegrationsRoute
+  '/settings/notifications': typeof AuthenticatedSettingsNotificationsRoute
+  '/settings/organization': typeof AuthenticatedSettingsOrganizationRoute
+  '/settings/payments': typeof AuthenticatedSettingsPaymentsRoute
+  '/settings/security': typeof AuthenticatedSettingsSecurityRoute
   '/suppliers/$supplierId': typeof AuthenticatedSuppliersSupplierIdRoute
   '/suppliers/ledger': typeof AuthenticatedSuppliersLedgerRoute
   '/tickets/$ticketId': typeof AuthenticatedTicketsTicketIdRoute
   '/visa/$applicationId': typeof AuthenticatedVisaApplicationIdRoute
   '/visa/ledger': typeof AuthenticatedVisaLedgerRoute
+  '/visa/requirements': typeof AuthenticatedVisaRequirementsRoute
   '/accounts': typeof AuthenticatedAccountsIndexRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/airlines': typeof AuthenticatedAirlinesIndexRoute
@@ -419,7 +619,11 @@ export interface FileRoutesByTo {
   '/ledger': typeof AuthenticatedLedgerIndexRoute
   '/marketing': typeof AuthenticatedMarketingIndexRoute
   '/packages': typeof AuthenticatedPackagesIndexRoute
+  '/passengers': typeof AuthenticatedPassengersIndexRoute
   '/payments': typeof AuthenticatedPaymentsIndexRoute
+  '/quotations': typeof AuthenticatedQuotationsIndexRoute
+  '/reports': typeof AuthenticatedReportsIndexRoute
+  '/settings': typeof AuthenticatedSettingsIndexRoute
   '/suppliers': typeof AuthenticatedSuppliersIndexRoute
   '/tickets': typeof AuthenticatedTicketsIndexRoute
   '/visa': typeof AuthenticatedVisaIndexRoute
@@ -433,9 +637,11 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/_authenticated/accounting': typeof AuthenticatedAccountingRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/deadlines': typeof AuthenticatedDeadlinesRoute
+  '/_authenticated/documents': typeof AuthenticatedDocumentsRoute
   '/_authenticated/expenses': typeof AuthenticatedExpensesRoute
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
-  '/_authenticated/settings': typeof AuthenticatedSettingsRoute
+  '/_authenticated/refunds': typeof AuthenticatedRefundsRoute
   '/_authenticated/admin/api': typeof AuthenticatedAdminApiRoute
   '/_authenticated/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/_authenticated/admin/integrations': typeof AuthenticatedAdminIntegrationsRoute
@@ -449,16 +655,33 @@ export interface FileRoutesById {
   '/_authenticated/clients/ledger': typeof AuthenticatedClientsLedgerRoute
   '/_authenticated/invoices/$invoiceId': typeof AuthenticatedInvoicesInvoiceIdRoute
   '/_authenticated/journal/$entryId': typeof AuthenticatedJournalEntryIdRoute
+  '/_authenticated/marketing/automations': typeof AuthenticatedMarketingAutomationsRoute
   '/_authenticated/marketing/campaigns': typeof AuthenticatedMarketingCampaignsRoute
   '/_authenticated/marketing/meta-ads': typeof AuthenticatedMarketingMetaAdsRoute
   '/_authenticated/marketing/meta-leads': typeof AuthenticatedMarketingMetaLeadsRoute
   '/_authenticated/marketing/whatsapp': typeof AuthenticatedMarketingWhatsappRoute
   '/_authenticated/packages/$packageId': typeof AuthenticatedPackagesPackageIdRoute
+  '/_authenticated/quotations/$quotationId': typeof AuthenticatedQuotationsQuotationIdRoute
+  '/_authenticated/reports/balance-sheet': typeof AuthenticatedReportsBalanceSheetRoute
+  '/_authenticated/reports/payables': typeof AuthenticatedReportsPayablesRoute
+  '/_authenticated/reports/profit-loss': typeof AuthenticatedReportsProfitLossRoute
+  '/_authenticated/reports/receivables': typeof AuthenticatedReportsReceivablesRoute
+  '/_authenticated/reports/sales': typeof AuthenticatedReportsSalesRoute
+  '/_authenticated/settings/ai': typeof AuthenticatedSettingsAiRoute
+  '/_authenticated/settings/api': typeof AuthenticatedSettingsApiRoute
+  '/_authenticated/settings/appearance': typeof AuthenticatedSettingsAppearanceRoute
+  '/_authenticated/settings/documents': typeof AuthenticatedSettingsDocumentsRoute
+  '/_authenticated/settings/integrations': typeof AuthenticatedSettingsIntegrationsRoute
+  '/_authenticated/settings/notifications': typeof AuthenticatedSettingsNotificationsRoute
+  '/_authenticated/settings/organization': typeof AuthenticatedSettingsOrganizationRoute
+  '/_authenticated/settings/payments': typeof AuthenticatedSettingsPaymentsRoute
+  '/_authenticated/settings/security': typeof AuthenticatedSettingsSecurityRoute
   '/_authenticated/suppliers/$supplierId': typeof AuthenticatedSuppliersSupplierIdRoute
   '/_authenticated/suppliers/ledger': typeof AuthenticatedSuppliersLedgerRoute
   '/_authenticated/tickets/$ticketId': typeof AuthenticatedTicketsTicketIdRoute
   '/_authenticated/visa/$applicationId': typeof AuthenticatedVisaApplicationIdRoute
   '/_authenticated/visa/ledger': typeof AuthenticatedVisaLedgerRoute
+  '/_authenticated/visa/requirements': typeof AuthenticatedVisaRequirementsRoute
   '/_authenticated/accounts/': typeof AuthenticatedAccountsIndexRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/airlines/': typeof AuthenticatedAirlinesIndexRoute
@@ -470,7 +693,11 @@ export interface FileRoutesById {
   '/_authenticated/ledger/': typeof AuthenticatedLedgerIndexRoute
   '/_authenticated/marketing/': typeof AuthenticatedMarketingIndexRoute
   '/_authenticated/packages/': typeof AuthenticatedPackagesIndexRoute
+  '/_authenticated/passengers/': typeof AuthenticatedPassengersIndexRoute
   '/_authenticated/payments/': typeof AuthenticatedPaymentsIndexRoute
+  '/_authenticated/quotations/': typeof AuthenticatedQuotationsIndexRoute
+  '/_authenticated/reports/': typeof AuthenticatedReportsIndexRoute
+  '/_authenticated/settings/': typeof AuthenticatedSettingsIndexRoute
   '/_authenticated/suppliers/': typeof AuthenticatedSuppliersIndexRoute
   '/_authenticated/tickets/': typeof AuthenticatedTicketsIndexRoute
   '/_authenticated/visa/': typeof AuthenticatedVisaIndexRoute
@@ -484,9 +711,11 @@ export interface FileRouteTypes {
     | '/auth'
     | '/accounting'
     | '/dashboard'
+    | '/deadlines'
+    | '/documents'
     | '/expenses'
     | '/onboarding'
-    | '/settings'
+    | '/refunds'
     | '/admin/api'
     | '/admin/audit'
     | '/admin/integrations'
@@ -500,16 +729,33 @@ export interface FileRouteTypes {
     | '/clients/ledger'
     | '/invoices/$invoiceId'
     | '/journal/$entryId'
+    | '/marketing/automations'
     | '/marketing/campaigns'
     | '/marketing/meta-ads'
     | '/marketing/meta-leads'
     | '/marketing/whatsapp'
     | '/packages/$packageId'
+    | '/quotations/$quotationId'
+    | '/reports/balance-sheet'
+    | '/reports/payables'
+    | '/reports/profit-loss'
+    | '/reports/receivables'
+    | '/reports/sales'
+    | '/settings/ai'
+    | '/settings/api'
+    | '/settings/appearance'
+    | '/settings/documents'
+    | '/settings/integrations'
+    | '/settings/notifications'
+    | '/settings/organization'
+    | '/settings/payments'
+    | '/settings/security'
     | '/suppliers/$supplierId'
     | '/suppliers/ledger'
     | '/tickets/$ticketId'
     | '/visa/$applicationId'
     | '/visa/ledger'
+    | '/visa/requirements'
     | '/accounts/'
     | '/admin/'
     | '/airlines/'
@@ -521,7 +767,11 @@ export interface FileRouteTypes {
     | '/ledger/'
     | '/marketing/'
     | '/packages/'
+    | '/passengers/'
     | '/payments/'
+    | '/quotations/'
+    | '/reports/'
+    | '/settings/'
     | '/suppliers/'
     | '/tickets/'
     | '/visa/'
@@ -533,9 +783,11 @@ export interface FileRouteTypes {
     | '/auth'
     | '/accounting'
     | '/dashboard'
+    | '/deadlines'
+    | '/documents'
     | '/expenses'
     | '/onboarding'
-    | '/settings'
+    | '/refunds'
     | '/admin/api'
     | '/admin/audit'
     | '/admin/integrations'
@@ -549,16 +801,33 @@ export interface FileRouteTypes {
     | '/clients/ledger'
     | '/invoices/$invoiceId'
     | '/journal/$entryId'
+    | '/marketing/automations'
     | '/marketing/campaigns'
     | '/marketing/meta-ads'
     | '/marketing/meta-leads'
     | '/marketing/whatsapp'
     | '/packages/$packageId'
+    | '/quotations/$quotationId'
+    | '/reports/balance-sheet'
+    | '/reports/payables'
+    | '/reports/profit-loss'
+    | '/reports/receivables'
+    | '/reports/sales'
+    | '/settings/ai'
+    | '/settings/api'
+    | '/settings/appearance'
+    | '/settings/documents'
+    | '/settings/integrations'
+    | '/settings/notifications'
+    | '/settings/organization'
+    | '/settings/payments'
+    | '/settings/security'
     | '/suppliers/$supplierId'
     | '/suppliers/ledger'
     | '/tickets/$ticketId'
     | '/visa/$applicationId'
     | '/visa/ledger'
+    | '/visa/requirements'
     | '/accounts'
     | '/admin'
     | '/airlines'
@@ -570,7 +839,11 @@ export interface FileRouteTypes {
     | '/ledger'
     | '/marketing'
     | '/packages'
+    | '/passengers'
     | '/payments'
+    | '/quotations'
+    | '/reports'
+    | '/settings'
     | '/suppliers'
     | '/tickets'
     | '/visa'
@@ -583,9 +856,11 @@ export interface FileRouteTypes {
     | '/auth'
     | '/_authenticated/accounting'
     | '/_authenticated/dashboard'
+    | '/_authenticated/deadlines'
+    | '/_authenticated/documents'
     | '/_authenticated/expenses'
     | '/_authenticated/onboarding'
-    | '/_authenticated/settings'
+    | '/_authenticated/refunds'
     | '/_authenticated/admin/api'
     | '/_authenticated/admin/audit'
     | '/_authenticated/admin/integrations'
@@ -599,16 +874,33 @@ export interface FileRouteTypes {
     | '/_authenticated/clients/ledger'
     | '/_authenticated/invoices/$invoiceId'
     | '/_authenticated/journal/$entryId'
+    | '/_authenticated/marketing/automations'
     | '/_authenticated/marketing/campaigns'
     | '/_authenticated/marketing/meta-ads'
     | '/_authenticated/marketing/meta-leads'
     | '/_authenticated/marketing/whatsapp'
     | '/_authenticated/packages/$packageId'
+    | '/_authenticated/quotations/$quotationId'
+    | '/_authenticated/reports/balance-sheet'
+    | '/_authenticated/reports/payables'
+    | '/_authenticated/reports/profit-loss'
+    | '/_authenticated/reports/receivables'
+    | '/_authenticated/reports/sales'
+    | '/_authenticated/settings/ai'
+    | '/_authenticated/settings/api'
+    | '/_authenticated/settings/appearance'
+    | '/_authenticated/settings/documents'
+    | '/_authenticated/settings/integrations'
+    | '/_authenticated/settings/notifications'
+    | '/_authenticated/settings/organization'
+    | '/_authenticated/settings/payments'
+    | '/_authenticated/settings/security'
     | '/_authenticated/suppliers/$supplierId'
     | '/_authenticated/suppliers/ledger'
     | '/_authenticated/tickets/$ticketId'
     | '/_authenticated/visa/$applicationId'
     | '/_authenticated/visa/ledger'
+    | '/_authenticated/visa/requirements'
     | '/_authenticated/accounts/'
     | '/_authenticated/admin/'
     | '/_authenticated/airlines/'
@@ -620,7 +912,11 @@ export interface FileRouteTypes {
     | '/_authenticated/ledger/'
     | '/_authenticated/marketing/'
     | '/_authenticated/packages/'
+    | '/_authenticated/passengers/'
     | '/_authenticated/payments/'
+    | '/_authenticated/quotations/'
+    | '/_authenticated/reports/'
+    | '/_authenticated/settings/'
     | '/_authenticated/suppliers/'
     | '/_authenticated/tickets/'
     | '/_authenticated/visa/'
@@ -673,6 +969,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/deadlines': {
+      id: '/_authenticated/deadlines'
+      path: '/deadlines'
+      fullPath: '/deadlines'
+      preLoaderRoute: typeof AuthenticatedDeadlinesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/documents': {
+      id: '/_authenticated/documents'
+      path: '/documents'
+      fullPath: '/documents'
+      preLoaderRoute: typeof AuthenticatedDocumentsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/expenses': {
       id: '/_authenticated/expenses'
       path: '/expenses'
@@ -687,11 +997,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedOnboardingRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/settings': {
-      id: '/_authenticated/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof AuthenticatedSettingsRouteImport
+    '/_authenticated/refunds': {
+      id: '/_authenticated/refunds'
+      path: '/refunds'
+      fullPath: '/refunds'
+      preLoaderRoute: typeof AuthenticatedRefundsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/accounts/': {
@@ -855,6 +1165,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedMarketingIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/marketing/automations': {
+      id: '/_authenticated/marketing/automations'
+      path: '/marketing/automations'
+      fullPath: '/marketing/automations'
+      preLoaderRoute: typeof AuthenticatedMarketingAutomationsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/marketing/campaigns': {
       id: '/_authenticated/marketing/campaigns'
       path: '/marketing/campaigns'
@@ -897,11 +1214,144 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPackagesPackageIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/passengers/': {
+      id: '/_authenticated/passengers/'
+      path: '/passengers'
+      fullPath: '/passengers/'
+      preLoaderRoute: typeof AuthenticatedPassengersIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/payments/': {
       id: '/_authenticated/payments/'
       path: '/payments'
       fullPath: '/payments/'
       preLoaderRoute: typeof AuthenticatedPaymentsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/quotations/': {
+      id: '/_authenticated/quotations/'
+      path: '/quotations'
+      fullPath: '/quotations/'
+      preLoaderRoute: typeof AuthenticatedQuotationsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/quotations/$quotationId': {
+      id: '/_authenticated/quotations/$quotationId'
+      path: '/quotations/$quotationId'
+      fullPath: '/quotations/$quotationId'
+      preLoaderRoute: typeof AuthenticatedQuotationsQuotationIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/reports/': {
+      id: '/_authenticated/reports/'
+      path: '/reports'
+      fullPath: '/reports/'
+      preLoaderRoute: typeof AuthenticatedReportsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/reports/balance-sheet': {
+      id: '/_authenticated/reports/balance-sheet'
+      path: '/reports/balance-sheet'
+      fullPath: '/reports/balance-sheet'
+      preLoaderRoute: typeof AuthenticatedReportsBalanceSheetRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/reports/payables': {
+      id: '/_authenticated/reports/payables'
+      path: '/reports/payables'
+      fullPath: '/reports/payables'
+      preLoaderRoute: typeof AuthenticatedReportsPayablesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/reports/profit-loss': {
+      id: '/_authenticated/reports/profit-loss'
+      path: '/reports/profit-loss'
+      fullPath: '/reports/profit-loss'
+      preLoaderRoute: typeof AuthenticatedReportsProfitLossRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/reports/receivables': {
+      id: '/_authenticated/reports/receivables'
+      path: '/reports/receivables'
+      fullPath: '/reports/receivables'
+      preLoaderRoute: typeof AuthenticatedReportsReceivablesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/reports/sales': {
+      id: '/_authenticated/reports/sales'
+      path: '/reports/sales'
+      fullPath: '/reports/sales'
+      preLoaderRoute: typeof AuthenticatedReportsSalesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/settings/': {
+      id: '/_authenticated/settings/'
+      path: '/settings'
+      fullPath: '/settings/'
+      preLoaderRoute: typeof AuthenticatedSettingsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/settings/ai': {
+      id: '/_authenticated/settings/ai'
+      path: '/settings/ai'
+      fullPath: '/settings/ai'
+      preLoaderRoute: typeof AuthenticatedSettingsAiRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/settings/api': {
+      id: '/_authenticated/settings/api'
+      path: '/settings/api'
+      fullPath: '/settings/api'
+      preLoaderRoute: typeof AuthenticatedSettingsApiRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/settings/appearance': {
+      id: '/_authenticated/settings/appearance'
+      path: '/settings/appearance'
+      fullPath: '/settings/appearance'
+      preLoaderRoute: typeof AuthenticatedSettingsAppearanceRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/settings/documents': {
+      id: '/_authenticated/settings/documents'
+      path: '/settings/documents'
+      fullPath: '/settings/documents'
+      preLoaderRoute: typeof AuthenticatedSettingsDocumentsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/settings/integrations': {
+      id: '/_authenticated/settings/integrations'
+      path: '/settings/integrations'
+      fullPath: '/settings/integrations'
+      preLoaderRoute: typeof AuthenticatedSettingsIntegrationsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/settings/notifications': {
+      id: '/_authenticated/settings/notifications'
+      path: '/settings/notifications'
+      fullPath: '/settings/notifications'
+      preLoaderRoute: typeof AuthenticatedSettingsNotificationsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/settings/organization': {
+      id: '/_authenticated/settings/organization'
+      path: '/settings/organization'
+      fullPath: '/settings/organization'
+      preLoaderRoute: typeof AuthenticatedSettingsOrganizationRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/settings/payments': {
+      id: '/_authenticated/settings/payments'
+      path: '/settings/payments'
+      fullPath: '/settings/payments'
+      preLoaderRoute: typeof AuthenticatedSettingsPaymentsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/settings/security': {
+      id: '/_authenticated/settings/security'
+      path: '/settings/security'
+      fullPath: '/settings/security'
+      preLoaderRoute: typeof AuthenticatedSettingsSecurityRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/suppliers/': {
@@ -960,6 +1410,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedVisaLedgerRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/visa/requirements': {
+      id: '/_authenticated/visa/requirements'
+      path: '/visa/requirements'
+      fullPath: '/visa/requirements'
+      preLoaderRoute: typeof AuthenticatedVisaRequirementsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/api/public/meta/leads': {
       id: '/api/public/meta/leads'
       path: '/api/public/meta/leads'
@@ -980,9 +1437,11 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAccountingRoute: typeof AuthenticatedAccountingRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedDeadlinesRoute: typeof AuthenticatedDeadlinesRoute
+  AuthenticatedDocumentsRoute: typeof AuthenticatedDocumentsRoute
   AuthenticatedExpensesRoute: typeof AuthenticatedExpensesRoute
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
-  AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
+  AuthenticatedRefundsRoute: typeof AuthenticatedRefundsRoute
   AuthenticatedAdminApiRoute: typeof AuthenticatedAdminApiRoute
   AuthenticatedAdminAuditRoute: typeof AuthenticatedAdminAuditRoute
   AuthenticatedAdminIntegrationsRoute: typeof AuthenticatedAdminIntegrationsRoute
@@ -996,16 +1455,33 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedClientsLedgerRoute: typeof AuthenticatedClientsLedgerRoute
   AuthenticatedInvoicesInvoiceIdRoute: typeof AuthenticatedInvoicesInvoiceIdRoute
   AuthenticatedJournalEntryIdRoute: typeof AuthenticatedJournalEntryIdRoute
+  AuthenticatedMarketingAutomationsRoute: typeof AuthenticatedMarketingAutomationsRoute
   AuthenticatedMarketingCampaignsRoute: typeof AuthenticatedMarketingCampaignsRoute
   AuthenticatedMarketingMetaAdsRoute: typeof AuthenticatedMarketingMetaAdsRoute
   AuthenticatedMarketingMetaLeadsRoute: typeof AuthenticatedMarketingMetaLeadsRoute
   AuthenticatedMarketingWhatsappRoute: typeof AuthenticatedMarketingWhatsappRoute
   AuthenticatedPackagesPackageIdRoute: typeof AuthenticatedPackagesPackageIdRoute
+  AuthenticatedQuotationsQuotationIdRoute: typeof AuthenticatedQuotationsQuotationIdRoute
+  AuthenticatedReportsBalanceSheetRoute: typeof AuthenticatedReportsBalanceSheetRoute
+  AuthenticatedReportsPayablesRoute: typeof AuthenticatedReportsPayablesRoute
+  AuthenticatedReportsProfitLossRoute: typeof AuthenticatedReportsProfitLossRoute
+  AuthenticatedReportsReceivablesRoute: typeof AuthenticatedReportsReceivablesRoute
+  AuthenticatedReportsSalesRoute: typeof AuthenticatedReportsSalesRoute
+  AuthenticatedSettingsAiRoute: typeof AuthenticatedSettingsAiRoute
+  AuthenticatedSettingsApiRoute: typeof AuthenticatedSettingsApiRoute
+  AuthenticatedSettingsAppearanceRoute: typeof AuthenticatedSettingsAppearanceRoute
+  AuthenticatedSettingsDocumentsRoute: typeof AuthenticatedSettingsDocumentsRoute
+  AuthenticatedSettingsIntegrationsRoute: typeof AuthenticatedSettingsIntegrationsRoute
+  AuthenticatedSettingsNotificationsRoute: typeof AuthenticatedSettingsNotificationsRoute
+  AuthenticatedSettingsOrganizationRoute: typeof AuthenticatedSettingsOrganizationRoute
+  AuthenticatedSettingsPaymentsRoute: typeof AuthenticatedSettingsPaymentsRoute
+  AuthenticatedSettingsSecurityRoute: typeof AuthenticatedSettingsSecurityRoute
   AuthenticatedSuppliersSupplierIdRoute: typeof AuthenticatedSuppliersSupplierIdRoute
   AuthenticatedSuppliersLedgerRoute: typeof AuthenticatedSuppliersLedgerRoute
   AuthenticatedTicketsTicketIdRoute: typeof AuthenticatedTicketsTicketIdRoute
   AuthenticatedVisaApplicationIdRoute: typeof AuthenticatedVisaApplicationIdRoute
   AuthenticatedVisaLedgerRoute: typeof AuthenticatedVisaLedgerRoute
+  AuthenticatedVisaRequirementsRoute: typeof AuthenticatedVisaRequirementsRoute
   AuthenticatedAccountsIndexRoute: typeof AuthenticatedAccountsIndexRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
   AuthenticatedAirlinesIndexRoute: typeof AuthenticatedAirlinesIndexRoute
@@ -1017,7 +1493,11 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedLedgerIndexRoute: typeof AuthenticatedLedgerIndexRoute
   AuthenticatedMarketingIndexRoute: typeof AuthenticatedMarketingIndexRoute
   AuthenticatedPackagesIndexRoute: typeof AuthenticatedPackagesIndexRoute
+  AuthenticatedPassengersIndexRoute: typeof AuthenticatedPassengersIndexRoute
   AuthenticatedPaymentsIndexRoute: typeof AuthenticatedPaymentsIndexRoute
+  AuthenticatedQuotationsIndexRoute: typeof AuthenticatedQuotationsIndexRoute
+  AuthenticatedReportsIndexRoute: typeof AuthenticatedReportsIndexRoute
+  AuthenticatedSettingsIndexRoute: typeof AuthenticatedSettingsIndexRoute
   AuthenticatedSuppliersIndexRoute: typeof AuthenticatedSuppliersIndexRoute
   AuthenticatedTicketsIndexRoute: typeof AuthenticatedTicketsIndexRoute
   AuthenticatedVisaIndexRoute: typeof AuthenticatedVisaIndexRoute
@@ -1026,9 +1506,11 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAccountingRoute: AuthenticatedAccountingRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedDeadlinesRoute: AuthenticatedDeadlinesRoute,
+  AuthenticatedDocumentsRoute: AuthenticatedDocumentsRoute,
   AuthenticatedExpensesRoute: AuthenticatedExpensesRoute,
   AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
-  AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
+  AuthenticatedRefundsRoute: AuthenticatedRefundsRoute,
   AuthenticatedAdminApiRoute: AuthenticatedAdminApiRoute,
   AuthenticatedAdminAuditRoute: AuthenticatedAdminAuditRoute,
   AuthenticatedAdminIntegrationsRoute: AuthenticatedAdminIntegrationsRoute,
@@ -1043,16 +1525,38 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedClientsLedgerRoute: AuthenticatedClientsLedgerRoute,
   AuthenticatedInvoicesInvoiceIdRoute: AuthenticatedInvoicesInvoiceIdRoute,
   AuthenticatedJournalEntryIdRoute: AuthenticatedJournalEntryIdRoute,
+  AuthenticatedMarketingAutomationsRoute:
+    AuthenticatedMarketingAutomationsRoute,
   AuthenticatedMarketingCampaignsRoute: AuthenticatedMarketingCampaignsRoute,
   AuthenticatedMarketingMetaAdsRoute: AuthenticatedMarketingMetaAdsRoute,
   AuthenticatedMarketingMetaLeadsRoute: AuthenticatedMarketingMetaLeadsRoute,
   AuthenticatedMarketingWhatsappRoute: AuthenticatedMarketingWhatsappRoute,
   AuthenticatedPackagesPackageIdRoute: AuthenticatedPackagesPackageIdRoute,
+  AuthenticatedQuotationsQuotationIdRoute:
+    AuthenticatedQuotationsQuotationIdRoute,
+  AuthenticatedReportsBalanceSheetRoute: AuthenticatedReportsBalanceSheetRoute,
+  AuthenticatedReportsPayablesRoute: AuthenticatedReportsPayablesRoute,
+  AuthenticatedReportsProfitLossRoute: AuthenticatedReportsProfitLossRoute,
+  AuthenticatedReportsReceivablesRoute: AuthenticatedReportsReceivablesRoute,
+  AuthenticatedReportsSalesRoute: AuthenticatedReportsSalesRoute,
+  AuthenticatedSettingsAiRoute: AuthenticatedSettingsAiRoute,
+  AuthenticatedSettingsApiRoute: AuthenticatedSettingsApiRoute,
+  AuthenticatedSettingsAppearanceRoute: AuthenticatedSettingsAppearanceRoute,
+  AuthenticatedSettingsDocumentsRoute: AuthenticatedSettingsDocumentsRoute,
+  AuthenticatedSettingsIntegrationsRoute:
+    AuthenticatedSettingsIntegrationsRoute,
+  AuthenticatedSettingsNotificationsRoute:
+    AuthenticatedSettingsNotificationsRoute,
+  AuthenticatedSettingsOrganizationRoute:
+    AuthenticatedSettingsOrganizationRoute,
+  AuthenticatedSettingsPaymentsRoute: AuthenticatedSettingsPaymentsRoute,
+  AuthenticatedSettingsSecurityRoute: AuthenticatedSettingsSecurityRoute,
   AuthenticatedSuppliersSupplierIdRoute: AuthenticatedSuppliersSupplierIdRoute,
   AuthenticatedSuppliersLedgerRoute: AuthenticatedSuppliersLedgerRoute,
   AuthenticatedTicketsTicketIdRoute: AuthenticatedTicketsTicketIdRoute,
   AuthenticatedVisaApplicationIdRoute: AuthenticatedVisaApplicationIdRoute,
   AuthenticatedVisaLedgerRoute: AuthenticatedVisaLedgerRoute,
+  AuthenticatedVisaRequirementsRoute: AuthenticatedVisaRequirementsRoute,
   AuthenticatedAccountsIndexRoute: AuthenticatedAccountsIndexRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
   AuthenticatedAirlinesIndexRoute: AuthenticatedAirlinesIndexRoute,
@@ -1064,7 +1568,11 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedLedgerIndexRoute: AuthenticatedLedgerIndexRoute,
   AuthenticatedMarketingIndexRoute: AuthenticatedMarketingIndexRoute,
   AuthenticatedPackagesIndexRoute: AuthenticatedPackagesIndexRoute,
+  AuthenticatedPassengersIndexRoute: AuthenticatedPassengersIndexRoute,
   AuthenticatedPaymentsIndexRoute: AuthenticatedPaymentsIndexRoute,
+  AuthenticatedQuotationsIndexRoute: AuthenticatedQuotationsIndexRoute,
+  AuthenticatedReportsIndexRoute: AuthenticatedReportsIndexRoute,
+  AuthenticatedSettingsIndexRoute: AuthenticatedSettingsIndexRoute,
   AuthenticatedSuppliersIndexRoute: AuthenticatedSuppliersIndexRoute,
   AuthenticatedTicketsIndexRoute: AuthenticatedTicketsIndexRoute,
   AuthenticatedVisaIndexRoute: AuthenticatedVisaIndexRoute,

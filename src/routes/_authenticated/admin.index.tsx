@@ -72,7 +72,7 @@ function WorkspaceAdminPage() {
       value: String(keys.data?.filter((k) => !k.revoked_at).length ?? 0),
       hint: "in use",
       icon: KeyRound,
-      to: "/admin/api" as const,
+      to: "/settings/api" as const,
     },
     {
       label: "Activity",
