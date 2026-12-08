@@ -63,7 +63,7 @@ function MetaAdsPage() {
               <CardTitle className="text-base">Meta Ads is not connected yet</CardTitle>
               <CardDescription>
                 Once connected on the{" "}
-                <Link to="/admin/integrations" className="underline">
+                <Link to="/settings/integrations" className="underline">
                   Integrations
                 </Link>{" "}
                 page, the enquiries each ad produces are counted here. Ad spend and reach need the

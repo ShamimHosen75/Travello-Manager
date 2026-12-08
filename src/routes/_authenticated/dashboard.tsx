@@ -20,6 +20,8 @@ import {
 } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { DashboardCharts } from "@/components/dashboard-charts";
+import { AttentionQueue } from "@/components/dashboard/attention-queue";
+import { RecentActivity } from "@/components/dashboard/recent-activity";
 import { ChangePill, HeroStat, SectionLabel, StatCard } from "@/components/dashboard-stats";
 import { Button } from "@/components/ui/button";
 import { MarketingLeadsPanel } from "@/components/marketing-leads-panel";
@@ -55,6 +57,7 @@ function Dashboard() {
   const orgId = membership?.organization_id;
   const currency = membership?.organization.base_currency ?? "BDT";
   const canReport = can(membership, "report.view");
+  const canAudit = can(membership, "audit.view");
   const kpis = useQuery({ ...dashboardKpisQuery(orgId), enabled: !!orgId && canReport });
 
   useEffect(() => {
@@ -247,7 +250,18 @@ function Dashboard() {
                 </div>
               </section>
 
-              {orgId && <MarketingLeadsPanel orgId={orgId} />}
+              {orgId && (
+                <div className="grid gap-4 lg:grid-cols-2">
+                  <AttentionQueue orgId={orgId} />
+                  {canAudit ? (
+                    <RecentActivity orgId={orgId} />
+                  ) : (
+                    <MarketingLeadsPanel orgId={orgId} />
+                  )}
+                </div>
+              )}
+
+              {orgId && canAudit && <MarketingLeadsPanel orgId={orgId} />}
 
               {orgId && <DashboardCharts orgId={orgId} currency={currency} months={6} />}
             </>

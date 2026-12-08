@@ -55,7 +55,7 @@ function MetaLeadsPage() {
               <CardTitle className="text-base">Lead forms are not connected yet</CardTitle>
               <CardDescription>
                 Mark Meta Leads as connected on the{" "}
-                <Link to="/admin/integrations" className="underline">
+                <Link to="/settings/integrations" className="underline">
                   Integrations
                 </Link>{" "}
                 page and point your Facebook page's lead notifications at this workspace.

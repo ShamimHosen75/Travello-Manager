@@ -226,23 +226,43 @@
   --animate-landing-marquee-reverse: landing-marquee 60s linear infinite reverse;
 
   @keyframes landing-blob {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    50% { transform: translate(5%, 30px) scale(1.08); }
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    50% {
+      transform: translate(5%, 30px) scale(1.08);
+    }
   }
   @keyframes landing-float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
   }
   @keyframes landing-shine {
-    to { background-position: 200% center; }
+    to {
+      background-position: 200% center;
+    }
   }
   @keyframes landing-bar {
-    from { transform: scaleY(0); }
-    to { transform: scaleY(1); }
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
   }
   @keyframes landing-marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-100%); }
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-100%);
+    }
   }
 }
 
@@ -302,8 +322,16 @@ html.lenis body {
   }
   .dashboard-banner {
     background-image:
-      radial-gradient(60% 120% at 100% 0%, color-mix(in oklch, var(--brand-cyan) 22%, transparent), transparent 70%),
-      radial-gradient(50% 120% at 0% 100%, color-mix(in oklch, var(--brand-purple) 9%, transparent), transparent 70%),
+      radial-gradient(
+        60% 120% at 100% 0%,
+        color-mix(in oklch, var(--brand-cyan) 22%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        50% 120% at 0% 100%,
+        color-mix(in oklch, var(--brand-purple) 9%, transparent),
+        transparent 70%
+      ),
       linear-gradient(135deg, color-mix(in oklch, var(--primary) 10%, var(--card)), var(--card));
   }
 }
