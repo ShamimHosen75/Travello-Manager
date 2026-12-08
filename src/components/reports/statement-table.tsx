@@ -8,7 +8,13 @@ export type StatementBlock =
   | { kind: "total"; label: string; amount: number; strong?: boolean };
 
 /** A financial statement: account sections with subtotals and result lines. */
-export function StatementTable({ blocks, currency }: { blocks: StatementBlock[]; currency: string }) {
+export function StatementTable({
+  blocks,
+  currency,
+}: {
+  blocks: StatementBlock[];
+  currency: string;
+}) {
   return (
     <Card>
       <CardContent className="p-0">
@@ -46,9 +52,7 @@ export function StatementTable({ blocks, currency }: { blocks: StatementBlock[];
                 )}
               >
                 <dt>{b.label}</dt>
-                <dd
-                  className={cn("tabular-nums", b.amount < 0 && "text-destructive")}
-                >
+                <dd className={cn("tabular-nums", b.amount < 0 && "text-destructive")}>
                   {money(b.amount, currency)}
                 </dd>
               </div>

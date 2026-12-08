@@ -12,14 +12,42 @@ export type AutomationEvent =
 
 export type AutomationAction = "client_whatsapp" | "client_email" | "team_alert" | "webhook";
 
-export const AUTOMATION_EVENTS: { id: AutomationEvent; label: string; actions: AutomationAction[] }[] = [
-  { id: "booking_confirmed", label: "Booking confirmed", actions: ["client_whatsapp", "client_email", "webhook"] },
-  { id: "ticket_issued", label: "Ticket issued", actions: ["client_whatsapp", "client_email", "webhook"] },
-  { id: "hold_expiring", label: "Hold expires in 24 hours", actions: ["client_whatsapp", "team_alert"] },
-  { id: "visa_approved", label: "Visa approved", actions: ["client_whatsapp", "team_alert", "webhook"] },
+export const AUTOMATION_EVENTS: {
+  id: AutomationEvent;
+  label: string;
+  actions: AutomationAction[];
+}[] = [
+  {
+    id: "booking_confirmed",
+    label: "Booking confirmed",
+    actions: ["client_whatsapp", "client_email", "webhook"],
+  },
+  {
+    id: "ticket_issued",
+    label: "Ticket issued",
+    actions: ["client_whatsapp", "client_email", "webhook"],
+  },
+  {
+    id: "hold_expiring",
+    label: "Hold expires in 24 hours",
+    actions: ["client_whatsapp", "team_alert"],
+  },
+  {
+    id: "visa_approved",
+    label: "Visa approved",
+    actions: ["client_whatsapp", "team_alert", "webhook"],
+  },
   { id: "visa_rejected", label: "Visa refused", actions: ["team_alert", "webhook"] },
-  { id: "payment_received", label: "Client payment received", actions: ["client_whatsapp", "client_email", "team_alert", "webhook"] },
-  { id: "package_departing", label: "Package departs in 3 days", actions: ["client_whatsapp", "team_alert"] },
+  {
+    id: "payment_received",
+    label: "Client payment received",
+    actions: ["client_whatsapp", "client_email", "team_alert", "webhook"],
+  },
+  {
+    id: "package_departing",
+    label: "Package departs in 3 days",
+    actions: ["client_whatsapp", "team_alert"],
+  },
 ];
 
 export const ACTION_LABELS: Record<AutomationAction, string> = {
@@ -44,4 +72,5 @@ export function automationsQuery(orgId: string | undefined) {
   };
 }
 
-export const saveAutomations = (orgId: string, value: AutomationSettings) => store.save(orgId, value);
+export const saveAutomations = (orgId: string, value: AutomationSettings) =>
+  store.save(orgId, value);

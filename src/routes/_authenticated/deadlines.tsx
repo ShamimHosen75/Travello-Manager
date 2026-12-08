@@ -1,7 +1,14 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
-import { AlarmClock, BookUser, CalendarClock, PlaneTakeoff, ReceiptText, Stamp } from "lucide-react";
+import {
+  AlarmClock,
+  BookUser,
+  CalendarClock,
+  PlaneTakeoff,
+  ReceiptText,
+  Stamp,
+} from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { DataTable } from "@/components/data-table/data-table";
 import { StatusBadge } from "@/components/data-table/status-badge";
@@ -22,7 +29,8 @@ import { pageHead } from "@/lib/page-head";
 import { localDateISO } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/deadlines")({
-  head: () => pageHead("Deadlines", "Holds, departures, passports, invoices and visa decisions coming up."),
+  head: () =>
+    pageHead("Deadlines", "Holds, departures, passports, invoices and visa decisions coming up."),
   component: DeadlinesPage,
 });
 
@@ -73,7 +81,12 @@ function DeadlinesPage() {
           title="Deadlines"
           description="Everything with a date that can slip: held bookings before their time limit, departures in the next 14 days, passports within six months of expiry, invoices due and visa decisions expected."
           actions={
-            <ToggleGroup type="single" variant="outline" value={range} onValueChange={(v) => v && setRange(v as "all" | "week")}>
+            <ToggleGroup
+              type="single"
+              variant="outline"
+              value={range}
+              onValueChange={(v) => v && setRange(v as "all" | "week")}
+            >
               <ToggleGroupItem value="week">Next 7 days</ToggleGroupItem>
               <ToggleGroupItem value="all">Everything</ToggleGroupItem>
             </ToggleGroup>
@@ -99,6 +112,7 @@ function DeadlinesPage() {
         <DataTable<DeadlineItem>
           rows={rows}
           isLoading={deadlines.isLoading}
+          error={deadlines.error}
           getRowId={(r) => r.id}
           searchText={(r) => `${r.title} ${r.client} ${r.detail}`}
           searchPlaceholder="Search by client, PNR or number"
@@ -106,7 +120,10 @@ function DeadlinesPage() {
             {
               id: "kind",
               label: "Types",
-              options: Object.entries(DEADLINE_KIND_LABELS).map(([value, label]) => ({ value, label })),
+              options: Object.entries(DEADLINE_KIND_LABELS).map(([value, label]) => ({
+                value,
+                label,
+              })),
               getValue: (r) => r.kind,
             },
             {
@@ -121,7 +138,9 @@ function DeadlinesPage() {
             {
               id: "date",
               header: "When",
-              cell: (r) => <span className="whitespace-nowrap tabular-nums">{formatDate(r.date)}</span>,
+              cell: (r) => (
+                <span className="whitespace-nowrap tabular-nums">{formatDate(r.date)}</span>
+              ),
             },
             {
               id: "urgency",
@@ -155,7 +174,13 @@ function DeadlinesPage() {
               ),
             },
             { id: "client", header: "Client", cell: (r) => r.client },
-            { id: "detail", header: "Detail", hideOnMobile: true, className: "text-muted-foreground", cell: (r) => r.detail },
+            {
+              id: "detail",
+              header: "Detail",
+              hideOnMobile: true,
+              className: "text-muted-foreground",
+              cell: (r) => r.detail,
+            },
           ]}
         />
       </div>

@@ -159,8 +159,12 @@ function QuotationPage() {
                     <TableRow key={i}>
                       <TableCell>{it.description}</TableCell>
                       <TableCell className="text-right tabular-nums">{it.qty}</TableCell>
-                      <TableCell className="text-right tabular-nums">{money(it.unit_price, currency)}</TableCell>
-                      <TableCell className="text-right tabular-nums">{money(it.qty * it.unit_price, currency)}</TableCell>
+                      <TableCell className="text-right tabular-nums">
+                        {money(it.unit_price, currency)}
+                      </TableCell>
+                      <TableCell className="text-right tabular-nums">
+                        {money(it.qty * it.unit_price, currency)}
+                      </TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -168,14 +172,18 @@ function QuotationPage() {
                   {q.discount > 0 && (
                     <TableRow>
                       <TableCell colSpan={3}>Discount</TableCell>
-                      <TableCell className="text-right tabular-nums">−{money(q.discount, currency)}</TableCell>
+                      <TableCell className="text-right tabular-nums">
+                        −{money(q.discount, currency)}
+                      </TableCell>
                     </TableRow>
                   )}
                   <TableRow>
                     <TableCell colSpan={3} className="font-semibold">
                       Total
                     </TableCell>
-                    <TableCell className="text-right font-semibold tabular-nums">{money(totals.total, currency)}</TableCell>
+                    <TableCell className="text-right font-semibold tabular-nums">
+                      {money(totals.total, currency)}
+                    </TableCell>
                   </TableRow>
                 </TableFooter>
               </Table>

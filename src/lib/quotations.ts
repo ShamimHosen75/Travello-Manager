@@ -46,7 +46,10 @@ export function quoteTotal(q: Pick<Quotation, "items" | "discount">) {
 }
 
 /** A sent quotation past its valid-until date counts as expired. */
-export function effectiveStatus(q: Pick<Quotation, "status" | "valid_until">, today: string): QuoteStatus {
+export function effectiveStatus(
+  q: Pick<Quotation, "status" | "valid_until">,
+  today: string,
+): QuoteStatus {
   return q.status === "sent" && q.valid_until < today ? "expired" : q.status;
 }
 

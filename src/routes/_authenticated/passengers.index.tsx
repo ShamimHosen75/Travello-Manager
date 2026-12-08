@@ -50,24 +50,40 @@ function PassengersPage() {
           <StatCard tone="cyan" icon={ShieldCheck} label="Valid passports" value={countOf("valid")}>
             More than six months left
           </StatCard>
-          <StatCard tone="orange" icon={CircleAlert} label="Expiring or expired" value={countOf("expiring") + countOf("expired")}>
+          <StatCard
+            tone="orange"
+            icon={CircleAlert}
+            label="Expiring or expired"
+            value={countOf("expiring") + countOf("expired")}
+          >
             Renew before the next trip
           </StatCard>
-          <StatCard tone="purple" icon={BookUser} label="No passport on file" value={countOf("missing")}>
+          <StatCard
+            tone="purple"
+            icon={BookUser}
+            label="No passport on file"
+            value={countOf("missing")}
+          >
             Add it before booking
           </StatCard>
         </div>
         <DataTable<PassengerListRow>
           rows={rows}
           isLoading={passengers.isLoading}
+          error={passengers.error}
           getRowId={(r) => r.id}
-          searchText={(r) => `${r.full_name} ${r.passport_no ?? ""} ${r.client_name} ${r.client_code}`}
+          searchText={(r) =>
+            `${r.full_name} ${r.passport_no ?? ""} ${r.client_name} ${r.client_code}`
+          }
           searchPlaceholder="Search by name, passport or client"
           filters={[
             {
               id: "passport",
               label: "Passports",
-              options: Object.entries(PASSPORT_STATE_LABELS).map(([value, label]) => ({ value, label })),
+              options: Object.entries(PASSPORT_STATE_LABELS).map(([value, label]) => ({
+                value,
+                label,
+              })),
               getValue: (r) => passportState(r.passport_expiry),
             },
           ]}
@@ -88,20 +104,39 @@ function PassengersPage() {
               id: "client",
               header: "Client",
               cell: (r) => (
-                <Link to="/clients/$clientId" params={{ clientId: r.client_id }} className="text-primary hover:underline">
+                <Link
+                  to="/clients/$clientId"
+                  params={{ clientId: r.client_id }}
+                  className="text-primary hover:underline"
+                >
                   {r.client_name}
                 </Link>
               ),
             },
-            { id: "nationality", header: "Nationality", hideOnMobile: true, cell: (r) => r.nationality ?? "—" },
-            { id: "passport", header: "Passport", cell: (r) => <span className="font-mono text-xs">{r.passport_no ?? "—"}</span> },
-            { id: "expiry", header: "Expires", cell: (r) => <span className="tabular-nums">{r.passport_expiry ?? "—"}</span> },
+            {
+              id: "nationality",
+              header: "Nationality",
+              hideOnMobile: true,
+              cell: (r) => r.nationality ?? "—",
+            },
+            {
+              id: "passport",
+              header: "Passport",
+              cell: (r) => <span className="font-mono text-xs">{r.passport_no ?? "—"}</span>,
+            },
+            {
+              id: "expiry",
+              header: "Expires",
+              cell: (r) => <span className="tabular-nums">{r.passport_expiry ?? "—"}</span>,
+            },
             {
               id: "state",
               header: "Status",
               cell: (r) => {
                 const s = passportState(r.passport_expiry);
-                return <StatusBadge status={s} label={PASSPORT_STATE_LABELS[s]} tone={STATE_TONE[s]} />;
+                return (
+                  <StatusBadge status={s} label={PASSPORT_STATE_LABELS[s]} tone={STATE_TONE[s]} />
+                );
               },
             },
           ]}

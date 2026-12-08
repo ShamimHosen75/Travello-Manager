@@ -1,7 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Legend,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
 import { AppShell } from "@/components/app-shell";
 import { DataTable } from "@/components/data-table/data-table";
 import { NoAccess } from "@/components/no-access";
@@ -59,7 +68,14 @@ function SalesReportPage() {
 
   const exportCsv = () =>
     downloadCsv(`sales-by-service-${months}-months.csv`, [
-      ["Month", "Air tickets", "Visa", "Tour packages", "Total sales", ...(showProfit ? ["Profit"] : [])],
+      [
+        "Month",
+        "Air tickets",
+        "Visa",
+        "Tour packages",
+        "Total sales",
+        ...(showProfit ? ["Profit"] : []),
+      ],
       ...rows.map((m) => [
         m.label,
         m.ticket_sales,
@@ -105,13 +121,20 @@ function SalesReportPage() {
         ) : (
           <>
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-              <Headline label={`Sales, last ${months} months`} value={money(totals.sales, currency)} />
+              <Headline
+                label={`Sales, last ${months} months`}
+                value={money(totals.sales, currency)}
+              />
               {SERVICES.map((s) => (
                 <Headline
                   key={s.key}
                   label={s.label}
                   value={money(totals[s.key], currency)}
-                  note={totals.sales ? `${((totals[s.key] / totals.sales) * 100).toFixed(0)}% of sales` : undefined}
+                  note={
+                    totals.sales
+                      ? `${((totals[s.key] / totals.sales) * 100).toFixed(0)}% of sales`
+                      : undefined
+                  }
                 />
               ))}
             </div>
@@ -123,9 +146,19 @@ function SalesReportPage() {
               <CardContent className="h-80">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={rows} margin={{ left: 4, right: 8 }}>
-                    <CartesianGrid vertical={false} strokeDasharray="3 3" className="stroke-border" />
+                    <CartesianGrid
+                      vertical={false}
+                      strokeDasharray="3 3"
+                      className="stroke-border"
+                    />
                     <XAxis dataKey="label" tickLine={false} axisLine={false} fontSize={12} />
-                    <YAxis tickFormatter={compact} tickLine={false} axisLine={false} width={44} fontSize={12} />
+                    <YAxis
+                      tickFormatter={compact}
+                      tickLine={false}
+                      axisLine={false}
+                      width={44}
+                      fontSize={12}
+                    />
                     <Tooltip
                       formatter={(v: number) => money(v, currency)}
                       contentStyle={{
@@ -157,10 +190,30 @@ function SalesReportPage() {
               pageSize={12}
               columns={[
                 { id: "month", header: "Month", primary: true, cell: (m) => m.label },
-                { id: "ticket", header: "Air tickets", align: "right", cell: (m) => money(m.ticket_sales, currency) },
-                { id: "visa", header: "Visa", align: "right", cell: (m) => money(m.visa_sales, currency) },
-                { id: "package", header: "Packages", align: "right", cell: (m) => money(m.package_sales, currency) },
-                { id: "sales", header: "Total", align: "right", cell: (m) => <b>{money(m.sales, currency)}</b> },
+                {
+                  id: "ticket",
+                  header: "Air tickets",
+                  align: "right",
+                  cell: (m) => money(m.ticket_sales, currency),
+                },
+                {
+                  id: "visa",
+                  header: "Visa",
+                  align: "right",
+                  cell: (m) => money(m.visa_sales, currency),
+                },
+                {
+                  id: "package",
+                  header: "Packages",
+                  align: "right",
+                  cell: (m) => money(m.package_sales, currency),
+                },
+                {
+                  id: "sales",
+                  header: "Total",
+                  align: "right",
+                  cell: (m) => <b>{money(m.sales, currency)}</b>,
+                },
                 ...(showProfit
                   ? [
                       {

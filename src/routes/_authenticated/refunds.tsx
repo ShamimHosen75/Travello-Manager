@@ -20,7 +20,11 @@ import {
 } from "@/lib/refunds";
 
 export const Route = createFileRoute("/_authenticated/refunds")({
-  head: () => pageHead("Refunds & changes", "Reissues, voids, cancellations and refunds across all services."),
+  head: () =>
+    pageHead(
+      "Refunds & changes",
+      "Reissues, voids, cancellations and refunds across all services.",
+    ),
   component: RefundsPage,
 });
 
@@ -42,7 +46,19 @@ function RefundsPage() {
 
   const exportCsv = () =>
     downloadCsv("refunds-and-changes.csv", [
-      ["Date", "Service", "Change", "Reference", "Client", "Charged to client", "Refundable", "Penalty", "Service charge", "Profit change", "Notes"],
+      [
+        "Date",
+        "Service",
+        "Change",
+        "Reference",
+        "Client",
+        "Charged to client",
+        "Refundable",
+        "Penalty",
+        "Service charge",
+        "Profit change",
+        "Notes",
+      ],
       ...rows.map((r) => [
         r.date,
         SERVICE_LABELS[r.service],
@@ -78,16 +94,27 @@ function RefundsPage() {
           <StatCard tone="orange" icon={Hourglass} label="Refunds waiting" value={s.pendingRefunds}>
             Requested from the airline, not yet refunded
           </StatCard>
-          <StatCard tone="purple" icon={HandCoins} label="Refundable to clients" value={money(s.refundable, currency)}>
+          <StatCard
+            tone="purple"
+            icon={HandCoins}
+            label="Refundable to clients"
+            value={money(s.refundable, currency)}
+          >
             Total across these changes
           </StatCard>
-          <StatCard tone="cyan" icon={Scale} label="Service charges earned" value={money(s.serviceCharge, currency)}>
+          <StatCard
+            tone="cyan"
+            icon={Scale}
+            label="Service charges earned"
+            value={money(s.serviceCharge, currency)}
+          >
             {money(s.penalty, currency)} in airline and embassy penalties
           </StatCard>
         </div>
         <DataTable<ChangeRow>
           rows={rows}
           isLoading={changes.isLoading}
+          error={changes.error}
           getRowId={(r) => `${r.service}-${r.id}`}
           searchText={(r) => `${r.reference} ${r.client} ${r.notes ?? ""}`}
           searchPlaceholder="Search by ticket, application or client"
@@ -101,13 +128,20 @@ function RefundsPage() {
             {
               id: "type",
               label: "Changes",
-              options: Object.entries(CHANGE_TYPE_LABELS).map(([value, label]) => ({ value, label })),
+              options: Object.entries(CHANGE_TYPE_LABELS).map(([value, label]) => ({
+                value,
+                label,
+              })),
               getValue: (r) => r.type,
             },
           ]}
           emptyText="No reissues, voids, cancellations or refunds yet. They appear here when recorded on a ticket, visa or package."
           columns={[
-            { id: "date", header: "Date", cell: (r) => <span className="whitespace-nowrap tabular-nums">{r.date}</span> },
+            {
+              id: "date",
+              header: "Date",
+              cell: (r) => <span className="whitespace-nowrap tabular-nums">{r.date}</span>,
+            },
             {
               id: "reference",
               header: "Reference",
@@ -122,18 +156,32 @@ function RefundsPage() {
             {
               id: "type",
               header: "Change",
-              cell: (r) => <StatusBadge status={TYPE_STATUS[r.type]} label={CHANGE_TYPE_LABELS[r.type]} />,
+              cell: (r) => (
+                <StatusBadge status={TYPE_STATUS[r.type]} label={CHANGE_TYPE_LABELS[r.type]} />
+              ),
             },
             { id: "client", header: "Client", cell: (r) => r.client },
-            { id: "charge", header: "Charged", align: "right", cell: (r) => money(r.customerCharge, currency) },
-            { id: "refundable", header: "Refundable", align: "right", cell: (r) => money(r.refundable, currency) },
+            {
+              id: "charge",
+              header: "Charged",
+              align: "right",
+              cell: (r) => money(r.customerCharge, currency),
+            },
+            {
+              id: "refundable",
+              header: "Refundable",
+              align: "right",
+              cell: (r) => money(r.refundable, currency),
+            },
             {
               id: "profit",
               header: "Profit change",
               align: "right",
               hideOnMobile: true,
               cell: (r) => (
-                <span className={r.profitDelta < 0 ? "text-destructive" : ""}>{money(r.profitDelta, currency)}</span>
+                <span className={r.profitDelta < 0 ? "text-destructive" : ""}>
+                  {money(r.profitDelta, currency)}
+                </span>
               ),
             },
           ]}

@@ -22,7 +22,13 @@ export const Route = createFileRoute("/_authenticated/settings/")({
   component: SettingsOverview,
 });
 
-type Tile = { key: string; name: string; connected: boolean; mode?: string | undefined; to: NavPath };
+type Tile = {
+  key: string;
+  name: string;
+  connected: boolean;
+  mode?: string | undefined;
+  to: NavPath;
+};
 
 const MARKETING_LINKS = navGroupItems("marketing");
 

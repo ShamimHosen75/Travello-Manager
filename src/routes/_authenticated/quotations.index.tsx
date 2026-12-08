@@ -49,40 +49,61 @@ function QuotationsPage() {
           title="Quotations"
           description="Price a trip, send it to the client, and turn it into a booking once they say yes."
           meta={<SampleDataBadge />}
-          actions={orgId && <NewQuotationDialog orgId={orgId} currency={currency} existing={rows} />}
+          actions={
+            orgId && <NewQuotationDialog orgId={orgId} currency={currency} existing={rows} />
+          }
         />
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard tone="blue" icon={Send} label="Waiting on clients" value={open.length}>
             Sent and still valid
           </StatCard>
-          <StatCard tone="cyan" icon={TrendingUp} label="Value waiting" value={money(pipeline, currency)}>
+          <StatCard
+            tone="cyan"
+            icon={TrendingUp}
+            label="Value waiting"
+            value={money(pipeline, currency)}
+          >
             Total of sent quotations
           </StatCard>
           <StatCard tone="purple" icon={CheckCircle2} label="Accepted" value={accepted.length}>
             Ready to book
           </StatCard>
-          <StatCard tone="orange" icon={ClipboardList} label="Win rate" value={winRate === null ? "—" : `${winRate}%`}>
+          <StatCard
+            tone="orange"
+            icon={ClipboardList}
+            label="Win rate"
+            value={winRate === null ? "—" : `${winRate}%`}
+          >
             Of quotations with an answer
           </StatCard>
         </div>
         <DataTable<Quotation>
           rows={rows}
           isLoading={quotations.isLoading}
+          error={quotations.error}
           getRowId={(q) => q.id}
-          onRowClick={(q) => navigate({ to: "/quotations/$quotationId", params: { quotationId: q.id } })}
+          onRowClick={(q) =>
+            navigate({ to: "/quotations/$quotationId", params: { quotationId: q.id } })
+          }
           searchText={(q) => `${q.quote_no} ${q.client_name} ${q.title} ${q.destination}`}
           searchPlaceholder="Search quotations"
           filters={[
             {
               id: "status",
               label: "Statuses",
-              options: Object.entries(QUOTE_STATUS_LABELS).map(([value, label]) => ({ value, label })),
+              options: Object.entries(QUOTE_STATUS_LABELS).map(([value, label]) => ({
+                value,
+                label,
+              })),
               getValue: status,
             },
             {
               id: "service",
               label: "Services",
-              options: Object.entries(QUOTE_SERVICE_LABELS).map(([value, label]) => ({ value, label })),
+              options: Object.entries(QUOTE_SERVICE_LABELS).map(([value, label]) => ({
+                value,
+                label,
+              })),
               getValue: (q) => q.service,
             },
           ]}
@@ -104,11 +125,31 @@ function QuotationsPage() {
               ),
             },
             { id: "client", header: "Client", cell: (q) => q.client_name },
-            { id: "title", header: "Trip", hideOnMobile: true, cell: (q) => <span className="line-clamp-1">{q.title}</span> },
+            {
+              id: "title",
+              header: "Trip",
+              hideOnMobile: true,
+              cell: (q) => <span className="line-clamp-1">{q.title}</span>,
+            },
             { id: "service", header: "Service", cell: (q) => QUOTE_SERVICE_LABELS[q.service] },
-            { id: "valid", header: "Valid until", cell: (q) => <span className="tabular-nums">{q.valid_until}</span> },
-            { id: "status", header: "Status", cell: (q) => <StatusBadge status={status(q)} label={QUOTE_STATUS_LABELS[status(q)]} /> },
-            { id: "total", header: "Total", align: "right", cell: (q) => money(quoteTotal(q).total, currency) },
+            {
+              id: "valid",
+              header: "Valid until",
+              cell: (q) => <span className="tabular-nums">{q.valid_until}</span>,
+            },
+            {
+              id: "status",
+              header: "Status",
+              cell: (q) => (
+                <StatusBadge status={status(q)} label={QUOTE_STATUS_LABELS[status(q)]} />
+              ),
+            },
+            {
+              id: "total",
+              header: "Total",
+              align: "right",
+              cell: (q) => money(quoteTotal(q).total, currency),
+            },
           ]}
         />
       </div>

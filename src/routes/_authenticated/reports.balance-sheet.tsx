@@ -55,17 +55,21 @@ function BalanceSheetPage() {
             {lines.isLoading ? (
               <Skeleton className="h-96 w-full" />
             ) : lines.error ? (
-              <p className="text-sm text-destructive">Could not load the ledger: {lines.error.message}</p>
+              <p className="text-sm text-destructive">
+                Could not load the ledger: {lines.error.message}
+              </p>
             ) : (
               <>
                 {bs.difference === 0 ? (
                   <p className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <CheckCircle2 className="size-4 text-chart-5" /> Assets equal liabilities plus equity.
+                    <CheckCircle2 className="size-4 text-chart-5" /> Assets equal liabilities plus
+                    equity.
                   </p>
                 ) : (
                   <p className="flex items-center gap-2 text-sm text-destructive">
-                    <TriangleAlert className="size-4" /> Out of balance by {money(bs.difference, currency)}.
-                    Check the trial balance on the General Ledger page.
+                    <TriangleAlert className="size-4" /> Out of balance by{" "}
+                    {money(bs.difference, currency)}. Check the trial balance on the General Ledger
+                    page.
                   </p>
                 )}
                 <div className="grid gap-6 xl:grid-cols-2">
@@ -73,7 +77,12 @@ function BalanceSheetPage() {
                     currency={currency}
                     blocks={[
                       { kind: "section", section: bs.assets },
-                      { kind: "total", label: "Total assets", amount: bs.assets.total, strong: true },
+                      {
+                        kind: "total",
+                        label: "Total assets",
+                        amount: bs.assets.total,
+                        strong: true,
+                      },
                     ]}
                   />
                   <StatementTable
@@ -81,7 +90,11 @@ function BalanceSheetPage() {
                     blocks={[
                       { kind: "section", section: bs.liabilities },
                       { kind: "section", section: bs.equity },
-                      { kind: "total", label: "Profit to date (not yet closed)", amount: bs.currentEarnings },
+                      {
+                        kind: "total",
+                        label: "Profit to date (not yet closed)",
+                        amount: bs.currentEarnings,
+                      },
                       {
                         kind: "total",
                         label: "Total liabilities and equity",

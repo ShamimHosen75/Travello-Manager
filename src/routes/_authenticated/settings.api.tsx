@@ -68,7 +68,6 @@ function ApiWebhooksPage() {
       description="Let other systems read from and react to this workspace."
     >
       <div className="space-y-6">
-
         {!canManage ? (
           <Card>
             <CardContent className="py-10 text-center text-sm text-muted-foreground">

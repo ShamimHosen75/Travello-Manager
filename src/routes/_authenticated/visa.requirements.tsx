@@ -31,7 +31,8 @@ import {
 } from "@/lib/visa-requirements";
 
 export const Route = createFileRoute("/_authenticated/visa/requirements")({
-  head: () => pageHead("Visa requirements", "Document checklists, fees and processing times by country."),
+  head: () =>
+    pageHead("Visa requirements", "Document checklists, fees and processing times by country."),
   component: VisaRequirementsPage,
 });
 
@@ -53,7 +54,9 @@ function VisaRequirementsPage() {
   const canEdit = can(membership, "visa.update");
   const list = useQuery(visaRequirementsQuery(orgId));
   const [query, setQuery] = useState("");
-  const [editing, setEditing] = useState<VisaRequirement | Omit<VisaRequirement, "id"> | null>(null);
+  const [editing, setEditing] = useState<VisaRequirement | Omit<VisaRequirement, "id"> | null>(
+    null,
+  );
 
   const rows = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -80,7 +83,12 @@ function VisaRequirementsPage() {
         />
         <div className="relative sm:w-72">
           <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search countries" className="pl-8" />
+          <Input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search countries"
+            className="pl-8"
+          />
         </div>
         {list.isLoading ? (
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -99,7 +107,13 @@ function VisaRequirementsPage() {
                       <CardDescription>{r.visa_type}</CardDescription>
                     </div>
                     {canEdit && (
-                      <Button variant="ghost" size="icon" className="size-8" aria-label={`Edit ${r.country}`} onClick={() => setEditing(r)}>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="size-8"
+                        aria-label={`Edit ${r.country}`}
+                        onClick={() => setEditing(r)}
+                      >
                         <Pencil />
                       </Button>
                     )}
@@ -109,11 +123,15 @@ function VisaRequirementsPage() {
                   <div className="grid grid-cols-2 gap-2 rounded-lg bg-muted/50 p-2.5 text-xs">
                     <span>
                       <span className="block text-muted-foreground">Embassy fee</span>
-                      <span className="font-medium tabular-nums">{money(r.embassy_fee, currency)}</span>
+                      <span className="font-medium tabular-nums">
+                        {money(r.embassy_fee, currency)}
+                      </span>
                     </span>
                     <span>
                       <span className="block text-muted-foreground">Service fee</span>
-                      <span className="font-medium tabular-nums">{money(r.service_fee, currency)}</span>
+                      <span className="font-medium tabular-nums">
+                        {money(r.service_fee, currency)}
+                      </span>
                     </span>
                     <span className="flex items-center gap-1">
                       <Clock className="size-3.5 text-muted-foreground" />
@@ -159,8 +177,16 @@ function RequirementDialog({
   const save = useMutation({
     mutationFn: () => {
       const { docsText, ...rest } = form;
-      const record = { ...rest, documents: docsText.split("\n").map((d) => d.trim()).filter(Boolean) };
-      return "id" in value ? updateVisaRequirement(orgId, value.id, record) : createVisaRequirement(orgId, record);
+      const record = {
+        ...rest,
+        documents: docsText
+          .split("\n")
+          .map((d) => d.trim())
+          .filter(Boolean),
+      };
+      return "id" in value
+        ? updateVisaRequirement(orgId, value.id, record)
+        : createVisaRequirement(orgId, record);
     },
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ["visa-requirements"] });
@@ -172,7 +198,11 @@ function RequirementDialog({
   const text = (key: "country" | "visa_type" | "processing_days" | "validity", label: string) => (
     <div className="space-y-1.5">
       <Label htmlFor={key}>{label}</Label>
-      <Input id={key} value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })} />
+      <Input
+        id={key}
+        value={form[key]}
+        onChange={(e) => setForm({ ...form, [key]: e.target.value })}
+      />
     </div>
   );
 
@@ -181,7 +211,9 @@ function RequirementDialog({
       <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{isNew ? "Add a country" : `Edit ${value.country}`}</DialogTitle>
-          <DialogDescription>Fees are what you charge the client, in your base currency.</DialogDescription>
+          <DialogDescription>
+            Fees are what you charge the client, in your base currency.
+          </DialogDescription>
         </DialogHeader>
         <form
           id="visa-req"
@@ -201,19 +233,41 @@ function RequirementDialog({
           {text("validity", "Validity")}
           <div className="space-y-1.5">
             <Label htmlFor="embassy_fee">Embassy fee</Label>
-            <Input id="embassy_fee" type="number" min={0} value={form.embassy_fee} onChange={(e) => setForm({ ...form, embassy_fee: Number(e.target.value) || 0 })} />
+            <Input
+              id="embassy_fee"
+              type="number"
+              min={0}
+              value={form.embassy_fee}
+              onChange={(e) => setForm({ ...form, embassy_fee: Number(e.target.value) || 0 })}
+            />
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="service_fee">Service fee</Label>
-            <Input id="service_fee" type="number" min={0} value={form.service_fee} onChange={(e) => setForm({ ...form, service_fee: Number(e.target.value) || 0 })} />
+            <Input
+              id="service_fee"
+              type="number"
+              min={0}
+              value={form.service_fee}
+              onChange={(e) => setForm({ ...form, service_fee: Number(e.target.value) || 0 })}
+            />
           </div>
           <div className="space-y-1.5 sm:col-span-2">
             <Label htmlFor="docs">Documents, one per line</Label>
-            <Textarea id="docs" rows={6} value={form.docsText} onChange={(e) => setForm({ ...form, docsText: e.target.value })} />
+            <Textarea
+              id="docs"
+              rows={6}
+              value={form.docsText}
+              onChange={(e) => setForm({ ...form, docsText: e.target.value })}
+            />
           </div>
           <div className="space-y-1.5 sm:col-span-2">
             <Label htmlFor="notes">Notes</Label>
-            <Textarea id="notes" rows={2} value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} />
+            <Textarea
+              id="notes"
+              rows={2}
+              value={form.notes}
+              onChange={(e) => setForm({ ...form, notes: e.target.value })}
+            />
           </div>
         </form>
         <DialogFooter>

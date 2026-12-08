@@ -84,7 +84,9 @@ function NotificationsPage() {
                 <Label>Send alerts by</Label>
                 <RadioGroup
                   value={form.channel}
-                  onValueChange={(v) => setForm({ ...form, channel: v as NotificationSettings["channel"] })}
+                  onValueChange={(v) =>
+                    setForm({ ...form, channel: v as NotificationSettings["channel"] })
+                  }
                   className="flex gap-6"
                   disabled={!canManage}
                 >
@@ -106,7 +108,9 @@ function NotificationsPage() {
                     onChange={(e) => setForm({ ...form, teamNumber: e.target.value })}
                     disabled={!canManage}
                   />
-                  <p className="text-xs text-muted-foreground">With country code, e.g. +8801712345678.</p>
+                  <p className="text-xs text-muted-foreground">
+                    With country code, e.g. +8801712345678.
+                  </p>
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="team-email">Team email</Label>

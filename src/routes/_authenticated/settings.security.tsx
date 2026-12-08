@@ -60,17 +60,16 @@ function SecurityPage() {
   });
 
   return (
-    <SettingsLayout
-      title="Login security"
-      description={`Signed in as ${user.data?.email ?? "…"}.`}
-    >
+    <SettingsLayout title="Login security" description={`Signed in as ${user.data?.email ?? "…"}.`}>
       <Card>
         <CardHeader>
           <div className="flex flex-wrap items-center gap-2">
             <CardTitle className="text-base">Two-step login</CardTitle>
             <SampleDataBadge />
           </div>
-          <CardDescription>A 6-digit code from an app on your phone, after your password.</CardDescription>
+          <CardDescription>
+            A 6-digit code from an app on your phone, after your password.
+          </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3 text-sm">
           <p className="flex items-center gap-2">
@@ -101,7 +100,13 @@ function SecurityPage() {
               password.mutate();
             }}
           >
-            <PasswordField id="current" label="Current password" value={current} onChange={setCurrent} autoComplete="current-password" />
+            <PasswordField
+              id="current"
+              label="Current password"
+              value={current}
+              onChange={setCurrent}
+              autoComplete="current-password"
+            />
             <PasswordField
               id="new"
               label="New password"
@@ -110,7 +115,13 @@ function SecurityPage() {
               autoComplete="new-password"
               hint={`At least ${MIN_PASSWORD_LENGTH} characters. A short sentence works well.`}
             />
-            <PasswordField id="repeat" label="Repeat the new password" value={repeat} onChange={setRepeat} autoComplete="new-password" />
+            <PasswordField
+              id="repeat"
+              label="Repeat the new password"
+              value={repeat}
+              onChange={setRepeat}
+              autoComplete="new-password"
+            />
             <Button type="submit" disabled={password.isPending || !current || !next}>
               Change password
             </Button>
@@ -121,13 +132,23 @@ function SecurityPage() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Signed-in devices</CardTitle>
-          <CardDescription>Lost a phone, or signed in on a shared computer? Sign those devices out.</CardDescription>
+          <CardDescription>
+            Lost a phone, or signed in on a shared computer? Sign those devices out.
+          </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-wrap gap-2">
-          <Button variant="outline" disabled={signOut.isPending} onClick={() => signOut.mutate("others")}>
+          <Button
+            variant="outline"
+            disabled={signOut.isPending}
+            onClick={() => signOut.mutate("others")}
+          >
             Sign out of other devices
           </Button>
-          <Button variant="destructive" disabled={signOut.isPending} onClick={() => signOut.mutate("global")}>
+          <Button
+            variant="destructive"
+            disabled={signOut.isPending}
+            onClick={() => signOut.mutate("global")}
+          >
             Sign out of all devices
           </Button>
         </CardContent>
@@ -145,9 +166,15 @@ function SecurityPage() {
           <DataTable
             rows={history.data ?? []}
             isLoading={history.isLoading}
+            error={history.error}
             getRowId={(r) => r.id}
             columns={[
-              { id: "at", header: "When", primary: true, cell: (r) => new Date(r.at).toLocaleString() },
+              {
+                id: "at",
+                header: "When",
+                primary: true,
+                cell: (r) => new Date(r.at).toLocaleString(),
+              },
               {
                 id: "event",
                 header: "What happened",
@@ -186,7 +213,13 @@ function PasswordField({
   return (
     <div className="space-y-1.5">
       <Label htmlFor={id}>{label}</Label>
-      <Input id={id} type="password" value={value} onChange={(e) => onChange(e.target.value)} autoComplete={autoComplete} />
+      <Input
+        id={id}
+        type="password"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        autoComplete={autoComplete}
+      />
       {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
     </div>
   );

@@ -9,7 +9,11 @@ import { pageHead } from "@/lib/page-head";
 import { receivablesQuery } from "@/lib/reports";
 
 export const Route = createFileRoute("/_authenticated/reports/receivables")({
-  head: () => pageHead("Receivables ageing", "What clients owe on posted invoices, by how long it is past due."),
+  head: () =>
+    pageHead(
+      "Receivables ageing",
+      "What clients owe on posted invoices, by how long it is past due.",
+    ),
   component: AgeingPage,
 });
 
@@ -22,7 +26,10 @@ function AgeingPage() {
   return (
     <AppShell title="Receivables ageing">
       <div className="space-y-6">
-        <PageHeader title="Receivables ageing" description="What clients owe on posted invoices, by how long it is past due." />
+        <PageHeader
+          title="Receivables ageing"
+          description="What clients owe on posted invoices, by how long it is past due."
+        />
         {!allowed ? (
           <NoAccess />
         ) : (

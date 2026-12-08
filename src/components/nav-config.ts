@@ -149,7 +149,12 @@ export const NAV: NavEntry[] = [
         to: "/reports/balance-sheet",
         permission: "report.view_profit",
       },
-      { label: "Sales by service", icon: PieChart, to: "/reports/sales", permission: "report.view" },
+      {
+        label: "Sales by service",
+        icon: PieChart,
+        to: "/reports/sales",
+        permission: "report.view",
+      },
       {
         label: "Receivables ageing",
         icon: HandCoins,

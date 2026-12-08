@@ -21,7 +21,8 @@ import {
 import { localDateISO } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/reports/")({
-  head: () => pageHead("Reports", "Profit, balance sheet, sales and ageing reports for your agency."),
+  head: () =>
+    pageHead("Reports", "Profit, balance sheet, sales and ageing reports for your agency."),
   component: ReportsOverview,
 });
 
@@ -50,13 +51,28 @@ function ReportsOverview() {
     () => (lines.data ? buildProfitAndLoss(lines.data, month.from, month.to) : null),
     [lines.data, month.from, month.to],
   );
-  const recv = useMemo(() => (receivables.data ? buildAgeing(receivables.data, today) : null), [receivables.data, today]);
-  const pay = useMemo(() => (payables.data ? buildAgeing(payables.data, today) : null), [payables.data, today]);
+  const recv = useMemo(
+    () => (receivables.data ? buildAgeing(receivables.data, today) : null),
+    [receivables.data, today],
+  );
+  const pay = useMemo(
+    () => (payables.data ? buildAgeing(payables.data, today) : null),
+    [payables.data, today],
+  );
 
   const figure: Record<string, { value: string; note: string } | null | undefined> = {
-    "/reports/profit-loss": pnl && { value: money(pnl.netProfit, currency), note: "Net profit this month" },
-    "/reports/receivables": recv && { value: money(recv.grandTotal, currency), note: `${money(recv.overdue, currency)} overdue` },
-    "/reports/payables": pay && { value: money(pay.grandTotal, currency), note: `${money(pay.overdue, currency)} overdue` },
+    "/reports/profit-loss": pnl && {
+      value: money(pnl.netProfit, currency),
+      note: "Net profit this month",
+    },
+    "/reports/receivables": recv && {
+      value: money(recv.grandTotal, currency),
+      note: `${money(recv.overdue, currency)} overdue`,
+    },
+    "/reports/payables": pay && {
+      value: money(pay.grandTotal, currency),
+      note: `${money(pay.overdue, currency)} overdue`,
+    },
   };
   const reports = navGroupItems("reports").filter((r) => r.to !== "/reports");
 
@@ -98,7 +114,9 @@ function ReportsOverview() {
                       <p className="text-xs text-muted-foreground">{f.note}</p>
                     </div>
                   ) : locked ? (
-                    <p className="mt-4 text-xs text-muted-foreground">Needs the profit permission.</p>
+                    <p className="mt-4 text-xs text-muted-foreground">
+                      Needs the profit permission.
+                    </p>
                   ) : null}
                 </Link>
               );

@@ -172,20 +172,40 @@ export function NewQuotationDialog({
           </div>
           <div className="space-y-1.5 sm:col-span-2">
             <Label htmlFor="q-title">Title</Label>
-            <Input id="q-title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Kuala Lumpur 4 nights, couple" />
+            <Input
+              id="q-title"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="e.g. Kuala Lumpur 4 nights, couple"
+            />
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="q-dest">Destination</Label>
-            <Input id="q-dest" value={destination} onChange={(e) => setDestination(e.target.value)} />
+            <Input
+              id="q-dest"
+              value={destination}
+              onChange={(e) => setDestination(e.target.value)}
+            />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
               <Label htmlFor="q-date">Travel date</Label>
-              <Input id="q-date" type="date" value={travelDate} onChange={(e) => setTravelDate(e.target.value)} />
+              <Input
+                id="q-date"
+                type="date"
+                value={travelDate}
+                onChange={(e) => setTravelDate(e.target.value)}
+              />
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="q-pax">Travellers</Label>
-              <Input id="q-pax" type="number" min={1} value={pax} onChange={(e) => setPax(e.target.value)} />
+              <Input
+                id="q-pax"
+                type="number"
+                min={1}
+                value={pax}
+                onChange={(e) => setPax(e.target.value)}
+              />
             </div>
           </div>
 
@@ -226,7 +246,12 @@ export function NewQuotationDialog({
                 </Button>
               </div>
             ))}
-            <Button type="button" variant="outline" size="sm" onClick={() => setItems((l) => [...l, { ...emptyItem }])}>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setItems((l) => [...l, { ...emptyItem }])}
+            >
               <Plus />
               Add line
             </Button>
@@ -234,18 +259,37 @@ export function NewQuotationDialog({
 
           <div className="space-y-1.5">
             <Label htmlFor="q-discount">Discount</Label>
-            <Input id="q-discount" type="number" min={0} value={discount} onChange={(e) => setDiscount(e.target.value)} />
+            <Input
+              id="q-discount"
+              type="number"
+              min={0}
+              value={discount}
+              onChange={(e) => setDiscount(e.target.value)}
+            />
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="q-valid">Valid until</Label>
-            <Input id="q-valid" type="date" value={validUntil} onChange={(e) => setValidUntil(e.target.value)} />
+            <Input
+              id="q-valid"
+              type="date"
+              value={validUntil}
+              onChange={(e) => setValidUntil(e.target.value)}
+            />
           </div>
           <div className="space-y-1.5 sm:col-span-2">
             <Label htmlFor="q-notes">Notes for the client</Label>
-            <Textarea id="q-notes" rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} />
+            <Textarea
+              id="q-notes"
+              rows={2}
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+            />
           </div>
           <p className="text-right text-sm sm:col-span-2">
-            Total <span className="text-base font-semibold tabular-nums">{money(totals.total, currency)}</span>
+            Total{" "}
+            <span className="text-base font-semibold tabular-nums">
+              {money(totals.total, currency)}
+            </span>
           </p>
         </form>
         <DialogFooter>

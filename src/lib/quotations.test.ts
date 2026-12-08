@@ -12,13 +12,21 @@ describe("quotations", () => {
   });
 
   it("treats a sent quotation past its date as expired", () => {
-    expect(effectiveStatus({ status: "sent", valid_until: "2026-12-01" }, "2026-12-08")).toBe("expired");
-    expect(effectiveStatus({ status: "accepted", valid_until: "2026-12-01" }, "2026-12-08")).toBe("accepted");
-    expect(effectiveStatus({ status: "sent", valid_until: "2026-12-08" }, "2026-12-08")).toBe("sent");
+    expect(effectiveStatus({ status: "sent", valid_until: "2026-12-01" }, "2026-12-08")).toBe(
+      "expired",
+    );
+    expect(effectiveStatus({ status: "accepted", valid_until: "2026-12-01" }, "2026-12-08")).toBe(
+      "accepted",
+    );
+    expect(effectiveStatus({ status: "sent", valid_until: "2026-12-08" }, "2026-12-08")).toBe(
+      "sent",
+    );
   });
 
   it("numbers quotations per year", () => {
     expect(nextQuoteNo([], 2026)).toBe("QT-2026-0001");
-    expect(nextQuoteNo([{ quote_no: "QT-2026-0009" }, { quote_no: "QT-2025-0040" }], 2026)).toBe("QT-2026-0010");
+    expect(nextQuoteNo([{ quote_no: "QT-2026-0009" }, { quote_no: "QT-2025-0040" }], 2026)).toBe(
+      "QT-2026-0010",
+    );
   });
 });

@@ -13,11 +13,27 @@ export type NotificationEvent =
 export const NOTIFICATION_EVENTS: { id: NotificationEvent; label: string; hint: string }[] = [
   { id: "booking_created", label: "New booking", hint: "A booking or package is created." },
   { id: "payment_received", label: "Client payment received", hint: "A payment is recorded." },
-  { id: "ticket_deadline", label: "Ticket time limit near", hint: "A held booking expires within 24 hours." },
-  { id: "visa_status_changed", label: "Visa approved or refused", hint: "An embassy decision is recorded." },
+  {
+    id: "ticket_deadline",
+    label: "Ticket time limit near",
+    hint: "A held booking expires within 24 hours.",
+  },
+  {
+    id: "visa_status_changed",
+    label: "Visa approved or refused",
+    hint: "An embassy decision is recorded.",
+  },
   { id: "lead_received", label: "New lead", hint: "A Meta lead form or WhatsApp enquiry arrives." },
-  { id: "passport_expiring", label: "Passport expiring", hint: "Less than six months before travel." },
-  { id: "invoice_overdue", label: "Invoice overdue", hint: "Once a day for invoices past their due date." },
+  {
+    id: "passport_expiring",
+    label: "Passport expiring",
+    hint: "Less than six months before travel.",
+  },
+  {
+    id: "invoice_overdue",
+    label: "Invoice overdue",
+    hint: "Once a day for invoices past their due date.",
+  },
 ];
 
 export type NotificationSettings = {
@@ -27,7 +43,10 @@ export type NotificationSettings = {
   events: Record<NotificationEvent, boolean>;
 };
 
-const store = createSampleRecord<NotificationSettings>("notifications", () => DEFAULT_NOTIFICATIONS);
+const store = createSampleRecord<NotificationSettings>(
+  "notifications",
+  () => DEFAULT_NOTIFICATIONS,
+);
 
 export function notificationSettingsQuery(orgId: string | undefined) {
   return {

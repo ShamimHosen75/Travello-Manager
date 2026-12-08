@@ -9,7 +9,11 @@ import { pageHead } from "@/lib/page-head";
 import { payablesQuery } from "@/lib/reports";
 
 export const Route = createFileRoute("/_authenticated/reports/payables")({
-  head: () => pageHead("Payables ageing", "What you owe suppliers on posted bills, by how long it is past due."),
+  head: () =>
+    pageHead(
+      "Payables ageing",
+      "What you owe suppliers on posted bills, by how long it is past due.",
+    ),
   component: AgeingPage,
 });
 
@@ -22,7 +26,10 @@ function AgeingPage() {
   return (
     <AppShell title="Payables ageing">
       <div className="space-y-6">
-        <PageHeader title="Payables ageing" description="What you owe suppliers on posted bills, by how long it is past due." />
+        <PageHeader
+          title="Payables ageing"
+          description="What you owe suppliers on posted bills, by how long it is past due."
+        />
         {!allowed ? (
           <NoAccess />
         ) : (

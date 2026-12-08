@@ -54,6 +54,7 @@ export function DataTable<T>({
   filters = [],
   pageSize = 20,
   isLoading,
+  error,
   emptyText = "Nothing to show yet.",
   toolbar,
   onRowClick,
@@ -65,7 +66,9 @@ export function DataTable<T>({
   searchPlaceholder?: string;
   filters?: DataFilter<T>[];
   pageSize?: number;
-  isLoading?: boolean;
+  isLoading?: boolean | undefined;
+  /** A failed load, shown instead of an empty list. */
+  error?: Error | null | undefined;
   emptyText?: string;
   toolbar?: ReactNode;
   onRowClick?: (row: T) => void;
@@ -140,6 +143,10 @@ export function DataTable<T>({
           {[0, 1, 2, 3].map((i) => (
             <Skeleton key={i} className="h-12 w-full" />
           ))}
+        </div>
+      ) : error ? (
+        <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-6 text-center text-sm text-destructive">
+          Could not load this list: {error.message}
         </div>
       ) : filtered.length === 0 ? (
         <div className="rounded-lg border border-dashed p-8 text-center text-sm text-muted-foreground">

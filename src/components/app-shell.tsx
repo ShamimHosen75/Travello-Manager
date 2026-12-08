@@ -215,8 +215,7 @@ function AppSidebar() {
                   group={entry}
                   activePath={activePath}
                   open={
-                    openGroups.includes(entry.id) ||
-                    entry.items.some((i) => i.to === activePath)
+                    openGroups.includes(entry.id) || entry.items.some((i) => i.to === activePath)
                   }
                   onOpenChange={(open) => setGroupOpen(entry.id, open)}
                 />

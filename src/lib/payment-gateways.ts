@@ -28,7 +28,11 @@ export const GATEWAYS: {
     merchantLabel: "Merchant ID",
     secrets: [
       { id: "public_key", label: "Nagad public key", hint: "From the Nagad merchant panel." },
-      { id: "private_key", label: "Merchant private key", hint: "Never share this outside Travello." },
+      {
+        id: "private_key",
+        label: "Merchant private key",
+        hint: "Never share this outside Travello.",
+      },
     ],
   },
   {
@@ -36,7 +40,9 @@ export const GATEWAYS: {
     name: "SSLCommerz",
     description: "Cards, internet banking and every wallet through one checkout page.",
     merchantLabel: "Store ID",
-    secrets: [{ id: "store_password", label: "Store password", hint: "SSLCommerz merchant panel › API." }],
+    secrets: [
+      { id: "store_password", label: "Store password", hint: "SSLCommerz merchant panel › API." },
+    ],
   },
 ];
 

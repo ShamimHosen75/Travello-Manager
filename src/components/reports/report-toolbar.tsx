@@ -32,7 +32,9 @@ export function PeriodToolbar({
     <div className="flex flex-col gap-3 rounded-xl border bg-card p-3 shadow-sm sm:flex-row sm:flex-wrap sm:items-end">
       <div className="space-y-1">
         <Label className="text-xs text-muted-foreground">Period</Label>
-        <Select onValueChange={(v) => onChange(presetPeriod(v as (typeof PRESETS)[number]["value"]))}>
+        <Select
+          onValueChange={(v) => onChange(presetPeriod(v as (typeof PRESETS)[number]["value"]))}
+        >
           <SelectTrigger className="sm:w-40">
             <SelectValue placeholder="Choose…" />
           </SelectTrigger>

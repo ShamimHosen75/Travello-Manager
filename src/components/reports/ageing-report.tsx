@@ -37,47 +37,75 @@ export function AgeingReport({
   const columns: DataColumn<AgeingRow>[] = [
     { id: "party", header: partyLabel, primary: true, cell: (r) => r.party_name },
     { id: "docs", header: "Open", align: "right", hideOnMobile: true, cell: (r) => r.documents },
-    ...AGEING_BUCKETS.map(
-      (b): DataColumn<AgeingRow> => ({
-        id: b,
-        header: AGEING_LABELS[b],
-        align: "right",
-        cell: (r) =>
-          r[b] ? (
-            <span className={b === "d90_plus" ? "font-medium text-destructive" : ""}>
-              {money(r[b], currency)}
-            </span>
-          ) : (
-            <span className="text-muted-foreground">—</span>
-          ),
-      }),
-    ),
-    { id: "total", header: "Total", align: "right", cell: (r) => <b>{money(r.total, currency)}</b> },
+    ...AGEING_BUCKETS.map((b): DataColumn<AgeingRow> => ({
+      id: b,
+      header: AGEING_LABELS[b],
+      align: "right",
+      cell: (r) =>
+        r[b] ? (
+          <span className={b === "d90_plus" ? "font-medium text-destructive" : ""}>
+            {money(r[b], currency)}
+          </span>
+        ) : (
+          <span className="text-muted-foreground">—</span>
+        ),
+    })),
+    {
+      id: "total",
+      header: "Total",
+      align: "right",
+      cell: (r) => <b>{money(r.total, currency)}</b>,
+    },
   ];
 
   const exportCsv = () =>
     downloadCsv(`${filename}-${asOf}.csv`, [
       [partyLabel, "Open documents", ...AGEING_BUCKETS.map((b) => AGEING_LABELS[b]), "Total"],
-      ...ageing.rows.map((r) => [r.party_name, r.documents, ...AGEING_BUCKETS.map((b) => r[b]), r.total]),
+      ...ageing.rows.map((r) => [
+        r.party_name,
+        r.documents,
+        ...AGEING_BUCKETS.map((b) => r[b]),
+        r.total,
+      ]),
       ["Total", "", ...AGEING_BUCKETS.map((b) => ageing.totals[b]), ageing.grandTotal],
     ]);
 
-  if (error) return <p className="text-sm text-destructive">Could not load the report: {error.message}</p>;
+  if (error)
+    return <p className="text-sm text-destructive">Could not load the report: {error.message}</p>;
 
   return (
     <div className="space-y-6">
-      <AsOfToolbar asOf={asOf} onChange={setAsOf} onExport={ageing.rows.length ? exportCsv : undefined} />
+      <AsOfToolbar
+        asOf={asOf}
+        onChange={setAsOf}
+        onExport={ageing.rows.length ? exportCsv : undefined}
+      />
       {isLoading ? (
         <Skeleton className="h-28 w-full" />
       ) : (
         <div className="grid gap-4 sm:grid-cols-3">
-          <StatCard tone="blue" icon={HandCoins} label="Outstanding" value={money(ageing.grandTotal, currency)}>
+          <StatCard
+            tone="blue"
+            icon={HandCoins}
+            label="Outstanding"
+            value={money(ageing.grandTotal, currency)}
+          >
             Open posted documents
           </StatCard>
-          <StatCard tone="orange" icon={AlarmClock} label="Overdue" value={money(ageing.overdue, currency)}>
+          <StatCard
+            tone="orange"
+            icon={AlarmClock}
+            label="Overdue"
+            value={money(ageing.overdue, currency)}
+          >
             {money(ageing.totals.d90_plus, currency)} over 90 days
           </StatCard>
-          <StatCard tone="purple" icon={Users} label={`${partyLabel}s owing`} value={ageing.rows.length}>
+          <StatCard
+            tone="purple"
+            icon={Users}
+            label={`${partyLabel}s owing`}
+            value={ageing.rows.length}
+          >
             With at least one open document
           </StatCard>
         </div>
@@ -104,14 +132,28 @@ const BAR_COLOURS: Record<(typeof AGEING_BUCKETS)[number], string> = {
   d90_plus: "bg-destructive",
 };
 
-function AgeingBar({ totals, total }: { totals: Record<(typeof AGEING_BUCKETS)[number], number>; total: number }) {
+function AgeingBar({
+  totals,
+  total,
+}: {
+  totals: Record<(typeof AGEING_BUCKETS)[number], number>;
+  total: number;
+}) {
   if (!total) return null;
   return (
     <div className="space-y-2">
-      <div className="flex h-3 overflow-hidden rounded-full bg-muted" role="img" aria-label="Share of the balance in each age band">
+      <div
+        className="flex h-3 overflow-hidden rounded-full bg-muted"
+        role="img"
+        aria-label="Share of the balance in each age band"
+      >
         {AGEING_BUCKETS.map((b) =>
           totals[b] > 0 ? (
-            <div key={b} className={BAR_COLOURS[b]} style={{ width: `${(totals[b] / total) * 100}%` }} />
+            <div
+              key={b}
+              className={BAR_COLOURS[b]}
+              style={{ width: `${(totals[b] / total) * 100}%` }}
+            />
           ) : null,
         )}
       </div>

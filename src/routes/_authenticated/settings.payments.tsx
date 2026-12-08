@@ -26,7 +26,8 @@ import {
 } from "@/lib/payment-gateways";
 
 export const Route = createFileRoute("/_authenticated/settings/payments")({
-  head: () => pageHead("Payment gateways", "bKash, Nagad and SSLCommerz for invoice payment links."),
+  head: () =>
+    pageHead("Payment gateways", "bKash, Nagad and SSLCommerz for invoice payment links."),
   component: PaymentGatewaysPage,
 });
 
@@ -104,7 +105,12 @@ function PaymentGatewaysPage() {
                           />
                         </div>
                         {g.secrets.map((s) => (
-                          <SecretField key={s.id} id={`${g.id}-${s.id}`} label={s.label} hint={s.hint} />
+                          <SecretField
+                            key={s.id}
+                            id={`${g.id}-${s.id}`}
+                            label={s.label}
+                            hint={s.hint}
+                          />
                         ))}
                       </div>
                       <label className="flex items-center gap-3 text-sm">
@@ -119,8 +125,8 @@ function PaymentGatewaysPage() {
                         Save
                       </Button>
                       <p className="text-xs text-muted-foreground">
-                        Keys can&apos;t be saved yet: they will be kept encrypted on the server, never
-                        in the browser.
+                        Keys can&apos;t be saved yet: they will be kept encrypted on the server,
+                        never in the browser.
                       </p>
                     </form>
                   </CardContent>

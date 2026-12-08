@@ -15,9 +15,8 @@ describe("urgencyOf", () => {
 describe("sortDeadlines", () => {
   it("puts the earliest date first", () => {
     const item = (id: string, date: string) => ({ id, date }) as DeadlineItem;
-    expect(sortDeadlines([item("b", "2026-12-10"), item("a", "2026-12-08T09:00")]).map((i) => i.id)).toEqual([
-      "a",
-      "b",
-    ]);
+    expect(
+      sortDeadlines([item("b", "2026-12-10"), item("a", "2026-12-08T09:00")]).map((i) => i.id),
+    ).toEqual(["a", "b"]);
   });
 });

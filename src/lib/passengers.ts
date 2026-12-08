@@ -33,7 +33,7 @@ export const PASSPORT_STATE_LABELS: Record<PassportState, string> = {
   valid: "Valid",
 };
 
-const one = <T,>(v: T | T[] | null): T | null => (Array.isArray(v) ? (v[0] ?? null) : v);
+const one = <T>(v: T | T[] | null): T | null => (Array.isArray(v) ? (v[0] ?? null) : v);
 
 export function allPassengersQuery(orgId: string | undefined) {
   return {

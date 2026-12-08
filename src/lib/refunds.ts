@@ -36,7 +36,7 @@ export type ChangeRow = {
   notes: string | null;
 };
 
-const one = <T,>(v: T | T[] | null): T | null => (Array.isArray(v) ? (v[0] ?? null) : v);
+const one = <T>(v: T | T[] | null): T | null => (Array.isArray(v) ? (v[0] ?? null) : v);
 
 export function summariseChanges(rows: ChangeRow[]) {
   return rows.reduce(

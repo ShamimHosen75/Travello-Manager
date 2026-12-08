@@ -48,11 +48,12 @@ export function urgencyOf(date: string, today: string): Urgency {
   return "later";
 }
 
+/** Sorts soonest first. Rows without a date are dropped so one bad row can't break the list. */
 export function sortDeadlines(items: DeadlineItem[]) {
-  return [...items].sort((a, b) => a.date.localeCompare(b.date));
+  return items.filter((i) => !!i.date).sort((a, b) => a.date.localeCompare(b.date));
 }
 
-const one = <T,>(v: T | T[] | null): T | null => (Array.isArray(v) ? (v[0] ?? null) : v);
+const one = <T>(v: T | T[] | null): T | null => (Array.isArray(v) ? (v[0] ?? null) : v);
 
 export function deadlinesQuery(orgId: string | undefined) {
   return {
@@ -75,7 +76,9 @@ export function deadlinesQuery(orgId: string | undefined) {
           .limit(200),
         supabase
           .from("tickets")
-          .select("id, ticket_no, departure_date, origin, destination, airline_name, clients!inner(name)")
+          .select(
+            "id, ticket_no, departure_date, origin, destination, airline_name, clients!inner(name)",
+          )
           .eq("organization_id", orgId!)
           .in("status", ["booked", "issued", "reissued"])
           .gte("departure_date", today)
@@ -123,7 +126,9 @@ export function deadlinesQuery(orgId: string | undefined) {
           date: b.hold_deadline!,
           title: `${b.booking_no}${b.pnr ? ` · PNR ${b.pnr}` : ""}`,
           client: one(b.clients)?.name ?? "",
-          detail: b.destination ? `Hold to ${b.destination} lapses unless ticketed` : "Hold lapses unless ticketed",
+          detail: b.destination
+            ? `Hold to ${b.destination} lapses unless ticketed`
+            : "Hold lapses unless ticketed",
           link: { to: "/bookings/$bookingId" as const, params: { bookingId: b.id } },
         })),
         ...(travel.data ?? []).map((t) => ({
@@ -132,7 +137,9 @@ export function deadlinesQuery(orgId: string | undefined) {
           date: t.departure_date!,
           title: t.ticket_no,
           client: one(t.clients)?.name ?? "",
-          detail: [t.airline_name, [t.origin, t.destination].filter(Boolean).join(" → ")].filter(Boolean).join(" · "),
+          detail: [t.airline_name, [t.origin, t.destination].filter(Boolean).join(" → ")]
+            .filter(Boolean)
+            .join(" · "),
           link: { to: "/tickets/$ticketId" as const, params: { ticketId: t.id } },
         })),
         ...(passports.data ?? []).map((p) => ({

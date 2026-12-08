@@ -27,7 +27,8 @@ import { pageHead } from "@/lib/page-head";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/marketing/automations")({
-  head: () => pageHead("Automations", "Messages that go out by themselves as a booking moves along."),
+  head: () =>
+    pageHead("Automations", "Messages that go out by themselves as a booking moves along."),
   component: AutomationsPage,
 });
 
@@ -54,14 +55,19 @@ function AutomationsPage() {
     },
   });
 
-  const connected = (provider: string) => !!integrations.data?.find((i) => i.provider === provider)?.is_connected;
+  const connected = (provider: string) =>
+    !!integrations.data?.find((i) => i.provider === provider)?.is_connected;
   const activeWebhooks = (webhooks.data ?? []).filter((w) => w.is_active).length;
 
   /** Why an action would not run yet, shown on its chip. */
   const blocker = (action: AutomationAction): string | null => {
-    if (action === "client_whatsapp") return connected("whatsapp") ? null : "WhatsApp not connected";
+    if (action === "client_whatsapp")
+      return connected("whatsapp") ? null : "WhatsApp not connected";
     if (action === "client_email") return connected("email") ? null : "Email not connected";
-    if (action === "team_alert") return notifications.data?.teamNumber || notifications.data?.teamEmail ? null : "No team number";
+    if (action === "team_alert")
+      return notifications.data?.teamNumber || notifications.data?.teamEmail
+        ? null
+        : "No team number";
     return activeWebhooks ? `${activeWebhooks} endpoints` : "0 endpoints";
   };
 
@@ -84,7 +90,10 @@ function AutomationsPage() {
               </CardHeader>
               <CardContent className="divide-y p-0">
                 {AUTOMATION_EVENTS.map((ev) => (
-                  <div key={ev.id} className="flex flex-col gap-2 px-6 py-3 md:flex-row md:items-center">
+                  <div
+                    key={ev.id}
+                    className="flex flex-col gap-2 px-6 py-3 md:flex-row md:items-center"
+                  >
                     <span className="flex w-56 shrink-0 items-center gap-2 text-sm font-medium">
                       <Zap className="size-4 text-brand-orange" />
                       {ev.label}
@@ -102,7 +111,12 @@ function AutomationsPage() {
                               on ? "border-primary/30 bg-primary/5" : "text-muted-foreground",
                             )}
                           >
-                            <span className={cn("size-1.5 rounded-full", on ? "bg-chart-5" : "bg-muted-foreground/40")} />
+                            <span
+                              className={cn(
+                                "size-1.5 rounded-full",
+                                on ? "bg-chart-5" : "bg-muted-foreground/40",
+                              )}
+                            />
                             <span className="font-medium text-foreground">{ACTION_LABELS[a]}</span>
                             <span>· {on ? (why ?? "On") : "Off"}</span>
                           </span>
@@ -135,7 +149,9 @@ function AutomationsPage() {
                 <CardTitle className="text-base">Switch automations on or off</CardTitle>
               </CardHeader>
               <CardContent className="space-y-5">
-                {(["client_whatsapp", "client_email", "team_alert", "webhook"] as AutomationAction[]).map((a) => {
+                {(
+                  ["client_whatsapp", "client_email", "team_alert", "webhook"] as AutomationAction[]
+                ).map((a) => {
                   const events = AUTOMATION_EVENTS.filter((e) => e.actions.includes(a));
                   return (
                     <div key={a} className="space-y-2">
@@ -149,7 +165,10 @@ function AutomationsPage() {
                               onCheckedChange={(v) =>
                                 setForm({
                                   ...form,
-                                  enabled: { ...form.enabled, [ev.id]: { ...form.enabled[ev.id], [a]: v === true } },
+                                  enabled: {
+                                    ...form.enabled,
+                                    [ev.id]: { ...form.enabled[ev.id], [a]: v === true },
+                                  },
                                 })
                               }
                             />
@@ -169,7 +188,9 @@ function AutomationsPage() {
                     className="mt-0.5"
                   />
                   <span>
-                    <span className="block font-medium">Answer client WhatsApp messages with AI out of hours</span>
+                    <span className="block font-medium">
+                      Answer client WhatsApp messages with AI out of hours
+                    </span>
                     <span className="block text-xs text-muted-foreground">
                       Needs the AI assistant set up in{" "}
                       <Link to="/settings/ai" className="underline">

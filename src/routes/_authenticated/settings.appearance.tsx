@@ -97,8 +97,18 @@ function AppearancePage() {
 
 function ThemePreview({ value }: { value: ThemePreference }) {
   const half = (dark: boolean) => (
-    <div className={cn("flex h-full flex-1 gap-1.5 p-2", dark ? "bg-[oklch(0.16_0.035_265)]" : "bg-white")}>
-      <div className={cn("w-6 rounded", dark ? "bg-[oklch(0.25_0.045_265)]" : "bg-[oklch(0.95_0.02_260)]")} />
+    <div
+      className={cn(
+        "flex h-full flex-1 gap-1.5 p-2",
+        dark ? "bg-[oklch(0.16_0.035_265)]" : "bg-white",
+      )}
+    >
+      <div
+        className={cn(
+          "w-6 rounded",
+          dark ? "bg-[oklch(0.25_0.045_265)]" : "bg-[oklch(0.95_0.02_260)]",
+        )}
+      />
       <div className="flex flex-1 flex-col gap-1.5">
         <div className="h-2 w-3/4 rounded bg-primary" />
         <div className={cn("h-2 w-1/2 rounded", dark ? "bg-white/20" : "bg-black/10")} />
@@ -119,12 +129,26 @@ function ThemePreview({ value }: { value: ThemePreference }) {
 function SidebarPreview({ full }: { full?: boolean }) {
   return (
     <div className="flex h-full">
-      <div className={cn("flex flex-col gap-1.5 border-r bg-card p-2", full ? "w-2/5" : "w-6 items-center")}>
+      <div
+        className={cn(
+          "flex flex-col gap-1.5 border-r bg-card p-2",
+          full ? "w-2/5" : "w-6 items-center",
+        )}
+      >
         {[0, 1, 2, 3].map((i) =>
           full ? (
-            <div key={i} className={cn("h-2 rounded", i === 2 ? "bg-primary" : "bg-muted-foreground/25")} />
+            <div
+              key={i}
+              className={cn("h-2 rounded", i === 2 ? "bg-primary" : "bg-muted-foreground/25")}
+            />
           ) : (
-            <div key={i} className={cn("size-2 rounded-full", i === 2 ? "bg-primary" : "bg-muted-foreground/25")} />
+            <div
+              key={i}
+              className={cn(
+                "size-2 rounded-full",
+                i === 2 ? "bg-primary" : "bg-muted-foreground/25",
+              )}
+            />
           ),
         )}
       </div>
@@ -135,8 +159,6 @@ function SidebarPreview({ full }: { full?: boolean }) {
 
 function TextPreview({ large }: { large?: boolean }) {
   return (
-    <div className={cn("p-3", large ? "text-lg" : "text-sm")}>
-      Ticket TKT-0245 · BDT 48,500
-    </div>
+    <div className={cn("p-3", large ? "text-lg" : "text-sm")}>Ticket TKT-0245 · BDT 48,500</div>
   );
 }

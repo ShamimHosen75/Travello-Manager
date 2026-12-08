@@ -22,10 +22,26 @@ export const Route = createFileRoute("/_authenticated/settings/ai")({
   component: AiAssistantPage,
 });
 
-const FEATURES: { key: "draftItineraries" | "replyToWhatsApp" | "summariseLeads"; label: string; hint: string }[] = [
-  { key: "draftItineraries", label: "Draft itineraries", hint: "Turns a booking or package into a day-by-day itinerary you can edit." },
-  { key: "summariseLeads", label: "Summarise new leads", hint: "One line per lead: destination, dates, budget and party size." },
-  { key: "replyToWhatsApp", label: "Answer WhatsApp enquiries", hint: "Replies to common questions out of hours and hands over to staff." },
+const FEATURES: {
+  key: "draftItineraries" | "replyToWhatsApp" | "summariseLeads";
+  label: string;
+  hint: string;
+}[] = [
+  {
+    key: "draftItineraries",
+    label: "Draft itineraries",
+    hint: "Turns a booking or package into a day-by-day itinerary you can edit.",
+  },
+  {
+    key: "summariseLeads",
+    label: "Summarise new leads",
+    hint: "One line per lead: destination, dates, budget and party size.",
+  },
+  {
+    key: "replyToWhatsApp",
+    label: "Answer WhatsApp enquiries",
+    hint: "Replies to common questions out of hours and hands over to staff.",
+  },
 ];
 
 function AiAssistantPage() {
@@ -71,7 +87,11 @@ function AiAssistantPage() {
                   save.mutate(form);
                 }}
               >
-                <SecretField id="anthropic-key" label="Anthropic API key" hint="console.anthropic.com › API keys." />
+                <SecretField
+                  id="anthropic-key"
+                  label="Anthropic API key"
+                  hint="console.anthropic.com › API keys."
+                />
                 <Separator />
                 {FEATURES.map((f) => (
                   <label key={f.key} className="flex items-start gap-3 text-sm">
@@ -92,7 +112,9 @@ function AiAssistantPage() {
                   <Label>Writing tone</Label>
                   <RadioGroup
                     value={form.tone}
-                    onValueChange={(v) => setForm({ ...form, tone: v as AiAssistantSettings["tone"] })}
+                    onValueChange={(v) =>
+                      setForm({ ...form, tone: v as AiAssistantSettings["tone"] })
+                    }
                     className="flex gap-6"
                     disabled={!canManage}
                   >

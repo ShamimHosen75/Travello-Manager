@@ -37,7 +37,9 @@ function DocumentsPage() {
   const queryClient = useQueryClient();
   const rows = docs.data ?? [];
   const totalKb = rows.reduce((s, d) => s + d.size_kb, 0);
-  const expiring = rows.filter((d) => d.expires_on && passportState(d.expires_on) !== "valid").length;
+  const expiring = rows.filter(
+    (d) => d.expires_on && passportState(d.expires_on) !== "valid",
+  ).length;
 
   const remove = useMutation({
     mutationFn: (id: string) => deleteDocument(orgId!, id),
@@ -64,7 +66,9 @@ function DocumentsPage() {
                   </Button>
                 </span>
               </TooltipTrigger>
-              <TooltipContent>Uploads arrive with file storage, which is next on the roadmap.</TooltipContent>
+              <TooltipContent>
+                Uploads arrive with file storage, which is next on the roadmap.
+              </TooltipContent>
             </Tooltip>
           }
         />
@@ -82,6 +86,7 @@ function DocumentsPage() {
         <DataTable<TravelDocument>
           rows={rows}
           isLoading={docs.isLoading}
+          error={docs.error}
           getRowId={(d) => d.id}
           searchText={(d) => `${d.name} ${d.client_name} ${d.passenger_name}`}
           searchPlaceholder="Search files, clients or passengers"
@@ -89,7 +94,10 @@ function DocumentsPage() {
             {
               id: "kind",
               label: "Types",
-              options: Object.entries(DOCUMENT_KIND_LABELS).map(([value, label]) => ({ value, label })),
+              options: Object.entries(DOCUMENT_KIND_LABELS).map(([value, label]) => ({
+                value,
+                label,
+              })),
               getValue: (d) => d.kind,
             },
           ]}
@@ -107,17 +115,33 @@ function DocumentsPage() {
             },
             { id: "kind", header: "Type", cell: (d) => DOCUMENT_KIND_LABELS[d.kind] },
             { id: "client", header: "Client", cell: (d) => d.client_name },
-            { id: "passenger", header: "Passenger", hideOnMobile: true, cell: (d) => d.passenger_name },
+            {
+              id: "passenger",
+              header: "Passenger",
+              hideOnMobile: true,
+              cell: (d) => d.passenger_name,
+            },
             {
               id: "expires",
               header: "Expires",
               cell: (d) => {
                 if (!d.expires_on) return <span className="text-muted-foreground">—</span>;
                 const s = passportState(d.expires_on);
-                return <StatusBadge status={s === "valid" ? "active" : s === "expired" ? "expired" : "due_soon"} label={d.expires_on} />;
+                return (
+                  <StatusBadge
+                    status={s === "valid" ? "active" : s === "expired" ? "expired" : "due_soon"}
+                    label={d.expires_on}
+                  />
+                );
               },
             },
-            { id: "size", header: "Size", align: "right", hideOnMobile: true, cell: (d) => size(d.size_kb) },
+            {
+              id: "size",
+              header: "Size",
+              align: "right",
+              hideOnMobile: true,
+              cell: (d) => size(d.size_kb),
+            },
             {
               id: "actions",
               header: "",
@@ -125,7 +149,13 @@ function DocumentsPage() {
               hideOnMobile: true,
               cell: (d) =>
                 canDelete ? (
-                  <Button variant="ghost" size="icon" className="size-8" aria-label={`Remove ${d.name}`} onClick={() => remove.mutate(d.id)}>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="size-8"
+                    aria-label={`Remove ${d.name}`}
+                    onClick={() => remove.mutate(d.id)}
+                  >
                     <Trash2 />
                   </Button>
                 ) : null,

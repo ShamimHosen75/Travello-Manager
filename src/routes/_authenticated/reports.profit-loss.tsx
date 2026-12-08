@@ -15,7 +15,8 @@ import { pageHead } from "@/lib/page-head";
 import { buildProfitAndLoss, journalLinesQuery, presetPeriod } from "@/lib/reports";
 
 export const Route = createFileRoute("/_authenticated/reports/profit-loss")({
-  head: () => pageHead("Profit & loss", "Sales, cost of sales, expenses and net profit for a period."),
+  head: () =>
+    pageHead("Profit & loss", "Sales, cost of sales, expenses and net profit for a period."),
   component: ProfitLossPage,
 });
 
@@ -56,7 +57,9 @@ function ProfitLossPage() {
             {lines.isLoading ? (
               <Skeleton className="h-96 w-full" />
             ) : lines.error ? (
-              <p className="text-sm text-destructive">Could not load the ledger: {lines.error.message}</p>
+              <p className="text-sm text-destructive">
+                Could not load the ledger: {lines.error.message}
+              </p>
             ) : (
               <>
                 <div className="grid gap-3 sm:grid-cols-3">

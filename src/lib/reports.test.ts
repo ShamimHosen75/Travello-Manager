@@ -108,7 +108,12 @@ describe("ageing", () => {
       "2026-12-08",
     );
     expect(result.rows.map((r) => r.party_name)).toEqual(["Karim", "Rahman Travels"]);
-    expect(result.rows[1]).toMatchObject({ current: 1_000, d1_30: 2_000, total: 3_000, documents: 2 });
+    expect(result.rows[1]).toMatchObject({
+      current: 1_000,
+      d1_30: 2_000,
+      total: 3_000,
+      documents: 2,
+    });
     expect(result.totals.d90_plus).toBe(5_000);
     expect(result.grandTotal).toBe(8_000);
     expect(result.overdue).toBe(7_000);

@@ -181,7 +181,9 @@ function OrganizationPage() {
                 </p>
                 <p>
                   Invoice prefix:{" "}
-                  <span className="font-medium text-foreground">{profile.data?.invoice_prefix}</span>
+                  <span className="font-medium text-foreground">
+                    {profile.data?.invoice_prefix}
+                  </span>
                 </p>
                 <p>
                   Time zone:{" "}
@@ -234,7 +236,11 @@ function OrganizationPage() {
                     />
                   </Field>
                 ))}
-                <Button type="submit" variant="outline" disabled={!canManage || saveLinks.isPending}>
+                <Button
+                  type="submit"
+                  variant="outline"
+                  disabled={!canManage || saveLinks.isPending}
+                >
                   Save links
                 </Button>
               </form>

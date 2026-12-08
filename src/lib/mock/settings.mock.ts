@@ -59,9 +59,37 @@ export function sampleSignIns(email: string): SignInEvent[] {
   const now = Date.now();
   const hour = 3_600_000;
   return [
-    { id: "s1", at: new Date(now - 2 * hour).toISOString(), user: email, event: "Signed in", place: "Dhaka, BD", browser: "Chrome on Windows" },
-    { id: "s2", at: new Date(now - 26 * hour).toISOString(), user: email, event: "Signed in", place: "Dhaka, BD", browser: "Safari on iPhone" },
-    { id: "s3", at: new Date(now - 50 * hour).toISOString(), user: email, event: "Wrong password", place: "Chattogram, BD", browser: "Chrome on Android" },
-    { id: "s4", at: new Date(now - 98 * hour).toISOString(), user: email, event: "Password changed", place: "Dhaka, BD", browser: "Chrome on Windows" },
+    {
+      id: "s1",
+      at: new Date(now - 2 * hour).toISOString(),
+      user: email,
+      event: "Signed in",
+      place: "Dhaka, BD",
+      browser: "Chrome on Windows",
+    },
+    {
+      id: "s2",
+      at: new Date(now - 26 * hour).toISOString(),
+      user: email,
+      event: "Signed in",
+      place: "Dhaka, BD",
+      browser: "Safari on iPhone",
+    },
+    {
+      id: "s3",
+      at: new Date(now - 50 * hour).toISOString(),
+      user: email,
+      event: "Wrong password",
+      place: "Chattogram, BD",
+      browser: "Chrome on Android",
+    },
+    {
+      id: "s4",
+      at: new Date(now - 98 * hour).toISOString(),
+      user: email,
+      event: "Password changed",
+      place: "Dhaka, BD",
+      browser: "Chrome on Windows",
+    },
   ];
 }

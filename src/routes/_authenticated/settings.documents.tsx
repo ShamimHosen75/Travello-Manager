@@ -20,15 +20,36 @@ import { pageHead } from "@/lib/page-head";
 import { orgProfileQuery } from "@/lib/settings";
 
 export const Route = createFileRoute("/_authenticated/settings/documents")({
-  head: () => pageHead("Customer documents", "Letterhead, footer and terms on invoices and vouchers."),
+  head: () =>
+    pageHead("Customer documents", "Letterhead, footer and terms on invoices and vouchers."),
   component: CustomerDocumentsPage,
 });
 
-const TEXT_FIELDS: { key: keyof CustomerDocumentSettings; label: string; hint: string; rows: number }[] = [
-  { key: "letterhead", label: "Letterhead line", hint: "Under your logo, e.g. licence number or IATA code.", rows: 2 },
+const TEXT_FIELDS: {
+  key: keyof CustomerDocumentSettings;
+  label: string;
+  hint: string;
+  rows: number;
+}[] = [
+  {
+    key: "letterhead",
+    label: "Letterhead line",
+    hint: "Under your logo, e.g. licence number or IATA code.",
+    rows: 2,
+  },
   { key: "footer", label: "Footer text", hint: "Last line of every invoice and voucher.", rows: 2 },
-  { key: "refundPolicy", label: "Refund policy", hint: "Printed on ticket invoices and itineraries.", rows: 3 },
-  { key: "cancellationPolicy", label: "Cancellation policy", hint: "Printed on package and hotel vouchers.", rows: 3 },
+  {
+    key: "refundPolicy",
+    label: "Refund policy",
+    hint: "Printed on ticket invoices and itineraries.",
+    rows: 3,
+  },
+  {
+    key: "cancellationPolicy",
+    label: "Cancellation policy",
+    hint: "Printed on package and hotel vouchers.",
+    rows: 3,
+  },
   { key: "visaDisclaimer", label: "Visa disclaimer", hint: "Printed on visa invoices.", rows: 3 },
 ];
 
@@ -111,7 +132,9 @@ function CustomerDocumentsPage() {
             <CardContent>
               <div className="space-y-3 rounded-lg border bg-white p-4 text-xs text-[oklch(0.2_0.05_265)] shadow-sm">
                 <div className="border-b pb-2">
-                  <p className="text-sm font-semibold">{profile.data?.legal_name || profile.data?.name}</p>
+                  <p className="text-sm font-semibold">
+                    {profile.data?.legal_name || profile.data?.name}
+                  </p>
                   {form.letterhead && <p className="text-[11px] opacity-70">{form.letterhead}</p>}
                   <p className="text-[11px] opacity-70">
                     {[profile.data?.phone, profile.data?.email].filter(Boolean).join(" · ")}

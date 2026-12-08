@@ -49,7 +49,6 @@ function IntegrationsPage() {
       description="Services this workspace can talk to. Marking one as connected records it for your team; the credentials themselves are added when you set the service up."
     >
       <div className="space-y-6">
-
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {INTEGRATION_CATALOGUE.map((def) => {
             const row = rows.data?.find((r) => r.provider === def.provider);
